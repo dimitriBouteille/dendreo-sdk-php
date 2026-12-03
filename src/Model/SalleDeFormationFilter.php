@@ -608,7 +608,7 @@ class SalleDeFormationFilter implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets id_centre_de_formation
      *
-     * @param int[]|null $id_centre_de_formation Filtre les salles visibles dans ce(s) centre(s) de formation, séparés par des virgules. Une salle visible dans tous les centres est toujours retournée ; `0` seul ne retourne que ces salles.
+     * @param int[]|null $id_centre_de_formation Filtre les salles visibles dans chacun des centres de formation demandés, séparés par des virgules : `1,2` ne retourne que les salles visibles à la fois dans le centre 1 et dans le centre 2. Une salle visible dans tous les centres est toujours retournée ; `0` seul ne retourne que ces salles.
      *
      * @return $this
      */

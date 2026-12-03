@@ -92,6 +92,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         'message_libre_exe' => 'string',
         'objectif_pedagogique' => 'string',
         'modalites_pedagogiques' => 'string',
+        'type_reconnaissance' => 'string',
+        'indicateurs_resultat' => 'string',
         'moyens_supports_pedagogiques' => 'string',
         'public_vise' => 'string',
         'pre_requis' => 'string',
@@ -158,6 +160,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         'message_libre_exe' => null,
         'objectif_pedagogique' => null,
         'modalites_pedagogiques' => null,
+        'type_reconnaissance' => null,
+        'indicateurs_resultat' => null,
         'moyens_supports_pedagogiques' => null,
         'public_vise' => null,
         'pre_requis' => null,
@@ -224,6 +228,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         'message_libre_exe' => true,
         'objectif_pedagogique' => true,
         'modalites_pedagogiques' => true,
+        'type_reconnaissance' => true,
+        'indicateurs_resultat' => true,
         'moyens_supports_pedagogiques' => true,
         'public_vise' => true,
         'pre_requis' => true,
@@ -370,6 +376,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         'message_libre_exe' => 'message_libre_exe',
         'objectif_pedagogique' => 'objectif_pedagogique',
         'modalites_pedagogiques' => 'modalites_pedagogiques',
+        'type_reconnaissance' => 'type_reconnaissance',
+        'indicateurs_resultat' => 'indicateurs_resultat',
         'moyens_supports_pedagogiques' => 'moyens_supports_pedagogiques',
         'public_vise' => 'public_vise',
         'pre_requis' => 'pre_requis',
@@ -436,6 +444,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         'message_libre_exe' => 'setMessageLibreExe',
         'objectif_pedagogique' => 'setObjectifPedagogique',
         'modalites_pedagogiques' => 'setModalitesPedagogiques',
+        'type_reconnaissance' => 'setTypeReconnaissance',
+        'indicateurs_resultat' => 'setIndicateursResultat',
         'moyens_supports_pedagogiques' => 'setMoyensSupportsPedagogiques',
         'public_vise' => 'setPublicVise',
         'pre_requis' => 'setPreRequis',
@@ -502,6 +512,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         'message_libre_exe' => 'getMessageLibreExe',
         'objectif_pedagogique' => 'getObjectifPedagogique',
         'modalites_pedagogiques' => 'getModalitesPedagogiques',
+        'type_reconnaissance' => 'getTypeReconnaissance',
+        'indicateurs_resultat' => 'getIndicateursResultat',
         'moyens_supports_pedagogiques' => 'getMoyensSupportsPedagogiques',
         'public_vise' => 'getPublicVise',
         'pre_requis' => 'getPreRequis',
@@ -875,6 +887,8 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
         $this->setIfExists('message_libre_exe', $data ?? [], null);
         $this->setIfExists('objectif_pedagogique', $data ?? [], null);
         $this->setIfExists('modalites_pedagogiques', $data ?? [], null);
+        $this->setIfExists('type_reconnaissance', $data ?? [], null);
+        $this->setIfExists('indicateurs_resultat', $data ?? [], null);
         $this->setIfExists('moyens_supports_pedagogiques', $data ?? [], null);
         $this->setIfExists('public_vise', $data ?? [], null);
         $this->setIfExists('pre_requis', $data ?? [], null);
@@ -1110,7 +1124,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets numero_complet
      *
-     * @param string|null $numero_complet Le numéro affiché de l'ADF. Incompatible avec `numero`. Max : 50 caractères.
+     * @param string|null $numero_complet Le numéro affiché de l'ADF, sans les caractères `<` ni `>`. Incompatible avec `numero`. Max : 50 caractères.
      *
      * @return $this
      */
@@ -2764,6 +2778,74 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
             }
         }
         $this->container['modalites_pedagogiques'] = $modalites_pedagogiques;
+
+        return $this;
+    }
+
+    /**
+     * Gets type_reconnaissance
+     *
+     * @return string|null
+     */
+    public function getTypeReconnaissance(): ?string
+    {
+        return $this->container['type_reconnaissance'];
+    }
+
+    /**
+     * Sets type_reconnaissance
+     *
+     * @param string|null $type_reconnaissance Le type de reconnaissance de la formation délivrée (HTML). Max : 65535 caractères.
+     *
+     * @return $this
+     */
+    public function setTypeReconnaissance(?string $type_reconnaissance): static
+    {
+        if (is_null($type_reconnaissance)) {
+            array_push($this->openAPINullablesSetToNull, 'type_reconnaissance');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('type_reconnaissance', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['type_reconnaissance'] = $type_reconnaissance;
+
+        return $this;
+    }
+
+    /**
+     * Gets indicateurs_resultat
+     *
+     * @return string|null
+     */
+    public function getIndicateursResultat(): ?string
+    {
+        return $this->container['indicateurs_resultat'];
+    }
+
+    /**
+     * Sets indicateurs_resultat
+     *
+     * @param string|null $indicateurs_resultat Les indicateurs de résultat et leurs modalités de calcul (HTML). Max : 65535 caractères.
+     *
+     * @return $this
+     */
+    public function setIndicateursResultat(?string $indicateurs_resultat): static
+    {
+        if (is_null($indicateurs_resultat)) {
+            array_push($this->openAPINullablesSetToNull, 'indicateurs_resultat');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('indicateurs_resultat', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['indicateurs_resultat'] = $indicateurs_resultat;
 
         return $this;
     }

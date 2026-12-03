@@ -951,7 +951,7 @@ class EntrepriseFilter implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entreprise_parente_id
      *
-     * @param int[]|null $entreprise_parente_id Valeur exacte. Plusieurs valeurs séparées par des virgules.
+     * @param int[]|null $entreprise_parente_id Identifiant de l'entreprise parente. Plusieurs valeurs séparées par des virgules. `0`, passé seul, renvoie les entreprises sans entreprise parente. Une valeur qui n'est pas un identifiant ne renvoie rien.
      *
      * @return $this
      */
