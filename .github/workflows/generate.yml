@@ -1,0 +1,38 @@
+name: Generated code
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    name: "Generated code is up to date"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: "Checkout repo"
+        uses: actions/checkout@v4
+
+      - name: "Install PHP"
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+
+      - name: "Install composer dependencies"
+        run: composer install --prefer-dist --no-progress
+
+      - name: "Generate the SDK"
+        run: composer generate
+
+      - name: "Check that src/ and the documentation match the generation"
+        run: |
+          paths="src README.md docs/resources docs/.vitepress/resources.json"
+          if [ -n "$(git status --porcelain -- $paths)" ]; then
+            echo "::error::The generated code in src/ or the generated documentation is not up to date or was edited manually. Run 'composer generate' and commit the result."
+            git status --short -- $paths
+            git diff --stat -- $paths
+            exit 1
+          fi

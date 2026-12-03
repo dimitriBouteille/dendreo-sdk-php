@@ -5,134 +5,116 @@
 <div align="center">
     <p>
         <a href="https://github.com/dimitriBouteille/dendreo-sdk-php"><img alt="Latest Version" src="https://img.shields.io/github/v/release/dimitriBouteille/dendreo-sdk-php"></a>
-        <a href="https://sonarcloud.io/summary/new_code?id=dimitriBouteille_dendreo-sdk-php"><img alt="Coverage Status" src="https://sonarcloud.io/api/project_badges/measure?project=dimitriBouteille_dendreo-sdk-php&metric=coverage"></a>
         <a href="https://packagist.org/packages/dbout/dendreo-sdk-php"><img alt="Total Downloads" src="https://img.shields.io/packagist/dt/dbout/dendreo-sdk-php"></a>
         <a href="https://github.com/dimitriBouteille/dendreo-sdk-php/actions/workflows/tests.yml"><img alt="Tests status" src="https://img.shields.io/github/actions/workflow/status/dimitriBouteille/dendreo-sdk-php/tests.yml?label=tests"></a>
     </p>
     <p>
-        <a href="https://developers.dendreo.com" target="_blank">
-            Click here to read the Dendreo API documentation
-        </a> 
+        <a href="https://api.dendreo.com/docs-api/v2/" target="_blank">
+            Click here to read the Dendreo API v2 documentation
+        </a>
     </p>
 </div>
 
 ---
 
-> [!WARNING] 
-> This version is considered a beta release. While we have done our best to ensure stability and functionality, there may still be bugs, incomplete features, or breaking changes in future updates.
+> [!IMPORTANT]
+> Version 2 targets the **Dendreo API v2** and is not compatible with version 1.x, see the [upgrade guide](UPGRADE-2.0.md).
+>
+> Version 2 is a **release candidate** (`2.0.0-rc.1`): the class and method names are frozen. The stable release will follow if the next updates of the specification published by Dendreo do not change them.
 
-The Dendreo SDK for PHP makes it easy for developers to access Dendreo Web Services in their PHP code. You can get started in minutes by installing the SDK through Composer or by downloading a single zip or phar file from our latest release.
+The Dendreo SDK for PHP makes it easy for developers to access the Dendreo API in their PHP code.
 
-Dendreo is developed by a French company, so the majority of the code (`models`, `properties`,...) are in French to keep consistency with the API.
+The SDK is generated from the [official OpenAPI specification](https://api.dendreo.com/docs-api/v2/openapi.yaml) of the Dendreo API, so it follows the API closely: the specification is checked twice a week, and the SDK and its documentation are regenerated when it changes. Dendreo is developed by a French company, so most of the code (`models`, `properties`...) is in French, to stay consistent with the API.
 
-> Please note that this SDK is developed by a developer who does not work at Dendreo. If you have any questions directly related to Dendreo, please contact support : https://www.dendreo.com/contact.
+📖 **Documentation: [dimitribouteille.github.io/dendreo-sdk-php](https://dimitribouteille.github.io/dendreo-sdk-php/)**
 
-### Resources
+> Please note that this SDK is developed by a developer who does not work at Dendreo. If you have any questions directly related to Dendreo, please contact support: https://www.dendreo.com/contact.
 
-- [API documentations](https://developers.dendreo.com/) - For details about operations, parameters, and responses
-- [User guides](https://doc.dendreo.com/)
-- [Issues](https://github.com/dimitriBouteille/dendreo-sdk-php/issues) - Report issues, submit pull requests, and get involved
-- [Roadmap](https://portail.dendreo.com/roadmap) - Check the next developments
+## At a glance
 
-## Supported API
+```php
+use Dbout\DendreoSdk\Api\ParticipantsApi;
+use Dbout\DendreoSdk\Client;
+use Dbout\DendreoSdk\Config;
+use Dbout\DendreoSdk\Model\ParticipantFilter;
 
-The library supports all APIs under the following services. 
+$client = new Client(
+    (new Config())
+        ->setApiKey('the-api-key')
+        ->setUsername('my-account')
+);
 
-Several APIs are not developed at the moment. If you want to use an API that is not available, you can [open an issue](https://github.com/dimitriBouteille/dendreo-sdk-php/issues/new/choose).
+$participants = new ParticipantsApi($client);
 
-| Service                                                                                                                    | Endpoint                                       | Supported |
-|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|-----------|
-| [Catégories de Module](https://developers.dendreo.com/#categories-de-module)                                               | `/api/categories_module.php`                   | ❌         |
-| [Types de produit](https://developers.dendreo.com/#types-de-produit)                                                       | `/api/categories_produit.php`                  | ❌         | 
-| [Modules / Produits](https://developers.dendreo.com/#particuliers)                                                         | `/api/modules.php`                             | ✅         |
-| [Sessions Permanentes](https://developers.dendreo.com/#sessions-permanentes)                                               | `/api/sessions_permanentes.php`                | ❌         | 
-| [Formateurs](https://developers.dendreo.com/#formateurs)                                                                   | `/api/formateurs.php`                          | ❌         | 
-| [Entreprises](https://developers.dendreo.com/#entreprises)                                                                 | `/api/entreprises.php`                         | ❌         | 
-| [Contacts](https://developers.dendreo.com/#contacts)                                                                       | `/api/contacts.php`                            | ✅         |
-| [Particuliers](https://developers.dendreo.com/#particuliers)                                                               | `/api/contacts.php` / `/api/particuliers.php`  | ✅         | 
-| [Participants](https://developers.dendreo.com/#participants)                                                               | `/api/participants.php`                        | ✅         |
-| [Tâches](https://developers.dendreo.com/#taches)                                                                           | `/api/taches.php`                              | ❌         | 
-| [Etapes](https://developers.dendreo.com/#etapes)                                                                           | `/api/etapes.php`                              | ❌         | 
-| [Centres de formation](https://developers.dendreo.com/#centres-de-formation)                                               | `/api/centres_de_formation.php`                | ❌         |
-| [Salles de formation](https://developers.dendreo.com/#salles-de-formation)                                                 | `/api/salles_de_formation.php`                 | ✅         |
-| [Actions de Formation](https://developers.dendreo.com/#actions-de-formation)                                               | `/api/actions_de_formation.php`                | ✅         |
-| [Créneaux](https://developers.dendreo.com/#creneaux)                                                                       | `/api/creneaux.php`                            | ✅         |
-| [Inscription d'un participant](https://developers.dendreo.com/#inscription-d-39-un-participant)                            | `/api/laps.php`                                | ✅         |
-| [Réponses aux Questionnaires de Satisfaction](https://developers.dendreo.com/#reponses-aux-questionnaires-de-satisfaction) | `/api/reponses_questionnaire_satisfaction.php` | ❌         |
-| [Entreprises liées](https://developers.dendreo.com/#entreprises-liees)                                                     | `/api/laes.php`                                | ❌         |
-| [Intervention d'un Formateur](https://developers.dendreo.com/#intervention-d-39-un-formateur)                              | `/api/lafs.php`                                | ❌         |
-| [Intervention d'un Formateur par créneau](https://developers.dendreo.com/#intervention-d-39-un-formateur-par-creneau)      | `/api/lcfs.php`                                | ❌         |
-| [Programmation d'un module](https://developers.dendreo.com/#programmation-d-39-un-module)                                  | `/api/lams.php`                                | ❌         |
-| [Gérer les inscriptions aux modules](https://developers.dendreo.com/#gerer-les-inscriptions-aux-modules)                   | `/api/lmps.php`                                | ❌         |
-| [Gérer la présence des participants](https://developers.dendreo.com/#gerer-la-presence-des-participants)                   | `/api/lcps.php`                                | ❌         |
-| [Évaluations des Participants](https://developers.dendreo.com/#evaluations-des-participants)                               | `/api/evaluations.php`                         | ❌          |
-| [Souhaits des Participants](https://developers.dendreo.com/#souhaits-des-participants)                                                                                              | `/api/souhaits.php`                            | ❌  |
-| [Financeurs (externes)](https://developers.dendreo.com/#financeurs-externes) | `/api/financeurs.php`                          | ❌ |
-| [Financements](https://developers.dendreo.com/#financements) | `/api/financements.php`                        | ❌ |
-| [Factures](https://developers.dendreo.com/#factures) | `/api/factures.php`                            | ❌ |
-| [Règlements](https://developers.dendreo.com/#reglements) | `/api/reglements.php`                          | ❌ |
-| [Export Comptable](https://developers.dendreo.com/#export-comptable) | `/api/export_comptable.php`                                               | ❌ |
+// Participants named Dupont, with their company, newest first
+$result = $participants->index(
+    filter: (new ParticipantFilter())->setNom('Dupont'),
+    include: ['entreprise'],
+    sort: ['-created_at'],
+);
+
+foreach ($result->getData() as $participant) {
+    echo $participant->getPrenom() . ' ' . $participant->getNom();
+    echo $participant->getEntreprise()?->getRaisonSociale();
+}
+```
 
 ## Installation
 
-### Requirements
+Requires PHP 8.2 or later, an [API key](https://pro.dendreo.com/redirect/api) and your account identifier (what follows `pro.dendreo.com/` in the address of your Dendreo space).
 
-- [Dendreo username](https://developers.dendreo.com/#fonctionnement-general)
-- [API key](https://pro.dendreo.com/redirect/api)
-- PHP 8.2 or later
-- cURL with SSL support
-- The PHP extensions: `ctype`, `curl`, `json`, `mbstring` and `openssl`.
-
-### Installation
-
-You can use [Composer](https://getcomposer.org/). Follow the [installation instructions](https://getcomposer.org/doc/00-intro.md) if you do not already have composer installed.
-
-~~~bash
-composer require dbout/dendreo-sdk-php
-~~~
-
-In your PHP script, make sure you include the autoloader:
-
-~~~php
-require __DIR__ . '/vendor/autoload.php';
-~~~
-
-## Using the library
-
-Before using a service, you must create a singleton instance of the `Client`. This instance will then be used by the various services to make requests to Dendreo :
-
-```php
-$client = new \Dbout\DendreoSdk\Client();
-
-$client->setUsername('my-username');
-$client->setApiKey('the-api-key');
-
-$contactService = new \Dbout\DendreoSdk\Service\Contacts($client);
-
-$newContact = new \Dbout\DendreoSdk\Model\ContactsCreateOrUpdateRequest();
-$newContact->setEmail('test@gmail.com');
-$newContact->setNom('Norman');
-$newContact->setPrenom('Foster');
-$newContact->setFonction('Architect');
-
-$result = $contactService->create($newContact);
+```bash
+composer require dbout/dendreo-sdk-php:^2.0@RC
 ```
 
-All services work the same way, there is nothing more to know:)
+For the API v1, install version 1.x: `composer require dbout/dendreo-sdk-php:^1.0`. See [Installation](https://dimitribouteille.github.io/dendreo-sdk-php/getting-started/installation) for the details.
 
-### Add proxy
+## Supported API
 
-If you want to use a proxy, you can use the `Config` class in this way :
+Each resource of the API v2 has its own service, in the `Dbout\DendreoSdk\Api` namespace. Each resource has its page in the documentation: methods, filters, `include` and `sort` values, fields.
 
-```php
-$config = new \Dbout\DendreoSdk\Config();
-$config->setProxy('https://my-proxy.com');
+<!-- resources:start -->
+<!-- Generated by openapi/docs.php from the OpenAPI specification, do not edit manually. -->
 
-$client = new \Dbout\DendreoSdk\Client($config);
+| Resource | Endpoint | Service | Methods |
+|---|---|---|---|
+| [Actions commerciales](https://dimitribouteille.github.io/dendreo-sdk-php/resources/actions-commerciales) | `/v2/actions-commerciales` | `ActionsCommercialesApi` | `index`, `show` |
+| [Actions de formation](https://dimitribouteille.github.io/dendreo-sdk-php/resources/actions-de-formation) | `/v2/actions-de-formation` | `ActionsDeFormationApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Administrateurs](https://dimitribouteille.github.io/dendreo-sdk-php/resources/administrateurs) | `/v2/administrateurs` | `AdministrateursApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Budgets](https://dimitribouteille.github.io/dendreo-sdk-php/resources/budgets) | `/v2/budgets` | `BudgetsApi` | `index`, `show`, `store`, `update`, `destroy` |
+| [Catalogue public](https://dimitribouteille.github.io/dendreo-sdk-php/resources/catalogue-prochaines-sessions) | `/v2/catalogue-prochaines-sessions` | `CatalogueProchainesSessionsApi` | `index` |
+| [Catégories de module](https://dimitribouteille.github.io/dendreo-sdk-php/resources/module-categories) | `/v2/module-categories` | `ModuleCategoriesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Centres de formation](https://dimitribouteille.github.io/dendreo-sdk-php/resources/centres-de-formation) | `/v2/centres-de-formation` | `CentresDeFormationApi` | `index`, `show` |
+| [Entreprises](https://dimitribouteille.github.io/dendreo-sdk-php/resources/entreprises) | `/v2/entreprises` | `EntreprisesApi` | `index`, `show` |
+| [Étapes ADF](https://dimitribouteille.github.io/dendreo-sdk-php/resources/adf-etapes) | `/v2/adf-etapes` | `AdfEtapesApi` | `index`, `show`, `store`, `update`, `destroy` |
+| [Étapes d'opportunité](https://dimitribouteille.github.io/dendreo-sdk-php/resources/opportunite-etapes) | `/v2/opportunite-etapes` | `OpportuniteEtapesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Financeurs](https://dimitribouteille.github.io/dendreo-sdk-php/resources/financeurs) | `/v2/financeurs` | `FinanceursApi` | `index`, `show`, `update` |
+| [Modules](https://dimitribouteille.github.io/dendreo-sdk-php/resources/modules) | `/v2/modules` | `ModulesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Participants](https://dimitribouteille.github.io/dendreo-sdk-php/resources/participants) | `/v2/participants` | `ParticipantsApi` | `index`, `show`, `store`, `update`, `destroy`, `restore`, `taches` |
+| [Salles de formation](https://dimitribouteille.github.io/dendreo-sdk-php/resources/salles-de-formation) | `/v2/salles-de-formation` | `SallesDeFormationApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Sessions permanentes](https://dimitribouteille.github.io/dendreo-sdk-php/resources/sessions-permanentes) | `/v2/sessions-permanentes` | `SessionsPermanentesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Sources](https://dimitribouteille.github.io/dendreo-sdk-php/resources/sources) | `/v2/sources` | `SourcesApi` | `index`, `show`, `store`, `update`, `destroy` |
+| [Tâches](https://dimitribouteille.github.io/dendreo-sdk-php/resources/taches) | `/v2/taches` | `TachesApi` | `index` |
+| [Types de produit](https://dimitribouteille.github.io/dendreo-sdk-php/resources/produit-types) | `/v2/produit-types` | `ProduitTypesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
 
-$client->setUsername('my-username');
-$client->setApiKey('the-api-key');
-```
+<!-- resources:end -->
+
+> [!WARNING]
+> Some resources of the API v1 are **not available in the API v2 yet**: contacts, inscriptions (laps), créneaux, formateurs... Dendreo publishes them progressively. If you need them, stay on [version 1.x](https://github.com/dimitriBouteille/dendreo-sdk-php/tree/v1.x), which targets the API v1, see [Resources not available yet](https://dimitribouteille.github.io/dendreo-sdk-php/resources/#resources-not-available-yet).
+
+## Documentation
+
+The full documentation is available on **[dimitribouteille.github.io/dendreo-sdk-php](https://dimitribouteille.github.io/dendreo-sdk-php/)**.
+
+- **Getting started:** [Installation](https://dimitribouteille.github.io/dendreo-sdk-php/getting-started/installation), [Quick start](https://dimitribouteille.github.io/dendreo-sdk-php/getting-started/quick-start)
+- **Guide:** [Services](https://dimitribouteille.github.io/dendreo-sdk-php/guide/services), [Dates](https://dimitribouteille.github.io/dendreo-sdk-php/guide/dates), [Additional fields](https://dimitribouteille.github.io/dendreo-sdk-php/guide/additional-fields), [Errors](https://dimitribouteille.github.io/dendreo-sdk-php/guide/errors)
+- **Reference:** [Resources](https://dimitribouteille.github.io/dendreo-sdk-php/resources/), [Upgrade from 1.x](UPGRADE-2.0.md)
+
+Other resources:
+
+- [API v2 documentation](https://api.dendreo.com/docs-api/v2/) - For details about operations, parameters, and responses
+- [User guides](https://doc.dendreo.com/)
+- [Roadmap](https://portail.dendreo.com/roadmap) - Check the next developments of Dendreo
 
 ## Getting help/support
 

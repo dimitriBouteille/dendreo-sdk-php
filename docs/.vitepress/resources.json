@@ -1,0 +1,74 @@
+[
+    {
+        "text": "Actions commerciales",
+        "link": "/resources/actions-commerciales"
+    },
+    {
+        "text": "Actions de formation",
+        "link": "/resources/actions-de-formation"
+    },
+    {
+        "text": "Administrateurs",
+        "link": "/resources/administrateurs"
+    },
+    {
+        "text": "Budgets",
+        "link": "/resources/budgets"
+    },
+    {
+        "text": "Catalogue public",
+        "link": "/resources/catalogue-prochaines-sessions"
+    },
+    {
+        "text": "Catégories de module",
+        "link": "/resources/module-categories"
+    },
+    {
+        "text": "Centres de formation",
+        "link": "/resources/centres-de-formation"
+    },
+    {
+        "text": "Entreprises",
+        "link": "/resources/entreprises"
+    },
+    {
+        "text": "Étapes ADF",
+        "link": "/resources/adf-etapes"
+    },
+    {
+        "text": "Étapes d'opportunité",
+        "link": "/resources/opportunite-etapes"
+    },
+    {
+        "text": "Financeurs",
+        "link": "/resources/financeurs"
+    },
+    {
+        "text": "Modules",
+        "link": "/resources/modules"
+    },
+    {
+        "text": "Participants",
+        "link": "/resources/participants"
+    },
+    {
+        "text": "Salles de formation",
+        "link": "/resources/salles-de-formation"
+    },
+    {
+        "text": "Sessions permanentes",
+        "link": "/resources/sessions-permanentes"
+    },
+    {
+        "text": "Sources",
+        "link": "/resources/sources"
+    },
+    {
+        "text": "Tâches",
+        "link": "/resources/taches"
+    },
+    {
+        "text": "Types de produit",
+        "link": "/resources/produit-types"
+    }
+]

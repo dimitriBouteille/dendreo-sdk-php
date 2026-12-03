@@ -8,3 +8,5 @@ web
 /package-lock.json
 build/
 /index.php
+docs/.vitepress/dist/
+docs/.vitepress/cache/
