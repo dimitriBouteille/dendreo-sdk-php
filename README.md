@@ -20,7 +20,7 @@
 > [!IMPORTANT]
 > Version 2 targets the **Dendreo API v2** and is not compatible with version 1.x, see the [upgrade guide](UPGRADE-2.0.md).
 >
-> Version 2 is a **pre-release** (`2.0.0-alpha`): the Dendreo API v2 is still being published, and class names may change until the stable release.
+> Version 2 is a **release candidate** (`2.0.0-rc.1`): the class and method names are frozen. The stable release will follow if the next updates of the specification published by Dendreo do not change them.
 
 The Dendreo SDK for PHP makes it easy for developers to access the Dendreo API in their PHP code.
 
@@ -64,7 +64,7 @@ foreach ($result->getData() as $participant) {
 Requires PHP 8.2 or later, an [API key](https://pro.dendreo.com/redirect/api) and your account identifier (what follows `pro.dendreo.com/` in the address of your Dendreo space).
 
 ```bash
-composer require dbout/dendreo-sdk-php:^2.0@alpha
+composer require dbout/dendreo-sdk-php:^2.0@RC
 ```
 
 For the API v1, install version 1.x: `composer require dbout/dendreo-sdk-php:^1.0`. See [Installation](https://dimitribouteille.github.io/dendreo-sdk-php/getting-started/installation) for the details.

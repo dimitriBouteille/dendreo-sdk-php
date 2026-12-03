@@ -66,7 +66,7 @@ foreach ($result-&gt;getData() as $participant) {
     echo $participant-&gt;getEntreprise()?-&gt;getRaisonSociale();
 }</pre>
           <div class="commands">
-            <div><span class="prompt">$</span> composer require dbout/dendreo-sdk-php</div>
+            <div><span class="prompt">$</span> composer require dbout/dendreo-sdk-php:^2.0@RC</div>
           </div>
         </div>
 

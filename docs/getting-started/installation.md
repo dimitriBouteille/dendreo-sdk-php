@@ -11,8 +11,12 @@
 Install the SDK with [Composer](https://getcomposer.org/):
 
 ```bash
-composer require dbout/dendreo-sdk-php
+composer require dbout/dendreo-sdk-php:^2.0@RC
 ```
+
+::: info Release candidate
+Version 2 is a release candidate (`2.0.0-rc.1`): the class and method names are frozen. The stable release will follow if the next updates of the specification published by Dendreo do not change them. The `@RC` flag allows Composer to install it, and the stable release will be installed by `composer update` once published.
+:::
 
 Then make sure the Composer autoloader is loaded:
 
