@@ -496,7 +496,7 @@ class PermanentSessionFilter implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets id_centre_de_formation
      *
-     * @param int[]|null $id_centre_de_formation Filtre par identifiant(s) de centre de formation, séparés par des virgules. Une session portant le centre `0` (« Tous les centres ») reste toujours visible, quel que soit le centre demandé. `0` seul ne filtre rien (toutes les sessions sont retournées). Un élément non numérique est ignoré ; si aucun élément n'est numérique, le filtre ne s'applique pas.
+     * @param int[]|null $id_centre_de_formation Filtre par identifiant(s) de centre de formation, séparés par des virgules. Une session portant le centre `0` (« Tous les centres ») reste toujours visible, quel que soit le centre demandé. `0` seul ne retourne que ces sessions. Un élément non numérique est ignoré ; si aucun élément n'est numérique, le filtre ne s'applique pas.
      *
      * @return $this
      */
