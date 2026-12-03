@@ -10,7 +10,6 @@ The API v2 does not cover every resource of the API v1 yet. The following v1 ser
 |--------------------------------|-----------------------------|----------------------------------------------------------------------------|
 | `Service\Laps` (inscriptions)  | `/api/laps.php`             | ❌ Not available in the API v2                                              |
 | `Service\Creneaux`             | `/api/creneaux.php`         | ❌ Not available in the API v2                                              |
-| `Service\Modules`              | `/api/modules.php`          | ❌ Not available in the API v2 (only the categories: `ModuleCategoriesApi`) |
 | `Service\Contacts`             | `/api/contacts.php`         | ❌ Not available in the API v2                                              |
 | `Service\Particuliers`         | `/api/particuliers.php`     | ⚠️ Read-only: `EntreprisesApi` with the `particulier` filter               |
 
@@ -65,10 +64,11 @@ $service = new \Dbout\DendreoSdk\Api\ParticipantsApi($client);
 | 1.x                           | 2.0                           |
 |-------------------------------|-------------------------------|
 | `Service\ActionsDeFormation`  | `Api\ActionsDeFormationApi`   |
+| `Service\Modules`             | `Api\ModulesApi`              |
 | `Service\Participants`        | `Api\ParticipantsApi`         |
 | `Service\SallesDeFormation`   | `Api\SallesDeFormationApi`    |
 
-The other services of 2.0 are new, see the [list of supported resources](README.md#supported-api).
+The other services of 2.0 are new, see the [list of supported resources](https://dimitribouteille.github.io/dendreo-sdk-php/resources/).
 
 ### Methods
 

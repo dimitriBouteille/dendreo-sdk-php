@@ -63,11 +63,17 @@
     "generate": [
       "@php openapi/preprocess.php openapi/openapi.yaml var/openapi",
       "docker compose -f openapi/compose.yaml run --rm --user \"$(id -u):$(id -g)\" openapi-generator",
-      "@php openapi/postprocess.php var/openapi/out/src src"
+      "@php openapi/postprocess.php var/openapi/out/src src",
+      "@php openapi/docs.php openapi/openapi.yaml var/openapi/openapi.yaml"
+    ],
+    "docs:generate": [
+      "@php openapi/preprocess.php openapi/openapi.yaml var/openapi",
+      "@php openapi/docs.php openapi/openapi.yaml var/openapi/openapi.yaml"
     ]
   },
   "scripts-descriptions": {
     "openapi:fetch": "Download the latest Dendreo OpenAPI specification into openapi/openapi.yaml",
-    "generate": "Generate the SDK (src/) from openapi/openapi.yaml, requires Docker"
+    "generate": "Generate the SDK (src/) and the reference of the resources (docs/) from openapi/openapi.yaml, requires Docker",
+    "docs:generate": "Generate the reference of the resources (docs/resources/, tables of README.md) from openapi/openapi.yaml and src/"
   }
 }

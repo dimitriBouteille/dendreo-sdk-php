@@ -1,5 +1,6 @@
 # Files not included in the package installed by Composer (`composer install --prefer-dist`).
 /.github export-ignore
+/docs export-ignore
 /openapi export-ignore
 /tests export-ignore
 /.gitattributes export-ignore

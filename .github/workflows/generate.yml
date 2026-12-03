@@ -27,11 +27,12 @@ jobs:
       - name: "Generate the SDK"
         run: composer generate
 
-      - name: "Check that src/ matches the generation"
+      - name: "Check that src/ and the documentation match the generation"
         run: |
-          if [ -n "$(git status --porcelain -- src)" ]; then
-            echo "::error::The generated code in src/ is not up to date or was edited manually. Run 'composer generate' and commit the result."
-            git status --short -- src
-            git diff --stat -- src
+          paths="src README.md docs/resources docs/.vitepress/resources.json"
+          if [ -n "$(git status --porcelain -- $paths)" ]; then
+            echo "::error::The generated code in src/ or the generated documentation is not up to date or was edited manually. Run 'composer generate' and commit the result."
+            git status --short -- $paths
+            git diff --stat -- $paths
             exit 1
           fi

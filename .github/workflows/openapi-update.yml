@@ -1,7 +1,8 @@
 name: OpenAPI specification update
 
 # Checks twice a week (Monday and Thursday) whether Dendreo published a new version of the OpenAPI specification.
-# When it changed, regenerates the SDK and opens (or updates) a pull request to `develop`.
+# When it changed, regenerates the SDK and its documentation (pages of the resources, table of the
+# resources of the README), and opens (or updates) a pull request to `develop`.
 #
 # Scheduled workflows only run from the default branch: this file must be on `main`.
 #
@@ -69,7 +70,7 @@ jobs:
         if: steps.fetch.outputs.changed == 'true'
         run: |
           {
-            echo "The [Dendreo OpenAPI specification](https://api.dendreo.com/docs-api/v2/openapi.yaml) changed. This pull request updates \`openapi/openapi.yaml\` and regenerates \`src/\`."
+            echo "The [Dendreo OpenAPI specification](https://api.dendreo.com/docs-api/v2/openapi.yaml) changed. This pull request updates \`openapi/openapi.yaml\`, and regenerates \`src/\` and the documentation of the resources."
             echo
             echo "## Specification"
             echo
@@ -87,7 +88,7 @@ jobs:
             echo
             echo "---"
             echo
-            echo "Before merging: check the changes above (a removed class or property is a breaking change), update the documentation if needed, and check that the tests pass."
+            echo "Before merging: check the changes above (a removed class or property is a breaking change), name a new resource in \`openapi/docs.php\` (\`LABELS\`), update the guides of the documentation if needed, and check that the tests pass."
           } > var/pull-request.md
           cat var/pull-request.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -102,6 +103,9 @@ jobs:
           add-paths: |
             openapi/openapi.yaml
             src
+            README.md
+            docs/resources
+            docs/.vitepress/resources.json
           commit-message: "🔧 Update OpenAPI specification"
           title: "🔧 Update OpenAPI specification"
           body-path: var/pull-request.md
