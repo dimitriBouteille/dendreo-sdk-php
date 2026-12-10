@@ -90,7 +90,7 @@ Nécessite l'option multi-produits sur le compte.
 | Field | Setter | Type | Required | Description |
 |---|---|---|:-:|---|
 | `intitule` | `setIntitule()` | `string` | ✓ | L'intitulé du type de produit. Max : 200 caractères. |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale sur 3 ou 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière /^#?([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$/. |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `categorie_operation` | `setCategorieOperation()` | `string` |  | Catégorie dopération : `services` ou `biens`. Défaut : `services`. Values: `services`, `biens`. |
 
 ## update() {#update}
@@ -113,7 +113,7 @@ Nécessite l'option multi-produits sur le compte. Un type supprimé n'est pas mo
 | Field | Setter | Type | Required | Description |
 |---|---|---|:-:|---|
 | `intitule` | `setIntitule()` | `string` |  | L'intitulé du type de produit. Max : 200 caractères. |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale sur 3 ou 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière /^#?([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$/. |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `categorie_operation` | `setCategorieOperation()` | `string` |  | Catégorie dopération : `services` ou `biens`. Ne peut pas être vide. Values: `services`, `biens`. |
 | `status` | `setStatus()` | `bool` |  | Statut : `1` (ou `true`) pour un type actif, `0` (ou `false`) pour un type désactivé. |
 

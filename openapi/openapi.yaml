@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: 'Dendreo - Documentation API'
   description: "Cette documentation a pour but de fournir toutes les informations dont vous aurez besoin pour utiliser notre API. Les dates avec heure sont au format `Y-m-d H:i:s`, sans fuseau horaire : les horodatages techniques (`created_at`, `updated_at`, `deleted_at` et les autres champs en `_at`) sont en heure de Paris (Europe/Paris), les dates et heures saisies dans Dendreo (début d'une action de formation, par exemple) sont l'heure locale du centre de formation."
-  version: 2.3.0
+  version: 3.0.0
 servers:
   -
     url: 'https://api.dendreo.com'
@@ -21,7 +21,7 @@ tags:
     description: '<div class="sl-font-prose sl-font-semibold sl-px-1.5 sl-rounded-lg sl-text-on-primary sl-w-max" style="background-color: darkred;">Ces endpoints sont en cours de développement</div>'
   -
     name: 'Catalogue (Modules)'
-    description: "Valeurs autorisées pour **`include`** : **categorie**, **certification**, **competences**, **competences_requises**, **formacodes**, **orientations** (si option DPC), **modules_inclus**, **blocs_competences** (blocs de compétences de la certification RNCP du module).<br>Valeurs autorisées pour **`filter`** : **id**, **id_externe**, **numero_complet**, **intitule**, **intitule_court**, **id_categorie_module**, **id_categorie_produit**, **id_formateur**, **id_centre_de_formation**, **catalogue**, **eligible_cpf**, **mode_organisation**, **search**, **created_at**, **updated_at**, **trashed**.<br>Valeurs autorisées pour **`sort`** (préfixer par `-` pour un tri décroissant) : **id**, **intitule**, **intitule_court**, **numero_complet**, **prix**, **created_at**, **updated_at**.<br><br>**Identifiants de relation :** pour n'associer aucune entité (catégorie, formateur…), envoyer `null`. La valeur `0` est refusée (422).<br><br>**Champs absents et champs vides :** un champ absent de la requête prend sa valeur par défaut à la création et garde sa valeur actuelle en modification. Un champ envoyé vide est enregistré vide, sans reprendre de valeur par défaut : `0` pour une capacité ou un prix, `false` pour un booléen, `null` (ou chaîne vide) pour un texte.<br><br>**Champs obligatoires du compte :** les champs rendus obligatoires dans la personnalisation des formulaires du compte (formulaire Module, ou formulaire Produit hors formation pour un produit hors formation) sont exigés, sous leur nom d'API : 422 s'ils manquent. La configuration appliquée est toujours celle de la vue globale, quel que soit le centre du module ou celui envoyé dans `id_centre_de_formation` : la configuration propre à un centre n'est pas prise en compte. Un champ obligatoire envoyé vide est refusé, même quand l'enregistrement le remplirait (un prix vide vaut 0, un réglage Oui / Non vide vaut `false`), comme la valeur `-` (« Aucune valeur ») d'un champ personnalisé à liste déroulante. Un champ absent est jugé sur la valeur qu'aurait le module : la valeur par défaut du compte le remplit à la création ; en modification, il garde sa valeur, qui doit donc déjà être renseignée (422 sinon, même si la requête porte sur un autre champ). Comme dans le formulaire, certains champs ne sont exigés que dans leur contexte : `blocs_competences` et `blocs_competences_modifiables` sur un module dont la certification RNCP a des blocs de compétences, `num_programme_dpc` sur un module éligible DPC, `prix_edof`, `frais_anpec` et `detail_frais_anpec` sur un module éligible CPF, `lms_custom_url` sur un module e-learning asynchrone (`elearning_async`) ; `color` ne l'est jamais sur un module composé, dont le formulaire ne propose pas la couleur. Absents, `prix_edof` et `frais_anpec` (0) et `blocs_competences_modifiables` (`true`) prennent la valeur du formulaire et ne sont pas exigés. Un champ que la requête ne peut pas renseigner (option non activée, réglage d'un module composé, champ sans équivalent dans l'API) n'est jamais exigé.<br><br>**Changements V1 → V2 :**<br>• La mise à jour se fait en **PATCH** (partielle) : la méthode **PUT** de la V1 n'est plus supportée (`405 Method Not Allowed`).<br>• L'include **`actions_de_formation_programmees`** a été retiré. Utilisez l'endpoint dédié paginé : `GET /v2/actions-de-formation?filter[id_module]={id}`.<br>• Les modules **supprimés** ne sont plus renvoyés par défaut **en liste**, y compris sur un filtre par **`id`**. Ajoutez **`filter[trashed]=with`** (tous) ou **`filter[trashed]=only`** (uniquement les supprimés) pour les inclure. La récupération unitaire (`GET /v2/modules/{id}`) les renvoie toujours, pour permettre de consulter puis restaurer un module supprimé.<br>• La période d'accès d'un module e-learning asynchrone s'écrit dans **`duree_plage_jours`**, le champ sous lequel elle se relit. **`duree_plage_jours_elearning`** n'existe plus : il est ignoré s'il est envoyé. Absente à la création, la période vaut 1 jour, au lieu de la durée en jours par défaut de la configuration des modules."
+    description: "Valeurs autorisées pour **`include`** : **categorie**, **certification**, **competences**, **competences_requises**, **formacodes**, **orientations** (si option DPC), **modules_inclus**, **blocs_competences** (blocs de compétences de la certification RNCP du module).<br>Valeurs autorisées pour **`filter`** : **id**, **id_externe**, **numero_complet**, **intitule**, **intitule_court**, **id_categorie_module**, **id_categorie_produit**, **id_formateur**, **id_centre_de_formation**, **catalogue**, **eligible_cpf**, **mode_organisation**, **search**, **created_at**, **updated_at**, **trashed**.<br>Valeurs autorisées pour **`sort`** (préfixer par `-` pour un tri décroissant) : **id**, **intitule**, **intitule_court**, **numero_complet**, **prix**, **created_at**, **updated_at**.<br><br>**Identifiants de relation :** pour n'associer aucune entité, envoyer `null`. La salle (`id_salle_de_formation`), le responsable (`id_responsable`), le formateur référent (`id_formateur`) et l'entreprise sous-traitante (`id_entreprise_formateur`) acceptent aussi `0`, que le module enregistre et renvoie quand il n'en a pas.<br><br>**Champs absents et champs vides :** un champ absent de la requête prend sa valeur par défaut à la création et garde sa valeur actuelle en modification. Un champ envoyé vide est enregistré vide, sans reprendre de valeur par défaut : `0` pour une capacité ou un prix, `false` pour un booléen, `null` (ou chaîne vide) pour un texte.<br><br>**Champs obligatoires du compte :** les champs rendus obligatoires dans la personnalisation des formulaires du compte (formulaire Module, ou formulaire Produit hors formation pour un produit hors formation) sont exigés, sous leur nom d'API : 422 s'ils manquent. La configuration appliquée est toujours celle de la vue globale, quel que soit le centre du module ou celui envoyé dans `id_centre_de_formation` : la configuration propre à un centre n'est pas prise en compte. Un champ obligatoire envoyé vide est refusé, même quand l'enregistrement le remplirait (un prix vide vaut 0, un réglage Oui / Non vide vaut `false`), comme la valeur `-` (« Aucune valeur ») d'un champ personnalisé à liste déroulante. Un champ absent est jugé sur la valeur qu'aurait le module : la valeur par défaut du compte le remplit à la création ; en modification, il garde sa valeur, qui doit donc déjà être renseignée (422 sinon, même si la requête porte sur un autre champ). Comme dans le formulaire, certains champs ne sont exigés que dans leur contexte : `blocs_competences` et `blocs_competences_modifiables` sur un module dont la certification RNCP a des blocs de compétences, `num_programme_dpc` sur un module éligible DPC, `prix_edof`, `frais_anpec` et `detail_frais_anpec` sur un module éligible CPF, `lms_custom_url` sur un module e-learning asynchrone (`elearning_async`) ; `color` ne l'est jamais sur un module composé, dont le formulaire ne propose pas la couleur. Absents, `prix_edof` et `frais_anpec` (0) et `blocs_competences_modifiables` (`true`) prennent la valeur du formulaire et ne sont pas exigés. Un champ que la requête ne peut pas renseigner (option non activée, réglage d'un module composé, champ sans équivalent dans l'API) n'est jamais exigé.<br><br>**Changements V1 → V2 :**<br>• La mise à jour se fait en **PATCH** (partielle) : la méthode **PUT** de la V1 n'est plus supportée (`405 Method Not Allowed`).<br>• L'include **`actions_de_formation_programmees`** a été retiré. Utilisez l'endpoint dédié paginé : `GET /v2/actions-de-formation?filter[id_module]={id}`.<br>• Les modules **supprimés** ne sont plus renvoyés par défaut **en liste**, y compris sur un filtre par **`id`**. Ajoutez **`filter[trashed]=with`** (tous) ou **`filter[trashed]=only`** (uniquement les supprimés) pour les inclure. La récupération unitaire (`GET /v2/modules/{id}`) les renvoie toujours, pour permettre de consulter puis restaurer un module supprimé.<br>• La période d'accès d'un module e-learning asynchrone s'écrit dans **`duree_plage_jours`**, le champ sous lequel elle se relit. **`duree_plage_jours_elearning`** n'existe plus : il est ignoré s'il est envoyé. Absente à la création, la période vaut 1 jour, au lieu de la durée en jours par défaut de la configuration des modules."
   -
     name: 'Catalogue public - prochaines sessions'
     description: ''
@@ -34,6 +34,9 @@ tags:
   -
     name: Entreprises
     description: ''
+  -
+    name: Factures
+    description: "Factures et avoirs de l'organisme de formation. Un avoir annule tout ou partie d'une facture : `type` vaut `avoir` et `id_parent` désigne la facture annulée.\n\nLes montants sont des nombres JSON exprimés dans la `devise` de la facture, à 2 décimales. Un montant entier s'écrit sans partie décimale (`100`, et non `100.0`). La `quantite` et le `montant_unitaire_ht` d'une ligne de facture font exception, avec 4 décimales.\n\nPar rapport à la V1 :\n\n- `id_add` et `id_edit` valent `null` sans auteur, là où la V1 rendait `\"0\"`.\n- `date_operation` est une date (`2026-03-02`) et non une date et heure.\n- `submitted_to_chorus_pro` est un booléen et non une chaîne (`\"\"` pour faux).\n- Les lignes de la facture ne sortent qu'avec `include=details`, en liste comme en fiche : la V1 les joignait d'office à la fiche. Elles n'ont plus l'objet `produit` (la catégorie de produit), seul son identifiant `id_categorie_produit` est rendu.\n- `entreprise` et `financeur` portaient en V1 sur les financements de la facture : ils se lisent en V2 avec `include=financements`.\n- Le participant a la forme de l'endpoint Participants de la V2, sans certains champs internes de la V1.\n- Ne sont pas repris : `refund_stripe_id`, `e_invoice_payment_declaration_id` et `e_reporting_payment_declaration_id` sur les règlements, `version` et `mode_facturation` sur les financements.\n- Les règlements n'ont pas de `deleted_at` : un règlement supprimé n'est jamais inclus."
   -
     name: Financeurs
     description: ''
@@ -77,29 +80,29 @@ components:
           type: integer
         date_action:
           type: string
-          example: '2026-02-20'
+          example: '2026-01-09'
           format: date
           nullable: true
         date_relance:
           type: string
-          example: '2027-04-09'
+          example: '2027-02-02'
           format: date
           nullable: true
         compte_rendu:
           type: string
-          example: 'Qui commodi incidunt iure odit. Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora.'
+          example: 'Et illum voluptatem et deleniti et. Pariatur cumque dolores sunt in et asperiores. Est modi sed vero voluptas aperiam aliquid ducimus. Natus expedita porro blanditiis quibusdam.'
         priorite:
           type: integer
-          example: 4
+          example: 2
         id_categorie_ac:
           type: integer
-          example: 46
+          example: 93
         devis_id:
           type: integer
-          example: 80
+          example: 21
         id_entreprise:
           type: integer
-          example: 98
+          example: 23
         parent_id:
           type: integer
           example: null
@@ -458,7 +461,7 @@ components:
           nullable: true
         ical_url:
           type: string
-          example: 'https://public.dendreo.com/4rsxg81/ical/t/AJxmmsyVVfNn0JvY5cPrnXNaQZYU14obnENQTRazFhxuK8Kd'
+          example: 'https://public.dendreo.com/4rsxg81/ical/t/Er8joGGl7Y7TYdaLLp2IbIrxHnd0RGHMWs0qXqOZSoZrbaWL'
         created_at:
           type: string
           example: null
@@ -622,7 +625,7 @@ components:
           nullable: true
         id_entreprise:
           type: integer
-          description: "L'entreprise cliente : obligatoire en INTRA et hors formation, refusée en INTER. Doit être accessible dans le centre de formation de l'ADF. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`."
+          description: "L'entreprise cliente : obligatoire en INTRA et hors formation, refusée en INTER, où seul `0` est accepté. Doit être accessible dans le centre de formation de l'ADF. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. Min : 0."
           example: 1
           nullable: true
         entreprise_raison_sociale:
@@ -642,7 +645,7 @@ components:
           nullable: true
         id_contact:
           type: integer
-          description: "Le contact de l'entreprise cliente. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé."
+          description: "Le contact de l'entreprise cliente, `0` pour aucun. Un contact est refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. Min : 0."
           example: 12
           nullable: true
         salle_client:
@@ -652,7 +655,7 @@ components:
           nullable: true
         id_salle_de_formation:
           type: integer
-          description: "La salle de formation. Refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`."
+          description: "La salle de formation, `0` pour aucune. Une salle est refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. Min : 0."
           example: 3
           nullable: true
         id_module:
@@ -702,22 +705,22 @@ components:
           nullable: true
         id_responsable:
           type: integer
-          description: "L'administrateur responsable. Refusé s'il est désactivé."
+          description: "L'administrateur responsable, `0` pour aucun. Refusé s'il est désactivé. Min : 0."
           example: null
           nullable: true
         id_commercial:
           type: integer
-          description: "L'administrateur commercial. Refusé s'il est désactivé."
+          description: "L'administrateur commercial, `0` pour aucun. Refusé s'il est désactivé. Min : 0."
           example: null
           nullable: true
         nb_participants_min:
           type: integer
-          description: 'Le nombre minimum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.'
+          description: 'Le nombre minimum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.'
           example: 2
           nullable: true
         nb_participants_max:
           type: integer
-          description: 'Le nombre maximum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.'
+          description: 'Le nombre maximum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.'
           example: 12
           nullable: true
         mode_pricing:
@@ -865,7 +868,7 @@ components:
           nullable: true
         color:
           type: string
-          description: "La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#` (retiré à l'enregistrement). Doit respecter l'expression régulière <code>/^([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>. Max : 6 caractères."
+          description: 'La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: 3498db
           nullable: true
         esignature:
@@ -995,7 +998,7 @@ components:
       properties:
         type:
           type: string
-          description: 'Non modifiable : refusé (422).'
+          description: 'Non modifiable : seule la valeur actuelle, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422).'
           example: intra
         id_centre_de_formation:
           type: integer
@@ -1019,7 +1022,7 @@ components:
           nullable: true
         id_entreprise:
           type: integer
-          description: "L'entreprise cliente : obligatoire en INTRA et hors formation, où elle ne peut pas être vidée, et refusée en INTER. Doit être accessible dans le centre de formation de l'ADF. Si l'ADF a des participants inscrits, seule une entreprise du même groupe est acceptée. Sans `id_contact` dans la même requête, un contact qui n'appartient pas à la nouvelle entreprise est retiré de l'ADF, et l'ancienne entreprise est détachée si elle n'a plus de participant inscrit. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`."
+          description: "L'entreprise cliente : obligatoire en INTRA et hors formation, où elle ne peut pas être vidée, et refusée en INTER, où seul `0` est accepté. Doit être accessible dans le centre de formation de l'ADF. Si l'ADF a des participants inscrits, seule une entreprise du même groupe est acceptée. Sans `id_contact` dans la même requête, un contact qui n'appartient pas à la nouvelle entreprise est retiré de l'ADF, et l'ancienne entreprise est détachée si elle n'a plus de participant inscrit. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. Min : 0."
           example: 1
           nullable: true
         entreprise_raison_sociale:
@@ -1039,7 +1042,7 @@ components:
           nullable: true
         id_contact:
           type: integer
-          description: "Le contact de l'entreprise cliente. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. En INTRA, il devient aussi l'interlocuteur de l'entreprise cliente, qui reçoit les emails côté entreprise."
+          description: "Le contact de l'entreprise cliente, `0` pour aucun. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. En INTRA, il devient aussi l'interlocuteur de l'entreprise cliente, qui reçoit les emails côté entreprise. Min : 0."
           example: 12
           nullable: true
         salle_client:
@@ -1048,7 +1051,7 @@ components:
           example: true
         id_salle_de_formation:
           type: integer
-          description: "La salle de formation. Refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`."
+          description: "La salle de formation, `0` pour aucune. Une salle est refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. Min : 0."
           example: 3
           nullable: true
         id_module:
@@ -1096,27 +1099,27 @@ components:
           nullable: true
         id_responsable:
           type: integer
-          description: "L'administrateur responsable. Refusé s'il est désactivé."
+          description: "L'administrateur responsable, `0` pour aucun. Refusé s'il est désactivé. Min : 0."
           example: null
           nullable: true
         id_commercial:
           type: integer
-          description: "L'administrateur commercial. Refusé s'il est désactivé."
+          description: "L'administrateur commercial, `0` pour aucun. Refusé s'il est désactivé. Min : 0."
           example: null
           nullable: true
         nb_participants_min:
           type: integer
-          description: 'Le nombre minimum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.'
+          description: 'Le nombre minimum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.'
           example: 2
           nullable: true
         nb_participants_max:
           type: integer
-          description: 'Le nombre maximum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.'
+          description: 'Le nombre maximum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.'
           example: 12
           nullable: true
         mode_pricing:
           type: string
-          description: 'Non modifiable : refusé (422).'
+          description: 'Non modifiable : seule la valeur actuelle, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422).'
           example: par_jour
         tva_formation:
           type: string
@@ -1209,7 +1212,7 @@ components:
           nullable: true
         objectif:
           type: string
-          description: "L'objectif. Refusé sur une ADF hors formation."
+          description: "L'objectif. Ne peut pas être vidé : `null` et `-` (Non renseigné) sont refusés, sauf si `-` est déjà la valeur actuelle. Refusé sur une ADF hors formation."
           example: autres
           enum:
             - '-'
@@ -1227,7 +1230,7 @@ components:
           nullable: true
         nature:
           type: string
-          description: 'La nature. Refusée sur une ADF hors formation.'
+          description: 'La nature. `null` ou `-` : Non renseigné. Refusée sur une ADF hors formation.'
           example: '101'
           enum:
             - '-'
@@ -1253,7 +1256,7 @@ components:
           nullable: true
         color:
           type: string
-          description: "La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#` (retiré à l'enregistrement). Doit respecter l'expression régulière <code>/^([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>. Max : 6 caractères."
+          description: 'La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: 3498db
           nullable: true
         esignature:
@@ -1295,11 +1298,11 @@ components:
             type: integer
         date_debut:
           type: string
-          description: 'Le début du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`). Refusé sans `id_module` dans la même requête, obligatoire avec, aux conditions de la création.'
+          description: "Le début du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), obligatoire avec `id_module`, aux conditions de la création. Sans `id_module`, seule la date de début actuelle de l'ADF, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422)."
           example: '2026-09-01 09:00:00'
         date_fin:
           type: string
-          description: 'La fin du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), postérieure ou égale à `date_debut`. Refusée sans `id_module` dans la même requête, facultative avec, sauf exceptions de la création.'
+          description: "La fin du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), postérieure ou égale à `date_debut`, facultative avec `id_module`, sauf exceptions de la création. Sans `id_module`, seule la date de fin actuelle de l'ADF, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422)."
           example: '2026-09-05 17:00:00'
         description:
           type: string
@@ -1437,7 +1440,7 @@ components:
           nullable: true
         color:
           type: string
-          description: 'Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). Défaut : `#ffffff`.'
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. Absente à la création : `#ffffff`.'
           example: '#28a745'
           nullable: true
         favorite:
@@ -1537,7 +1540,7 @@ components:
           nullable: true
         color:
           type: string
-          description: 'Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). Défaut : `#ffffff`.'
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. Absente à la création : `#ffffff`.'
           example: '#28a745'
           nullable: true
         favorite:
@@ -1611,7 +1614,7 @@ components:
           example: '+3302 39 54 84 77'
         date_derniere_connexion:
           type: string
-          example: '2026-03-21 21:16:50'
+          example: '2026-04-03 05:33:30'
           pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
           nullable: true
         use_email:
@@ -1902,7 +1905,7 @@ components:
           nullable: true
         id_action_de_formation:
           type: integer
-          example: 33
+          example: 17
         devis_detail_id:
           type: integer
           example: null
@@ -2055,7 +2058,7 @@ components:
         type:
           type: string
           description: ''
-          example: recette_hors_bpf
+          example: depense
           enum:
             - depense
             - recette
@@ -2071,7 +2074,7 @@ components:
         tva:
           type: string
           description: ''
-          example: 6.0
+          example: 0.0
           enum:
             - 0.0
             - 2.1
@@ -2108,7 +2111,7 @@ components:
         categorie_operation:
           type: string
           description: ''
-          example: biens
+          example: services
           enum:
             - services
             - biens
@@ -2116,7 +2119,7 @@ components:
         refacturable_prix_coutant:
           type: boolean
           description: ''
-          example: true
+          example: false
           nullable: true
         prix_unitaire_depense:
           type: number
@@ -2143,7 +2146,7 @@ components:
         type:
           type: string
           description: ''
-          example: recette
+          example: depense
           enum:
             - depense
             - recette
@@ -2159,7 +2162,7 @@ components:
         tva:
           type: string
           description: ''
-          example: 4.0
+          example: 13.5
           enum:
             - 0.0
             - 2.1
@@ -2220,10 +2223,11 @@ components:
           type: integer
         intitule:
           type: string
-          example: 'Praticien dentaire'
+          example: 'Monteur en siège'
         color:
           type: string
-          example: fda54a
+          example: '#4cfb93'
+          nullable: true
         status:
           type: integer
           example: 1
@@ -2336,28 +2340,28 @@ components:
           type: integer
         id_entreprise:
           type: integer
-          example: 70
+          example: 34
         civilite:
           type: string
           example: Mme
         nom:
           type: string
-          example: Jourdan
+          example: Gerard
         prenom:
           type: string
-          example: Margot
+          example: Juliette
         fonction:
           type: string
-          example: "Animateur d'écomusée"
+          example: Magicien
         telephone_direct:
           type: string
-          example: '+3302 38 59 38 25'
+          example: '+3303 22 93 26 37'
         portable:
           type: string
-          example: '+3306 58 90 21 48'
+          example: '+3306 90 27 77 19'
         email:
           type: string
-          example: margot.jourdan63767@example.net
+          example: juliette.gerard85535@example.org
         commentaires:
           type: string
           example: null
@@ -2420,10 +2424,10 @@ components:
           example: 0
         id_action_de_formation:
           type: integer
-          example: 38
+          example: 22
         id_lam:
           type: integer
-          example: 20
+          example: 3
         main_lam_id:
           type: integer
           example: null
@@ -2440,17 +2444,17 @@ components:
           example: null
         date_debut:
           type: string
-          example: '2026-11-30 11:00:00'
+          example: '2026-12-09 18:00:00'
           pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
           nullable: true
         date_fin:
           type: string
-          example: '2026-11-30 15:00:00'
+          example: '2026-12-09 22:00:00'
           pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
           nullable: true
         day:
           type: string
-          example: '2026-11-30'
+          example: '2026-12-09'
           format: date
           nullable: true
         url_connexion:
@@ -2512,10 +2516,10 @@ components:
           example: 0
         nom:
           type: string
-          example: Prevost
+          example: Giraud
         prenom:
           type: string
-          example: Corinne
+          example: Sylvie
       additionalProperties: true
       description: 'Les champs additionnels du compte sont ajoutés à la ressource, sous leur nom de champ.'
     CreneauRecording:
@@ -2554,7 +2558,7 @@ components:
           type: integer
         opportunite_id:
           type: integer
-          example: 4
+          example: 3
         parent_id:
           type: integer
           example: null
@@ -2757,10 +2761,10 @@ components:
           example: '402, rue de Carre'
         code_postal:
           type: string
-          example: '14670'
+          example: '26190'
         ville:
           type: string
-          example: 'ST PAIR'
+          example: 'LE CHAFFAL'
         pays:
           type: string
           example: null
@@ -2880,7 +2884,7 @@ components:
           example: false
         ical_url:
           type: string
-          example: 'https://public.dendreo.com/4rsxg81/ical/t/0D5A36bvT1FEOjhtEpCEG3IeCMT0YIZWYuxyg9VhrUtm1eTT'
+          example: 'https://public.dendreo.com/4rsxg81/ical/t/MWl66AE0i7299JtHD04SG5yhICOTlMvuf23uHhO28i4nnQxe'
         created_at:
           type: string
           example: null
@@ -3053,23 +3057,24 @@ components:
           type: integer
         intitule:
           type: string
-          example: 'libero doloremque'
+          example: 'aut adipisci'
         cible:
           type: string
-          example: inter
+          example: intra
         id_parent:
           type: integer
           example: null
           nullable: true
         ordre:
           type: integer
-          example: 61
+          example: 91
         icon:
           type: string
-          example: cloturation
+          example: nego
         color:
           type: string
-          example: '#223c30'
+          example: '#79ca4d'
+          nullable: true
         type:
           type: string
           example: not_confirmed
@@ -3160,6 +3165,592 @@ components:
       properties:
         data:
           $ref: '#/components/schemas/EtapeProcess'
+    Facture:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 4125
+        type:
+          type: string
+          example: facture
+          description: '`facture` ou `avoir`. Un avoir annule tout ou partie de la facture désignée par `id_parent`.'
+        numero:
+          type: integer
+          example: 42
+        numero_complet:
+          type: string
+          example: FA-2026-0042
+        numero_perso:
+          type: string
+          example: null
+          nullable: true
+        interne:
+          type: boolean
+          example: false
+        statut_facturation:
+          type: string
+          example: validated
+        niveau_detail:
+          type: string
+          example: detail
+        id_centre_de_formation:
+          type: integer
+          example: 0
+        id_entreprise:
+          type: integer
+          example: 318
+        participant_id:
+          type: integer
+          example: null
+          nullable: true
+        id_opca:
+          type: integer
+          example: 0
+        id_avoir:
+          type: integer
+          example: 0
+        id_parent:
+          type: integer
+          example: 4125
+          nullable: true
+        id_doc_type:
+          type: integer
+          example: 3
+          nullable: true
+        bank_account_id:
+          type: integer
+          example: 1
+          nullable: true
+        raison_sociale:
+          type: string
+          example: 'Les Tilleuls SARL'
+        adresse:
+          type: string
+          example: '12 rue des Lilas'
+        code_postal:
+          type: string
+          example: '69003'
+        ville:
+          type: string
+          example: Lyon
+        pays_alpha2:
+          type: string
+          example: fr
+        siret:
+          type: string
+          example: '12345678900019'
+        num_tva_intra:
+          type: string
+          example: FR12123456789
+        reference_acheteur:
+          type: string
+          example: BC-2026-118
+        remarque:
+          type: string
+          example: ''
+        montant_total_ht:
+          type: number
+          example: 1200
+        montant_total_ttc:
+          type: number
+          example: 1440
+        montant_paiements:
+          type: number
+          example: 500
+          description: 'Règlements encaissés de la facture, sans ses factures liées.'
+        montant_paiements_en_attente:
+          type: number
+          example: 0
+          description: 'Règlements enregistrés sans date, donc pas encore encaissés.'
+        montant_finance:
+          type: number
+          example: 0
+        montant_finance_hors_formation:
+          type: number
+          example: 0
+        montant_refacture:
+          type: number
+          example: 0
+        taux_tva:
+          type: array
+          items:
+            type: number
+          example:
+            - 20
+          description: "Taux de TVA distincts des lignes de la facture, en ordre croissant (`[5.5, 20]`). Tableau vide quand la facture n'a pas de ligne. La V1 renvoie ce champ en chaîne séparée par des virgules (`5.50, 20.00`)."
+        type_financement:
+          type: array
+          items:
+            type: string
+          example:
+            - entreprise
+          description: "Types de financement distincts des financements liés à la facture, en ordre alphabétique. Valeurs courantes : `entreprise`, `participant`, `particulier`, `particulier_hors_bpf`, `opca`, `public`, `public_client`, `sous_traitance`, `entreprise_particulier`. Tableau vide quand la facture n'a pas de financement. La V1 renvoie ce champ en chaîne séparée par des virgules (`entreprise, opca`)."
+        montant_total_du:
+          type: number
+          example: 1440
+          description: 'Total TTC de la facture et de ses factures liées.'
+        montant_total_paiements:
+          type: number
+          example: 500
+          description: 'Règlements encaissés de la facture et de ses factures liées.'
+        montant_total_paiements_en_attente:
+          type: number
+          example: 0
+        remise:
+          type: number
+          example: 0
+        montant_total_tva:
+          type: number
+          example: 240
+        pourcentage_paiement:
+          type: number
+          example: 34.72
+          description: 'Part du montant dû réglée, en pourcentage avec 2 décimales (`33.33`). Vaut `100` pour une facture réglée, et dépasse `100` en cas de trop-perçu (`120` pour 20 % payés en trop).'
+        devise:
+          type: string
+          example: EUR
+          description: 'Code ISO 4217 de la devise du centre de la facture (`EUR`). Une facture du centre Global prend la devise du centre de sa première action de formation, et `EUR` à défaut. Tous les montants de la facture sont exprimés dans cette devise.'
+        public_url:
+          type: string
+          example: 'https://public.dendreo.com/4rsxg81/facture/jn3cwy5bmrmAcrrwkjkw5s53jzzvgn6jhf3t5pj5hjrd14dd3j3xs5kjmjAxkvrsmnv2wk6t326vcpj8'
+          nullable: true
+          description: "Lien de téléchargement de la facture, sans authentification : le fichier Factur-X quand la facture en a un, sinon le PDF. Ajouter `?inline=1` pour l'afficher dans le navigateur au lieu de le télécharger, et `?pdf=0` pour obtenir le document dans le format de son modèle au lieu du PDF. Vaut `null` pour une facture supprimée."
+        compte_cible:
+          type: string
+          example: '411000'
+        compte_cible_auxiliaire:
+          type: string
+          example: null
+          nullable: true
+        categorie_operation:
+          type: string
+          example: 'Prestations de services'
+        pays:
+          type: string
+          example: France
+        date_export_vente:
+          type: string
+          example: null
+          nullable: true
+        last_export_comptable_id:
+          type: integer
+          example: null
+          nullable: true
+          description: "Identifiant du dernier lot d'export comptable de la vente."
+        instruction_paiement:
+          type: string
+          example: virement
+        delai_jour:
+          type: string
+          example: 30_j
+          nullable: true
+          description: 'Code du délai de paiement, par exemple `reception`, `30_j`, `30_j_fdm`, `fdm_30_j`, `37_j_cdc` ou `manuel`.'
+        reference_paiement:
+          type: string
+          example: FA-2026-0042
+        date_emission:
+          type: string
+          example: '2026-03-02 00:00:00'
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+        date_operation:
+          type: string
+          example: '2026-03-02'
+          format: date
+          nullable: true
+        date_echeance:
+          type: string
+          example: '2026-04-01 00:00:00'
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+        date_paiement:
+          type: string
+          example: null
+          format: date
+          nullable: true
+        date_perte:
+          type: string
+          example: null
+          format: date
+          nullable: true
+        date_envoi:
+          type: string
+          example: '2026-03-02 00:00:00'
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+        date_envoi_duplicata:
+          type: string
+          example: null
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+        id_niveau_relance:
+          type: integer
+          example: 0
+        commentaires_niveau_relance:
+          type: string
+          example: null
+          nullable: true
+        date_relance_1:
+          type: string
+          example: null
+          nullable: true
+        date_relance_2:
+          type: string
+          example: null
+          nullable: true
+        date_mise_demeure:
+          type: string
+          example: null
+          nullable: true
+        date_export_reglement:
+          type: string
+          example: null
+          nullable: true
+        submitted_to_chorus_pro:
+          type: boolean
+          example: false
+        legal_scheme:
+          type: string
+          example: '0002'
+          nullable: true
+        legal_identifier:
+          type: string
+          example: '123456789'
+          nullable: true
+        peppol_scheme:
+          type: string
+          example: null
+          nullable: true
+        peppol_identifier:
+          type: string
+          example: null
+          nullable: true
+        e_invoice_provider_id:
+          type: integer
+          example: null
+          nullable: true
+        e_invoice_external_id:
+          type: string
+          example: null
+          nullable: true
+        e_invoice_status:
+          type: string
+          example: null
+          nullable: true
+        e_invoice_external_status:
+          type: string
+          example: null
+          nullable: true
+        e_invoice_error_reason:
+          type: string
+          example: null
+          nullable: true
+          description: 'Motif de rejet de la facture électronique, `null` sans rejet. Valeurs possibles : `legal_information_missing`, `incorrect_recipient`, `einvoicing_address_incorrect`, `unknown_transaction`, `po_reference_incorrect_or_missing`, `contract_reference_missing`, `vat_rate_incorrect`, `total_amount_incorrect`, `calculation_error`, `duplicate_invoice`, `double_invoicing`, `contract_terminated`, `unknown_issuer`, `finance_terms_incorrect`, `prices_incorrect`, `siret_incorrect_or_missing`, `routing_code_incorrect`, `reference_incorrect`, `quantity_incorrect`, `item_incorrect`, `item_quality_insufficient`, `delivery_issue`, `payment_terms_incorrect`, `other`, `unit_price_incorrect`, `discount_incorrect`, `bank_details_incorrect`, `missing_documents`, `validation_failure`, `invalid_signature`, `routing_failure`, `duplicated_invoice`, `sending_failure`, `b2g_checks_failure`, `attachment_reference_error`, `attachment_association_error`, `empty_file`, `invalid_file_type`, `syntax_error`, `attachment_size_exceeded`, `invalid_attachment_name`, `empty_attachment`, `invalid_attachment_extension`, `file_size_exceeded`, `antivirus_failure`, `transmission_unconfirmed`.'
+        e_invoice_external_error_reason:
+          type: string
+          example: null
+          nullable: true
+          description: 'Message de rejet renvoyé par la plateforme agréée quand la facture électronique est rejetée.'
+        e_reporting_flow:
+          type: string
+          example: null
+          nullable: true
+        e_reporting_last_declared_flow:
+          type: string
+          example: null
+          nullable: true
+        e_reporting_status:
+          type: string
+          example: null
+          nullable: true
+        e_reporting_error_reason:
+          type: string
+          example: null
+          nullable: true
+          description: 'Motif de refus de la déclaration e-reporting, `null` sans refus. Valeurs possibles : `payment_date_in_future`, `payment_date_before_invoice_date`, `invoice_date_in_future`, `transaction_date_in_future`.'
+        created_at:
+          type: string
+          example: '2026-03-02 10:15:00'
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_add:
+          type: integer
+          example: 12
+        updated_at:
+          type: string
+          example: '2026-03-20 14:02:11'
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_edit:
+          type: integer
+          example: 12
+        deleted_at:
+          type: string
+          example: null
+          nullable: true
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_delete:
+          type: integer
+          example: null
+          nullable: true
+        entreprise:
+          allOf:
+            -
+              $ref: '#/components/schemas/Entreprise'
+          nullable: true
+          description: "Présent uniquement avec `include=entreprise`. `null` quand la facture n'est pas adressée à une entreprise."
+        participant:
+          allOf:
+            -
+              $ref: '#/components/schemas/Participant'
+          nullable: true
+          description: "Présent uniquement avec `include=participant`. `null` quand la facture n'est pas adressée à un participant."
+        financeur:
+          allOf:
+            -
+              $ref: '#/components/schemas/Financeur'
+          nullable: true
+          description: "Présent uniquement avec `include=financeur`. `null` quand la facture n'est pas adressée à un financeur."
+        centre_de_formation:
+          allOf:
+            -
+              $ref: '#/components/schemas/CentresDeFormation'
+          nullable: true
+          description: 'Présent uniquement avec `include=centre_de_formation`. `null` pour une facture du centre Global.'
+        facture_origine:
+          allOf:
+            -
+              $ref: '#/components/schemas/Facture'
+          nullable: true
+          description: "Présent uniquement avec `include=facture_origine`. Facture annulée par l'avoir, sans ses propres includes. `null` pour une facture."
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/FactureDesc'
+          description: "Présent uniquement avec `include=details`. Lignes de la facture. Tableau vide quand elle n'en a pas."
+        reglements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+          description: "Présent uniquement avec `include=reglements`. Règlements de la facture. Tableau vide quand elle n'en a pas, ou quand elle est supprimée."
+        financements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Financement'
+          description: "Présent uniquement avec `include=financements`. Financements liés à la facture, avec des totaux facturé et payé qui portent sur toutes les factures du financement. Tableau vide quand elle n'en a pas."
+        factur_x_generable:
+          type: boolean
+          nullable: true
+          description: "Présent uniquement si l'option Factur-X est activée sur le centre de la facture. `true` quand la version Factur-X de la facture peut être générée."
+        factur_x_pdf_generation_error_messages:
+          type: array
+          items:
+            type: string
+          description: "Présent uniquement si l'option Factur-X est activée sur le centre de la facture et que sa génération Factur-X n'est pas possible. Codes des champs à renseigner pour pouvoir générer la version Factur-X, par exemple `destinataire.adresse` ou `destinataire.code_postal`, et non des messages. Un code `config.*` vise la configuration du centre et non un champ du destinataire."
+      required:
+        - id
+        - created_at
+        - updated_at
+        - deleted_at
+      additionalProperties: true
+      description: 'Les champs additionnels du compte sont ajoutés à la ressource, sous leur nom de champ.'
+    FactureCollection:
+      type: object
+      required:
+        - data
+        - links
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Facture'
+        links:
+          $ref: '#/components/schemas/SimplePaginationLinks'
+        meta:
+          $ref: '#/components/schemas/SimplePaginationMeta'
+    FactureDesc:
+      type: object
+      properties:
+        id:
+          type: integer
+        created_at:
+          example: null
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        updated_at:
+          example: null
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_facture:
+          type: integer
+        id_financement:
+          type: integer
+          nullable: true
+        id_lfp:
+          type: integer
+          nullable: true
+        id_lfb:
+          type: integer
+          nullable: true
+        id_action_de_formation:
+          type: integer
+          nullable: true
+          description: '`null` pour une ligne hors formation.'
+        id_categorie_produit:
+          type: integer
+        id_lap:
+          type: integer
+          nullable: true
+        id_budget:
+          type: integer
+          nullable: true
+        intitule:
+          type: string
+          nullable: true
+        mode_compta:
+          type: string
+          nullable: true
+        compte:
+          type: string
+          nullable: true
+        categorie_operation:
+          type: string
+          nullable: true
+        intitule_formation:
+          type: string
+          nullable: true
+        intitule_court_formation:
+          type: string
+          nullable: true
+        id_add:
+          type: integer
+          nullable: true
+        id_edit:
+          type: integer
+          nullable: true
+        quantite:
+          type: number
+          nullable: true
+          description: 'Quantité facturée, avec 4 décimales.'
+        montant_unitaire_ht:
+          type: number
+          nullable: true
+          description: 'Prix unitaire HT, avec 4 décimales.'
+        montant_total_ht:
+          type: number
+          nullable: true
+        tva:
+          type: number
+          nullable: true
+        montant_total_ttc:
+          type: number
+          nullable: true
+      required:
+        - id
+        - created_at
+        - updated_at
+    FactureResponse:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/Facture'
+    Financement:
+      type: object
+      properties:
+        id:
+          type: integer
+        id_action_de_formation:
+          type: integer
+          example: 24
+        type:
+          type: string
+          example: entreprise
+        categorie:
+          type: string
+          example: ''
+        id_finance:
+          type: integer
+          example: 33
+          description: "Identifiant de l'entreprise financée."
+        id_financeur:
+          type: integer
+          example: 32
+        id_categorie_produit:
+          type: integer
+          example: 0
+        numero_dossier:
+          type: string
+          example: ''
+        regle_facturation:
+          type: string
+          example: null
+        montant_finance:
+          type: number
+          example: 100.0
+        montant_finance_hors_formation:
+          type: number
+          example: 0.0
+        montant_refacture:
+          type: number
+          example: 0.0
+        montant_total_finance:
+          type: number
+          example: 100.0
+          description: 'Total du financement : montant financé, hors formation et refacturé.'
+        montant_total_facture:
+          type: number
+          example: 0.0
+          description: 'Total facturé HT au titre du financement, sur toutes ses factures et pas seulement celle qui est retournée.'
+        montant_total_paye:
+          type: number
+          example: 0.0
+          description: 'Total payé HT au titre du financement, sur toutes ses factures et pas seulement celle qui est retournée.'
+        created_at:
+          type: string
+          example: null
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_add:
+          type: integer
+          example: null
+          nullable: true
+        updated_at:
+          type: string
+          example: null
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_edit:
+          type: integer
+          example: null
+          nullable: true
+        deleted_at:
+          type: string
+          example: null
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        id_delete:
+          type: integer
+          example: null
+          nullable: true
+      required:
+        - id
+        - created_at
+        - updated_at
+        - deleted_at
     Financeur:
       type: object
       properties:
@@ -3358,22 +3949,23 @@ components:
           example: null
         civilite:
           type: string
-          example: M.
+          example: Mme.
         nom:
           type: string
-          example: Gillet
+          example: Mendes
         nom_jeune_fille:
           type: string
           example: null
         prenom:
           type: string
-          example: Bernard
+          example: Brigitte
         color:
           type: string
           example: null
+          nullable: true
         date_de_naissance:
           type: string
-          example: '1974-10-31'
+          example: '1984-11-15'
           format: date
           nullable: true
         lieu_de_naissance:
@@ -3387,13 +3979,13 @@ components:
           example: null
         adresse:
           type: string
-          example: '86, rue Capucine Germain'
+          example: '8, rue Gilles Maury'
         code_postal:
           type: string
-          example: '27520'
+          example: '26560'
         ville:
           type: string
-          example: 'BOSGUERARD DE MARCOUVILLE'
+          example: 'VERS SUR MEOUGE'
         pays_alpha2:
           type: string
           example: fr
@@ -4074,6 +4666,7 @@ components:
         color:
           type: string
           example: '#692b45'
+          nullable: true
         status:
           type: boolean
           example: true
@@ -4185,7 +4778,7 @@ components:
           nullable: true
         color:
           type: string
-          description: "Couleur hexadécimale sur 6 caractères, avec ou sans `#`. Retournée préfixée `#`. Doit respecter l'expression régulière <code>/^#?[0-9a-fA-F]{6}$/</code>."
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: '#28a745'
           nullable: true
         status:
@@ -4224,7 +4817,7 @@ components:
           nullable: true
         color:
           type: string
-          description: "Couleur hexadécimale sur 6 caractères, avec ou sans `#`. Retournée préfixée `#`. Doit respecter l'expression régulière <code>/^#?[0-9a-fA-F]{6}$/</code>."
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: '#28a745'
           nullable: true
         status:
@@ -4365,7 +4958,7 @@ components:
         objectif_par_defaut:
           type: string
           description: ''
-          example: niveau4
+          example: niveau2
           enum:
             - niveau12
             - niveau3
@@ -4382,7 +4975,7 @@ components:
         nouveaute:
           type: boolean
           description: ''
-          example: true
+          example: false
           nullable: true
         catalogue:
           type: boolean
@@ -4396,12 +4989,12 @@ components:
           nullable: true
         color:
           type: string
-          description: "Couleur du module dans l'agenda, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>."
+          description: "Couleur du module dans l'agenda, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`."
           example: b943bb
           nullable: true
         color_adf_par_defaut:
           type: string
-          description: "Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>."
+          description: "Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`."
           example: 3c8dbc
           nullable: true
         id_responsable:
@@ -4669,7 +5262,7 @@ components:
           nullable: true
         id_formateur:
           type: integer
-          description: 'Formateur référent (id). Alternative : `id_externe_formateur`. Envoyer `null` réinitialise le référent ; `0` renvoie 422.'
+          description: 'Formateur référent (id). Alternative : `id_externe_formateur`. `null` ou `0` : aucun. Min : 0. Max : 2147483647.'
           example: 5
           nullable: true
         id_externe_formateur:
@@ -4679,7 +5272,7 @@ components:
           nullable: true
         id_entreprise_formateur:
           type: integer
-          description: 'Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module).'
+          description: 'Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module). `null` ou `0` : aucune. Min : 0. Max : 2147483647.'
           example: 8
           nullable: true
         formateurs:
@@ -4699,7 +5292,7 @@ components:
           nullable: true
         competences_list:
           type: string
-          description: 'Compétences **acquises** par intitulé (séparées par `;`) : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères.'
+          description: "Compétences **acquises** par intitulé, en liste d'intitulés ou séparées par `;` : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères."
           example: 'Écrire une classe;Gérer les exceptions'
           nullable: true
         competences_requises_ids:
@@ -4955,7 +5548,7 @@ components:
         objectif_par_defaut:
           type: string
           description: ''
-          example: niveau3
+          example: cqp_non_rs
           enum:
             - niveau12
             - niveau3
@@ -4972,7 +5565,7 @@ components:
         nouveaute:
           type: boolean
           description: ''
-          example: true
+          example: false
           nullable: true
         catalogue:
           type: boolean
@@ -4986,12 +5579,12 @@ components:
           nullable: true
         color:
           type: string
-          description: "Couleur du module dans l'agenda, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>."
+          description: "Couleur du module dans l'agenda, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`."
           example: b943bb
           nullable: true
         color_adf_par_defaut:
           type: string
-          description: "Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>."
+          description: "Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`."
           example: 3c8dbc
           nullable: true
         id_responsable:
@@ -5259,7 +5852,7 @@ components:
           nullable: true
         id_formateur:
           type: integer
-          description: 'Formateur référent (id). Alternative : `id_externe_formateur`. Envoyer `null` réinitialise le référent ; `0` renvoie 422.'
+          description: 'Formateur référent (id). Alternative : `id_externe_formateur`. `null` ou `0` : aucun. Min : 0. Max : 2147483647.'
           example: 5
           nullable: true
         id_externe_formateur:
@@ -5269,7 +5862,7 @@ components:
           nullable: true
         id_entreprise_formateur:
           type: integer
-          description: 'Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module).'
+          description: 'Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module). `null` ou `0` : aucune. Min : 0. Max : 2147483647.'
           example: 8
           nullable: true
         formateurs:
@@ -5289,7 +5882,7 @@ components:
           nullable: true
         competences_list:
           type: string
-          description: 'Compétences **acquises** par intitulé (séparées par `;`) : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères.'
+          description: "Compétences **acquises** par intitulé, en liste d'intitulés ou séparées par `;` : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères."
           example: 'Écrire une classe;Gérer les exceptions'
           nullable: true
         competences_requises_ids:
@@ -5452,7 +6045,7 @@ components:
           example: O-2026-0000
         entreprise_id:
           type: integer
-          example: 71
+          example: 35
         contact_id:
           type: integer
           example: null
@@ -5462,7 +6055,7 @@ components:
           example: null
         opportunite_etape_id:
           type: integer
-          example: 13
+          example: 11
         source_id:
           type: integer
           example: null
@@ -5603,7 +6196,7 @@ components:
           nullable: true
         color:
           type: string
-          description: 'Couleur hexadécimale (format `#RRGGBB` ou `#RGB`).'
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: '#a3d4f7'
           nullable: true
       required:
@@ -5621,7 +6214,7 @@ components:
           example: 60
         color:
           type: string
-          description: 'Couleur hexadécimale (format `#RRGGBB` ou `#RGB`).'
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: '#a3d4f7'
           nullable: true
     Participant:
@@ -5673,7 +6266,7 @@ components:
           nullable: true
         date_de_naissance:
           type: string
-          example: '2003-01-11'
+          example: '2003-01-24'
           format: date
           nullable: true
         ville_naissance:
@@ -5689,16 +6282,16 @@ components:
           example: '427, boulevard Richard'
         code_postal:
           type: string
-          example: '88390'
+          example: '98740'
         ville:
           type: string
-          example: 'DOMMARTIN AUX BOIS'
+          example: OMOA
         pays_alpha2:
           type: string
           example: fr
         id_entreprise:
           type: integer
-          example: 261
+          example: 25
         particulier:
           type: boolean
           example: false
@@ -5748,7 +6341,7 @@ components:
           nullable: true
         ical_url:
           type: string
-          example: 'https://public.dendreo.com/4rsxg81/ical/t/KDhEWeVpx9IsM54apQfsd3QBSSEalXosaKnNd5pYeGwU72Ey'
+          example: 'https://public.dendreo.com/4rsxg81/ical/t/mmVcBnJmzCtXTuiUhHZDV4yLtOm9mDYyOLP7LEzD8mIV82iu'
         id_centre_de_formation:
           type: string
           example: ''
@@ -6397,6 +6990,77 @@ components:
           description: "Id de l'Entreprise concerné par la date de changement d'Entreprise. Ce champ est requis lorsque <code>date_changement_entreprise</code> est présent."
           example: 10
           nullable: true
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+        centre_id:
+          type: integer
+          example: null
+          nullable: true
+        facture_id:
+          type: integer
+          example: null
+          nullable: true
+        emetteur_type:
+          type: string
+          example: null
+        emetteur_id:
+          type: integer
+          example: null
+          nullable: true
+        date:
+          type: string
+          example: '2026-12-09'
+          format: date
+          nullable: true
+        method:
+          type: string
+          nullable: true
+          example: null
+          description: "Moyen de paiement du règlement. Valeurs possibles : `virement`, `cheque`, `prelevement`, `cb`, `paypal`, `especes`, `stripe`, `cheque_formation`, `cheque_ancv`, `carte_cadeau`, `paiement_plusieurs_fois`, `autre`, ou une chaîne vide quand il n'est pas renseigné."
+        reference:
+          type: string
+          example: null
+        amount:
+          type: number
+          nullable: true
+          example: null
+        deposit:
+          type: number
+          example: null
+          nullable: true
+          description: "Pourcentage du montant facturé que représente le règlement quand c'est un acompte. `null`, `0` ou `100` pour un règlement qui n'est pas un acompte."
+        account_id:
+          type: integer
+          example: null
+          nullable: true
+        external_payment:
+          type: boolean
+          example: false
+        num_dossier_cpf:
+          type: string
+          example: null
+        date_rattachement_facture:
+          type: string
+          example: null
+        created_at:
+          type: string
+          example: null
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+        updated_at:
+          type: string
+          example: null
+          pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          nullable: true
+          description: "Heure de Paris (Europe/Paris), heure d'été comprise."
+      required:
+        - id
+        - created_at
+        - updated_at
     PermanentSession:
       type: object
       properties:
@@ -6404,7 +7068,7 @@ components:
           type: integer
         module_id:
           type: integer
-          example: 24
+          example: 15
         salle_de_formation_id:
           type: integer
           example: 13
@@ -6648,6 +7312,7 @@ components:
         color:
           type: string
           example: '#bd6da5'
+          nullable: true
         categorie_operation:
           type: string
           example: services
@@ -6656,7 +7321,7 @@ components:
           example: true
         created_at:
           type: string
-          example: '2026-11-24 16:25:39'
+          example: '2026-12-09 18:16:42'
           pattern: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
           nullable: true
           description: "Heure de Paris (Europe/Paris), heure d'été comprise."
@@ -6740,7 +7405,7 @@ components:
           example: Coaching
         color:
           type: string
-          description: "Couleur hexadécimale sur 3 ou 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière <code>/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>."
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: '#1b86d8'
           nullable: true
         categorie_operation:
@@ -6762,7 +7427,7 @@ components:
           example: Coaching
         color:
           type: string
-          description: "Couleur hexadécimale sur 3 ou 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière <code>/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>."
+          description: 'Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: '#1b86d8'
           nullable: true
         categorie_operation:
@@ -6783,10 +7448,10 @@ components:
           type: integer
         intitule:
           type: string
-          example: Lapis-lazuli
+          example: 'Jaune de Naples'
         name:
           type: string
-          example: Lapis-lazuli
+          example: 'Jaune de Naples'
         color:
           type: string
           example: null
@@ -6797,14 +7462,14 @@ components:
           nullable: true
         capacite_max:
           type: integer
-          example: 10
+          example: 25
         id_externe:
           type: string
           example: null
           nullable: true
         inside:
           type: boolean
-          example: false
+          example: true
         elearning:
           type: boolean
           example: false
@@ -6832,10 +7497,10 @@ components:
           nullable: true
         pays:
           type: string
-          example: countries.FR
+          example: France
         pays_alpha2:
           type: string
-          example: FR
+          example: fr
         nom_contact:
           type: string
           example: null
@@ -6878,16 +7543,16 @@ components:
           description: 'Identifiants des centres de formation de la salle, séparés par des virgules (`1,3`), ou `0` quand elle est visible de tous les centres. Le détail des centres est renvoyé par `include=centres`.'
         emplacement_cible:
           type: string
-          example: cdf_outside
+          example: interne
         emplacement_type:
           type: string
           example: CentresDeFormation
         emplacement_id:
           type: integer
-          example: 1
+          example: 2
         ical_url:
           type: string
-          example: 'https://public.dendreo.com/4rsxg81/ical/t/3Uq6z5rYr11fZGvpWNawElNmaRmjapfwfDgaQrYgscJRhul4'
+          example: 'https://public.dendreo.com/4rsxg81/ical/t/etdzrBD1Bt8OGxx1A11N1P3QHv24lbE52UNwPl0b57j0VcC6'
         image_map:
           type: string
           example: null
@@ -7008,7 +7673,7 @@ components:
           nullable: true
         color:
           type: string
-          description: "Couleur de la salle, code hexadécimal de 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière <code>/^#?[0-9a-fA-F]{6}$/</code>."
+          description: 'Couleur de la salle, code hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: FF0000
           nullable: true
         capacite_max:
@@ -7144,7 +7809,7 @@ components:
           nullable: true
         color:
           type: string
-          description: "Couleur de la salle, code hexadécimal de 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière <code>/^#?[0-9a-fA-F]{6}$/</code>."
+          description: 'Couleur de la salle, code hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.'
           example: FF0000
           nullable: true
         capacite_max:
@@ -7303,7 +7968,7 @@ components:
           type: array
           description: 'Tableau de rythmes de formation (valeurs entre 1 et 7 : `1` = En journée, `2` = En soirée, `3` = En semaine, `4` = Le week-end, `5` = Temps plein, `6` = Temps partiel, `7` = Plusieurs rythmes possibles), ou chaîne `"1,3,5"` équivalente. Absent : un rythme par défaut est appliqué (`En journée`). Une valeur `null` explicite est conservée telle quelle.'
           example:
-            - 4
+            - 3
           items:
             type: string
             enum:
@@ -7378,7 +8043,7 @@ components:
           type: array
           description: 'Tableau de rythmes de formation (valeurs entre 1 et 7 : `1` = En journée, `2` = En soirée, `3` = En semaine, `4` = Le week-end, `5` = Temps plein, `6` = Temps partiel, `7` = Plusieurs rythmes possibles), ou chaîne `"1,3,5"` équivalente.'
           example:
-            - 2
+            - 1
           items:
             type: string
             enum:
@@ -7449,13 +8114,13 @@ components:
           type: integer
         name:
           type: string
-          example: 'voluptatibus labore'
+          example: 'dolor distinctio'
         status:
           type: boolean
           example: true
         order:
           type: integer
-          example: 56
+          example: 10
         opportunites:
           type: array
           items:
@@ -7783,26 +8448,26 @@ paths:
               example:
                 data:
                   -
-                    date_action: '2026-02-20'
-                    date_relance: '2027-04-09'
-                    compte_rendu: 'Qui commodi incidunt iure odit. Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora.'
-                    priorite: 4
-                    id_categorie_ac: 46
-                    devis_id: 80
-                    id_entreprise: 98
+                    date_action: '2026-01-09'
+                    date_relance: '2027-02-02'
+                    compte_rendu: 'Et illum voluptatem et deleniti et. Pariatur cumque dolores sunt in et asperiores. Est modi sed vero voluptas aperiam aliquid ducimus. Natus expedita porro blanditiis quibusdam.'
+                    priorite: 2
+                    id_categorie_ac: 93
+                    devis_id: 21
+                    id_entreprise: 23
                     parent_id: null
                     created_at: null
                     id_add: null
                     updated_at: null
                     id_edit: null
                   -
-                    date_action: '2026-09-14'
-                    date_relance: '2027-02-18'
-                    compte_rendu: 'Delectus fugit qui repudiandae laboriosam. Alias tenetur ratione nemo voluptate accusamus ut et. Modi rerum ex repellendus assumenda et tenetur.'
+                    date_action: '2026-06-01'
+                    date_relance: '2027-03-05'
+                    compte_rendu: 'Sed quia veritatis aut autem temporibus ducimus et. Iusto nam vitae non laborum corrupti. Iure totam autem amet numquam.'
                     priorite: 2
-                    id_categorie_ac: 22
-                    devis_id: 59
-                    id_entreprise: 62
+                    id_categorie_ac: 77
+                    devis_id: 10
+                    id_entreprise: 59
                     parent_id: null
                     created_at: null
                     id_add: null
@@ -7878,8 +8543,8 @@ paths:
                 $ref: '#/components/schemas/ActionCommercialeResponse'
               example:
                 data:
-                  date_action: '2026-02-20'
-                  date_relance: '2027-04-09'
+                  date_action: '2026-03-04'
+                  date_relance: '2026-12-09'
                   compte_rendu: 'Qui commodi incidunt iure odit. Et modi ipsum nostrum omnis autem et consequatur. Dolores enim non facere tempora.'
                   priorite: 4
                   id_categorie_ac: 46
@@ -8257,7 +8922,7 @@ paths:
                     message_libre_exp: null
                     message_libre_exe: null
                     message_libre_exf: null
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/AJxmmsyVVfNn0JvY5cPrnXNaQZYU14obnENQTRazFhxuK8Kd'
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/Er8joGGl7Y7TYdaLLp2IbIrxHnd0RGHMWs0qXqOZSoZrbaWL'
                     created_at: null
                     id_add: null
                     updated_at: null
@@ -8325,7 +8990,7 @@ paths:
                     message_libre_exp: null
                     message_libre_exe: null
                     message_libre_exf: null
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/AJxmmsyVVfNn0JvY5cPrnXNaQZYU14obnENQTRazFhxuK8Kd'
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/Er8joGGl7Y7TYdaLLp2IbIrxHnd0RGHMWs0qXqOZSoZrbaWL'
                     created_at: null
                     id_add: null
                     updated_at: null
@@ -8439,7 +9104,7 @@ paths:
                   message_libre_exp: null
                   message_libre_exe: null
                   message_libre_exf: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/SfhNtcareYItxP1vE8UATjRBUKDNMK5U2NmHv6f5U3o6q5FV'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/aWFbapirhro6cZCPdplp5JZREfemPOjLl5IdHmVjjsucwkN3'
                   created_at: null
                   id_add: null
                   updated_at: null
@@ -8567,7 +9232,7 @@ paths:
                   message_libre_exp: null
                   message_libre_exe: null
                   message_libre_exf: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/3TtbgN92xYMzQgJI78mZvminWhboJ4dc9YqsjdgjhIS3emTk'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/V9V5t5Xc0Jd5ZXTLOUwl37KLKUgaE1CvyYDEBCLSw2xVfUJ4'
                   created_at: null
                   id_add: null
                   updated_at: null
@@ -8599,7 +9264,7 @@ paths:
     patch:
       summary: 'Mettre à jour une action de formation'
       operationId: actions-de-formation.update
-      description: "Seuls les champs envoyés sont modifiés. Un champ envoyé à `\"\"` ou `null` est vidé, sauf si sa description précise qu'il ne peut pas l'être. Les règles de validation de la création s'appliquent, avec les différences ci-dessous et celles indiquées champ par champ. Une règle non respectée renvoie 422.\n\n### Ajouter un module\n- `id_module` ou `id_externe_module` ajoute un module à l'ADF ; un module déjà présent ne se modifie pas avec cet endpoint.\n- `date_debut`, `date_fin`, `prix`, `duree`, `date_acces_debut` et `date_acces_fin` s'appliquent au module ajouté : ils sont refusés sans `id_module` dans la même requête.\n- Les dates obligatoires sont celles de la création. Le mode figé se lit sur `has_dates_contractuelles` s'il est envoyé, sinon sur l'ADF.\n- Les dates de l'ADF sont recalculées à partir de ses modules.\n\n### Champs réservés à la création\n- `type` et `mode_pricing`.\n- `salle_client`.\n- `id_formateur`, `id_externe_formateur` (alias V1 `formateur_id_externe`) et `id_entreprise_formateur` : le formateur se staffe sur le module ajouté à la création.\n\n### ADF supprimée ou inconnue\n- ADF supprimée : 404 avec le message `L'ADF est désactivée.`. La restaurer d'abord avec `POST /{id}/restore`.\n- ADF inconnue : 404 avec le message `Entité non trouvée.`."
+      description: "Seuls les champs envoyés sont modifiés. Un champ envoyé à `\"\"` ou `null` est vidé, sauf si sa description précise qu'il ne peut pas l'être. Un champ envoyé à la valeur que renvoie la consultation de l'ADF est ignoré, même s'il n'est pas modifiable : le `data` d'un GET peut être renvoyé tel quel. Font exception `date_debut` et `date_fin` envoyées avec `id_module`, qui positionnent le module ajouté, et `id_contact` envoyé avec une autre entreprise. Les règles de validation de la création s'appliquent, avec les différences ci-dessous et celles indiquées champ par champ. Une règle non respectée renvoie 422.\n\n### Ajouter un module\n- `id_module` ou `id_externe_module` ajoute un module à l'ADF ; un module déjà présent ne se modifie pas avec cet endpoint.\n- `date_debut`, `date_fin`, `prix`, `duree`, `date_acces_debut` et `date_acces_fin` s'appliquent au module ajouté : ils sont refusés sans `id_module` dans la même requête.\n- Les dates obligatoires sont celles de la création. Le mode figé se lit sur `has_dates_contractuelles` s'il est envoyé, sinon sur l'ADF.\n- Les dates de l'ADF sont recalculées à partir de ses modules.\n\n### Champs réservés à la création\n- `type` et `mode_pricing`.\n- `salle_client`.\n- `id_formateur`, `id_externe_formateur` (alias V1 `formateur_id_externe`) et `id_entreprise_formateur` : le formateur se staffe sur le module ajouté à la création.\n\n### ADF supprimée ou inconnue\n- ADF supprimée : 404 avec le message `L'ADF est désactivée.`. La restaurer d'abord avec `POST /{id}/restore`.\n- ADF inconnue : 404 avec le message `Entité non trouvée.`."
       responses:
         200:
           description: ''
@@ -8669,7 +9334,7 @@ paths:
                   message_libre_exp: null
                   message_libre_exe: null
                   message_libre_exf: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/l6tMIGEhGDdUWogq15qRRoLsgS0Lll4CBCGA0NPvR4jUvcER'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/p8eVG5JgJ2fnw2EmZ12xMJGShOyBb8X808LbF3zzxNtE38Uu'
                   created_at: null
                   id_add: null
                   updated_at: null
@@ -8835,7 +9500,7 @@ paths:
                   message_libre_exp: null
                   message_libre_exe: null
                   message_libre_exf: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/cin5NXMiOXOiUWp3rta4n2J0A2nG6JUPivB1SDmJXp6Ly8nq'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/zjB6deEm1cJobGu6nY4tpedtgIXksuSZW9vttu4MYx32wwwa'
                   created_at: null
                   id_add: null
                   updated_at: null
@@ -9040,7 +9705,7 @@ paths:
                     fonction: Etainier
                     email: suzanne.berger_432@test.test
                     telephone: '+3302 39 54 84 77'
-                    date_derniere_connexion: '2026-03-21 21:16:50'
+                    date_derniere_connexion: '2026-04-03 05:33:30'
                     use_email: false
                     use_signature: true
                     default_cdf_id: false
@@ -9060,7 +9725,7 @@ paths:
                     fonction: 'Praticien dentaire'
                     email: theodore.collet_6432@test.test
                     telephone: '+3301 60 37 76 69'
-                    date_derniere_connexion: '2026-03-04 16:18:57'
+                    date_derniere_connexion: '2026-03-16 23:35:37'
                     use_email: true
                     use_signature: false
                     default_cdf_id: false
@@ -9126,7 +9791,7 @@ paths:
                   fonction: Géodésien
                   email: raymond.pages_89365@test.test
                   telephone: '+3305 35 49 13 11'
-                  date_derniere_connexion: '2026-04-09 17:54:41'
+                  date_derniere_connexion: '2026-04-22 01:11:21'
                   use_email: false
                   use_signature: true
                   default_cdf_id: false
@@ -9207,7 +9872,7 @@ paths:
                   fonction: Etainier
                   email: suzanne.berger_432@test.test
                   telephone: '+3302 39 54 84 77'
-                  date_derniere_connexion: '2026-03-21 21:16:50'
+                  date_derniere_connexion: '2026-04-03 05:33:30'
                   use_email: false
                   use_signature: true
                   default_cdf_id: false
@@ -9261,7 +9926,7 @@ paths:
                   fonction: Géodésien
                   email: raymond.pages_89365@test.test
                   telephone: '+3305 35 49 13 11'
-                  date_derniere_connexion: '2026-04-09 17:54:41'
+                  date_derniere_connexion: '2026-04-22 01:11:21'
                   use_email: false
                   use_signature: true
                   default_cdf_id: false
@@ -9371,7 +10036,7 @@ paths:
                   fonction: Etainier
                   email: suzanne.berger_432@test.test
                   telephone: '+3302 39 54 84 77'
-                  date_derniere_connexion: '2026-03-21 21:16:50'
+                  date_derniere_connexion: '2026-04-03 05:33:30'
                   use_email: false
                   use_signature: true
                   default_cdf_id: false
@@ -9692,7 +10357,7 @@ paths:
                 data:
                   -
                     id_budget_type: null
-                    id_action_de_formation: 33
+                    id_action_de_formation: 17
                     devis_detail_id: null
                     id_module: null
                     id_lap: null
@@ -9718,7 +10383,7 @@ paths:
                     id_edit: null
                   -
                     id_budget_type: null
-                    id_action_de_formation: 34
+                    id_action_de_formation: 18
                     devis_detail_id: null
                     id_module: null
                     id_lap: null
@@ -9790,7 +10455,7 @@ paths:
               example:
                 data:
                   id_budget_type: null
-                  id_action_de_formation: 36
+                  id_action_de_formation: 20
                   devis_detail_id: null
                   id_module: null
                   id_lap: null
@@ -9877,7 +10542,7 @@ paths:
               example:
                 data:
                   id_budget_type: null
-                  id_action_de_formation: 35
+                  id_action_de_formation: 19
                   devis_detail_id: null
                   id_module: null
                   id_lap: null
@@ -9937,7 +10602,7 @@ paths:
               example:
                 data:
                   id_budget_type: null
-                  id_action_de_formation: 37
+                  id_action_de_formation: 21
                   devis_detail_id: null
                   id_module: null
                   id_lap: null
@@ -10720,7 +11385,7 @@ paths:
     patch:
       summary: 'Mettre à jour un module'
       operationId: modules.update
-      description: "Mise à jour **partielle** (seuls les champs envoyés sont modifiés). Un module garde le statut, composé ou simple, choisi à sa création : sur un **module maître**, **`modules_inclues_ids`** ou **`modules_inclues_ids_externes`** remplace ses sous-modules, et `mode_organisation`, les durées, le `planning_type` et la capacité (`nb_participants`, `nb_participants_min`) sont alors **recalculés automatiquement** à partir des sous-modules. Les valeurs de ces champs envoyées dans la même requête sont **ignorées et écrasées** par le recalcul.\n\n### Centres d'un module composé\n- Les centres du module composé (`id_centre_de_formation`) ne sont pas comparés à ceux de ses sous-modules, ni au changement des sous-modules ni au changement des centres : un partage différent est accepté sans erreur ni avertissement. Partagez le module composé avec les mêmes centres que chacun de ses sous-modules, pour qu'un centre qui voit le module composé voie aussi tous ses sous-modules.\n\n### Produit hors formation\n- Comme à la création, les champs propres aux formations envoyés pour un produit hors formation sont ignorés sans erreur."
+      description: "Mise à jour **partielle** (seuls les champs envoyés sont modifiés). Un champ envoyé avec la valeur que renvoie la récupération du module est ignoré : un module relu puis renvoyé, tel quel ou modifié, n'enregistre que les champs qui changent.\n\nUn module garde le statut, composé ou simple, choisi à sa création : sur un **module maître**, **`modules_inclues_ids`** ou **`modules_inclues_ids_externes`** remplace ses sous-modules, et `mode_organisation`, les durées, le `planning_type` et la capacité (`nb_participants`, `nb_participants_min`) sont alors **recalculés automatiquement** à partir des sous-modules. Les valeurs de ces champs envoyées dans la même requête sont **ignorées et écrasées** par le recalcul.\n\n### Centres d'un module composé\n- Les centres du module composé (`id_centre_de_formation`) ne sont pas comparés à ceux de ses sous-modules, ni au changement des sous-modules ni au changement des centres : un partage différent est accepté sans erreur ni avertissement. Partagez le module composé avec les mêmes centres que chacun de ses sous-modules, pour qu'un centre qui voit le module composé voie aussi tous ses sous-modules.\n\n### Produit hors formation\n- Comme à la création, les champs propres aux formations envoyés pour un produit hors formation sont ignorés sans erreur."
       responses:
         200:
           description: ''
@@ -12963,8 +13628,8 @@ paths:
                     site_internet: null
                     email_standard: zcollet@andre.com
                     adresse: '402, rue de Carre'
-                    code_postal: '14670'
-                    ville: 'ST PAIR'
+                    code_postal: '26190'
+                    ville: 'LE CHAFFAL'
                     pays: null
                     pays_alpha2: null
                     legal_scheme: '0009'
@@ -12997,7 +13662,7 @@ paths:
                     infos_adf: null
                     unread_notifications_count: null
                     auto_validate_inscriptions: false
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/0D5A36bvT1FEOjhtEpCEG3IeCMT0YIZWYuxyg9VhrUtm1eTT'
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/MWl66AE0i7299JtHD04SG5yhICOTlMvuf23uHhO28i4nnQxe'
                     created_at: null
                     id_add: null
                     updated_at: null
@@ -13028,8 +13693,8 @@ paths:
                     site_internet: null
                     email_standard: omarechal@laposte.net
                     adresse: '6, rue de Riou'
-                    code_postal: '71120'
-                    ville: BARON
+                    code_postal: '88500'
+                    ville: 'ST PRANCHER'
                     pays: null
                     pays_alpha2: null
                     legal_scheme: '0009'
@@ -13062,7 +13727,7 @@ paths:
                     infos_adf: null
                     unread_notifications_count: null
                     auto_validate_inscriptions: false
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/0D5A36bvT1FEOjhtEpCEG3IeCMT0YIZWYuxyg9VhrUtm1eTT'
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/MWl66AE0i7299JtHD04SG5yhICOTlMvuf23uHhO28i4nnQxe'
                     created_at: null
                     id_add: null
                     updated_at: null
@@ -13159,8 +13824,8 @@ paths:
                   site_internet: null
                   email_standard: zcollet@andre.com
                   adresse: '402, rue de Carre'
-                  code_postal: '77250'
-                  ville: 'MORET LOING ET ORVANNE'
+                  code_postal: '55400'
+                  ville: LANHERES
                   pays: null
                   pays_alpha2: null
                   legal_scheme: '0009'
@@ -13193,7 +13858,7 @@ paths:
                   infos_adf: null
                   unread_notifications_count: null
                   auto_validate_inscriptions: false
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/7Uso7FDmKCyKIw7DkTmzAYdm1xJmK0zh78GqGZTtnSffXLaq'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/oWr81ypJxcCXDONf8zpku6ONMrs2HxGVuDfRnnlMe0XtxEar'
                   created_at: null
                   id_add: null
                   updated_at: null
@@ -13228,6 +13893,756 @@ paths:
         name: id
         description: ''
         example: '9'
+        required: true
+        schema:
+          type: integer
+  /v2/factures:
+    get:
+      summary: 'Lister les factures'
+      operationId: factures.index
+      description: "Retourne les factures et les avoirs, par défaut triés par date d'émission puis par identifiant. Une facture supprimée n'est retournée qu'avec `filter[trashed]`.\n\nLes champs additionnels non chiffrés du compte, hors fichiers, boutons et appels d'API, sont aussi filtrables par `filter[<nom du champ>]` : valeur exacte pour un champ relation, date ou liste, `0`, `1`, `true` ou `false` pour un booléen, recherche partielle sinon."
+      parameters:
+        -
+          in: query
+          name: 'filter[id]'
+          description: 'Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+          required: false
+          schema:
+            type: array
+            description: 'Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[numero_complet]'
+          description: 'Valeur exacte. Plusieurs valeurs séparées par des virgules.'
+          required: false
+          schema:
+            type: array
+            description: 'Valeur exacte. Plusieurs valeurs séparées par des virgules.'
+            items:
+              type: string
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[id_entreprise]'
+          description: 'Entreprise destinataire de la facture. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+          required: false
+          schema:
+            type: array
+            description: 'Entreprise destinataire de la facture. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[participant_id]'
+          description: 'Participant destinataire de la facture. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+          required: false
+          schema:
+            type: array
+            description: 'Participant destinataire de la facture. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[id_opca]'
+          description: 'Financeur destinataire de la facture. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+          required: false
+          schema:
+            type: array
+            description: 'Financeur destinataire de la facture. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[id_parent]'
+          description: "Facture annulée par l'avoir : retourne les avoirs de ces factures. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture."
+          required: false
+          schema:
+            type: array
+            description: "Facture annulée par l'avoir : retourne les avoirs de ces factures. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture."
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[statut_facturation]'
+          description: 'Statut de facturation : `draft` pour un brouillon, `pending` pour une facture en attente, `validated` pour une facture validée. Plusieurs valeurs séparées par des virgules. Une autre valeur ne retourne aucune facture.'
+          example:
+            - validated
+          required: false
+          schema:
+            type: array
+            description: 'Statut de facturation : `draft` pour un brouillon, `pending` pour une facture en attente, `validated` pour une facture validée. Plusieurs valeurs séparées par des virgules. Une autre valeur ne retourne aucune facture.'
+            items:
+              type: string
+              enum:
+                - draft
+                - pending
+                - validated
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[id_action_de_formation]'
+          description: 'Factures dont au moins une ligne porte sur cette action de formation. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+          required: false
+          schema:
+            type: array
+            description: 'Factures dont au moins une ligne porte sur cette action de formation. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture.'
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[id_centre_de_formation]'
+          description: "Le centre Global se filtre avec `0`, il n'est jamais ajouté aux autres centres. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture."
+          required: false
+          schema:
+            type: array
+            description: "Le centre Global se filtre avec `0`, il n'est jamais ajouté aux autres centres. Entiers séparés par des virgules : une valeur non entière, seule ou dans une liste, ne retourne aucune facture."
+            items:
+              type: integer
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[type]'
+          description: '`facture` ne retourne que les factures, `avoir` que les avoirs. Une seule valeur est acceptée : une autre valeur ne retourne aucune facture. Sans ce filtre, factures et avoirs sont mélangés.'
+          example: avoir
+          required: false
+          schema:
+            type: string
+            description: '`facture` ne retourne que les factures, `avoir` que les avoirs. Une seule valeur est acceptée : une autre valeur ne retourne aucune facture. Sans ce filtre, factures et avoirs sont mélangés.'
+            example: avoir
+            enum:
+              - facture
+              - avoir
+        -
+          in: query
+          name: 'filter[echue_non_reglee]'
+          description: "`true` ne retourne que les factures échues non réglées, `false` toutes les autres, avoirs compris. Une facture est échue non réglée quand elle n'est ni payée (sans `date_paiement`) ni perdue (sans `date_perte`), n'est pas un avoir, et que sa `date_echeance` est antérieure à aujourd'hui. Une facture sans `date_echeance` payable en plusieurs fois l'est aussi quand aucun règlement n'est enregistré et que sa `date_emission` est antérieure à aujourd'hui. Une autre valeur que `true`, `false`, `1` ou `0` ne retourne aucune facture."
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: "`true` ne retourne que les factures échues non réglées, `false` toutes les autres, avoirs compris. Une facture est échue non réglée quand elle n'est ni payée (sans `date_paiement`) ni perdue (sans `date_perte`), n'est pas un avoir, et que sa `date_echeance` est antérieure à aujourd'hui. Une facture sans `date_echeance` payable en plusieurs fois l'est aussi quand aucun règlement n'est enregistré et que sa `date_emission` est antérieure à aujourd'hui. Une autre valeur que `true`, `false`, `1` ou `0` ne retourne aucune facture."
+            example: true
+        -
+          in: query
+          name: 'filter[date_emission]'
+          description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[date_emission]=>=2026-01-01,<=2026-12-31`. Une date mal formée (`31/01/2026`) ne retourne aucune facture, sans erreur."
+          required: false
+          schema:
+            type: array
+            description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[date_emission]=>=2026-01-01,<=2026-12-31`. Une date mal formée (`31/01/2026`) ne retourne aucune facture, sans erreur."
+            items:
+              type: string
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[date_paiement]'
+          description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[date_paiement]=>=2026-01-01,<=2026-12-31`. Une facture non payée n'a pas de `date_paiement` : elle n'est retournée par aucun filtre sur cette date. Une date mal formée (`31/01/2026`) ne retourne aucune facture, sans erreur."
+          required: false
+          schema:
+            type: array
+            description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[date_paiement]=>=2026-01-01,<=2026-12-31`. Une facture non payée n'a pas de `date_paiement` : elle n'est retournée par aucun filtre sur cette date. Une date mal formée (`31/01/2026`) ne retourne aucune facture, sans erreur."
+            items:
+              type: string
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[date_echeance]'
+          description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[date_echeance]=>=2026-01-01,<=2026-12-31`. Une date mal formée (`31/01/2026`) ne retourne aucune facture, sans erreur."
+          required: false
+          schema:
+            type: array
+            description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[date_echeance]=>=2026-01-01,<=2026-12-31`. Une date mal formée (`31/01/2026`) ne retourne aucune facture, sans erreur."
+            items:
+              type: string
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[trashed]'
+          description: "Sans ce filtre, les fiches supprimées sont exclues : `with` les inclut, `only` ne renvoie qu'elles."
+          required: false
+          schema:
+            type: string
+            description: "Sans ce filtre, les fiches supprimées sont exclues : `with` les inclut, `only` ne renvoie qu'elles."
+            enum:
+              - with
+              - only
+        -
+          in: query
+          name: 'filter[created_at]'
+          description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[created_at]=>=2026-01-01,<=2026-12-31`."
+          required: false
+          schema:
+            type: array
+            description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[created_at]=>=2026-01-01,<=2026-12-31`."
+            items:
+              type: string
+          style: form
+          explode: false
+        -
+          in: query
+          name: 'filter[updated_at]'
+          description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[updated_at]=>=2026-01-01,<=2026-12-31`."
+          required: false
+          schema:
+            type: array
+            description: "Date (`2026-01-31`) ou date et heure (`2026-01-31 09:00:00`), précédée d'un opérateur `>=`, `<=`, `>`, `<`, `=` ou `<>`. Sans opérateur, recherche par préfixe (`2026`, `2026-01`). Une valeur qui n'est pas une date ne renvoie rien. Pour encadrer une période, séparer les conditions par une virgule : `filter[updated_at]=>=2026-01-01,<=2026-12-31`."
+            items:
+              type: string
+          style: form
+          explode: false
+        -
+          in: query
+          name: include
+          description: "Relations à inclure dans la réponse, séparées par des virgules. `entreprise`, `participant` et `financeur` portent sur le destinataire de la facture, `null` quand elle n'est pas adressée à ce type de destinataire. `facture_origine` est la facture annulée par un avoir, sans ses propres includes. `details` ajoute les lignes de la facture, seul moyen de les obtenir. `reglements` ajoute les règlements, dont le moyen de paiement est le champ `method`. `financements` ajoute les financements liés à la facture, avec des totaux facturé et payé qui portent sur toutes les factures du financement."
+          required: false
+          schema:
+            type: array
+            description: "Relations à inclure dans la réponse, séparées par des virgules. `entreprise`, `participant` et `financeur` portent sur le destinataire de la facture, `null` quand elle n'est pas adressée à ce type de destinataire. `facture_origine` est la facture annulée par un avoir, sans ses propres includes. `details` ajoute les lignes de la facture, seul moyen de les obtenir. `reglements` ajoute les règlements, dont le moyen de paiement est le champ `method`. `financements` ajoute les financements liés à la facture, avec des totaux facturé et payé qui portent sur toutes les factures du financement."
+            items:
+              type: string
+              enum:
+                - entreprise
+                - participant
+                - financeur
+                - centre_de_formation
+                - facture_origine
+                - details
+                - reglements
+                - financements
+          style: form
+          explode: false
+        -
+          in: query
+          name: sort
+          description: 'Champs de tri, séparés par des virgules. Préfixer un champ par `-` pour un ordre décroissant. Sans `sort`, tri par `date_emission` croissant. À valeur égale, les factures sont départagées par identifiant croissant.'
+          required: false
+          schema:
+            type: array
+            description: 'Champs de tri, séparés par des virgules. Préfixer un champ par `-` pour un ordre décroissant. Sans `sort`, tri par `date_emission` croissant. À valeur égale, les factures sont départagées par identifiant croissant.'
+            items:
+              type: string
+              enum:
+                - date_emission
+                - '-date_emission'
+                - numero_complet
+                - '-numero_complet'
+                - date_echeance
+                - '-date_echeance'
+                - montant_total_ttc
+                - '-montant_total_ttc'
+                - created_at
+                - '-created_at'
+                - updated_at
+                - '-updated_at'
+                - id
+                - '-id'
+          style: form
+          explode: false
+        -
+          in: query
+          name: page
+          description: 'Numéro de la page, à partir de 1.'
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+            description: 'Numéro de la page, à partir de 1.'
+        -
+          in: query
+          name: per_page
+          description: "Nombre d'éléments par page, 15 par défaut et 100 au plus : une valeur supérieure est ramenée à 100."
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 15
+            description: "Nombre d'éléments par page, 15 par défaut et 100 au plus : une valeur supérieure est ramenée à 100."
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactureCollection'
+              example:
+                data:
+                  -
+                    id: 4125
+                    type: facture
+                    numero: 42
+                    numero_complet: FA-2026-0042
+                    numero_perso: null
+                    interne: false
+                    statut_facturation: validated
+                    niveau_detail: detail
+                    id_centre_de_formation: 0
+                    id_entreprise: 318
+                    participant_id: null
+                    id_opca: 0
+                    id_avoir: 0
+                    id_parent: null
+                    id_doc_type: 3
+                    bank_account_id: 1
+                    raison_sociale: 'Les Tilleuls SARL'
+                    adresse: '12 rue des Lilas'
+                    code_postal: '69003'
+                    ville: Lyon
+                    pays_alpha2: fr
+                    siret: '12345678900019'
+                    num_tva_intra: FR12123456789
+                    reference_acheteur: BC-2026-118
+                    remarque: ''
+                    montant_total_ht: 1200
+                    montant_total_ttc: 1440
+                    montant_paiements: 500
+                    montant_paiements_en_attente: 0
+                    montant_finance: 0
+                    montant_finance_hors_formation: 0
+                    montant_refacture: 0
+                    taux_tva:
+                      - 20
+                    type_financement:
+                      - entreprise
+                    montant_total_du: 1440
+                    montant_total_paiements: 500
+                    montant_total_paiements_en_attente: 0
+                    remise: 0
+                    montant_total_tva: 240
+                    pourcentage_paiement: 34.72
+                    devise: EUR
+                    public_url: 'https://public.dendreo.com/4rsxg81/facture/jn3cwy5bmrmAcrrwkjkw5s53jzzvgn6jhf3t5pj5hjrd14dd3j3xs5kjmjAxkvrsmnv2wk6t326vcpj8'
+                    compte_cible: '411000'
+                    compte_cible_auxiliaire: null
+                    categorie_operation: 'Prestations de services'
+                    pays: France
+                    date_export_vente: null
+                    last_export_comptable_id: null
+                    instruction_paiement: virement
+                    delai_jour: 30_j
+                    reference_paiement: FA-2026-0042
+                    date_emission: '2026-03-02 00:00:00'
+                    date_operation: '2026-03-02'
+                    date_echeance: '2026-04-01 00:00:00'
+                    date_paiement: null
+                    date_perte: null
+                    date_envoi: '2026-03-02 00:00:00'
+                    date_envoi_duplicata: null
+                    id_niveau_relance: 0
+                    commentaires_niveau_relance: null
+                    date_relance_1: null
+                    date_relance_2: null
+                    date_mise_demeure: null
+                    date_export_reglement: null
+                    submitted_to_chorus_pro: false
+                    legal_scheme: '0002'
+                    legal_identifier: '123456789'
+                    peppol_scheme: null
+                    peppol_identifier: null
+                    e_invoice_provider_id: null
+                    e_invoice_external_id: null
+                    e_invoice_status: null
+                    e_invoice_external_status: null
+                    e_invoice_error_reason: null
+                    e_invoice_external_error_reason: null
+                    e_reporting_flow: null
+                    e_reporting_last_declared_flow: null
+                    e_reporting_status: null
+                    e_reporting_error_reason: null
+                    created_at: '2026-03-02 10:15:00'
+                    id_add: 12
+                    updated_at: '2026-03-20 14:02:11'
+                    id_edit: 12
+                    deleted_at: null
+                    id_delete: null
+                  -
+                    id: 4130
+                    type: avoir
+                    numero: 3
+                    numero_complet: AV-2026-0003
+                    numero_perso: null
+                    interne: false
+                    statut_facturation: validated
+                    niveau_detail: detail
+                    id_centre_de_formation: 0
+                    id_entreprise: 318
+                    participant_id: null
+                    id_opca: 0
+                    id_avoir: 0
+                    id_parent: 4125
+                    id_doc_type: 3
+                    bank_account_id: 1
+                    raison_sociale: 'Les Tilleuls SARL'
+                    adresse: '12 rue des Lilas'
+                    code_postal: '69003'
+                    ville: Lyon
+                    pays_alpha2: fr
+                    siret: '12345678900019'
+                    num_tva_intra: FR12123456789
+                    reference_acheteur: BC-2026-118
+                    remarque: ''
+                    montant_total_ht: -200
+                    montant_total_ttc: -240
+                    montant_paiements: 0
+                    montant_paiements_en_attente: 0
+                    montant_finance: 0
+                    montant_finance_hors_formation: 0
+                    montant_refacture: 0
+                    taux_tva:
+                      - 20
+                    type_financement:
+                      - entreprise
+                    montant_total_du: -240
+                    montant_total_paiements: 0
+                    montant_total_paiements_en_attente: 0
+                    remise: 0
+                    montant_total_tva: -40
+                    pourcentage_paiement: 0
+                    devise: EUR
+                    public_url: 'https://public.dendreo.com/4rsxg81/facture/g36d37dlkjww99tpmng2wy5fn8cwgrk23z1t5pj5h3ydmnjAg2vwAt6h3r725z6p48A22ns54zmAcpj8'
+                    compte_cible: '411000'
+                    compte_cible_auxiliaire: null
+                    categorie_operation: 'Prestations de services'
+                    pays: France
+                    date_export_vente: null
+                    last_export_comptable_id: null
+                    instruction_paiement: virement
+                    delai_jour: 30_j
+                    reference_paiement: AV-2026-0003
+                    date_emission: '2026-03-25 00:00:00'
+                    date_operation: '2026-03-25'
+                    date_echeance: '2026-03-25 00:00:00'
+                    date_paiement: null
+                    date_perte: null
+                    date_envoi: null
+                    date_envoi_duplicata: null
+                    id_niveau_relance: 0
+                    commentaires_niveau_relance: null
+                    date_relance_1: null
+                    date_relance_2: null
+                    date_mise_demeure: null
+                    date_export_reglement: null
+                    submitted_to_chorus_pro: false
+                    legal_scheme: '0002'
+                    legal_identifier: '123456789'
+                    peppol_scheme: null
+                    peppol_identifier: null
+                    e_invoice_provider_id: null
+                    e_invoice_external_id: null
+                    e_invoice_status: null
+                    e_invoice_external_status: null
+                    e_invoice_error_reason: null
+                    e_invoice_external_error_reason: null
+                    e_reporting_flow: null
+                    e_reporting_last_declared_flow: null
+                    e_reporting_status: null
+                    e_reporting_error_reason: null
+                    created_at: '2026-03-25 09:00:00'
+                    id_add: 12
+                    updated_at: '2026-03-25 09:00:00'
+                    id_edit: 12
+                    deleted_at: null
+                    id_delete: null
+                links:
+                  first: '/?page=1'
+                  last: null
+                  prev: null
+                  next: null
+                meta:
+                  current_page: 1
+                  current_page_url: '/?page=1'
+                  from: 1
+                  path: /
+                  per_page: 15
+                  to: 2
+        400:
+          description: 'Paramètre de requête invalide'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                message: 'Le(s) filtre(s) demandé(s) `filtre_invalide` ne sont pas autorisé(s).'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          description: 'Droits insuffisants'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKeyError'
+              example:
+                status: failure
+                errors:
+                  - 'La clef API fournie ne possède pas les droits de lecture sur "Factures" (key = ''Ma clé'').'
+      tags:
+        - Factures
+  '/v2/factures/{id}':
+    get:
+      summary: 'Récupérer une facture'
+      operationId: factures.show
+      description: 'Retourne une facture ou un avoir, y compris supprimé : `deleted_at` est alors renseigné.'
+      parameters:
+        -
+          in: query
+          name: include
+          description: "Relations à inclure dans la réponse, séparées par des virgules. `entreprise`, `participant` et `financeur` portent sur le destinataire de la facture, `null` quand elle n'est pas adressée à ce type de destinataire. `facture_origine` est la facture annulée par un avoir, sans ses propres includes. `details` ajoute les lignes de la facture, seul moyen de les obtenir. `reglements` ajoute les règlements, dont le moyen de paiement est le champ `method`. `financements` ajoute les financements liés à la facture, avec des totaux facturé et payé qui portent sur toutes les factures du financement."
+          required: false
+          schema:
+            type: array
+            description: "Relations à inclure dans la réponse, séparées par des virgules. `entreprise`, `participant` et `financeur` portent sur le destinataire de la facture, `null` quand elle n'est pas adressée à ce type de destinataire. `facture_origine` est la facture annulée par un avoir, sans ses propres includes. `details` ajoute les lignes de la facture, seul moyen de les obtenir. `reglements` ajoute les règlements, dont le moyen de paiement est le champ `method`. `financements` ajoute les financements liés à la facture, avec des totaux facturé et payé qui portent sur toutes les factures du financement."
+            items:
+              type: string
+              enum:
+                - entreprise
+                - participant
+                - financeur
+                - centre_de_formation
+                - facture_origine
+                - details
+                - reglements
+                - financements
+          style: form
+          explode: false
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactureResponse'
+              examples:
+                example1:
+                  summary: Facture
+                  value:
+                    data:
+                      id: 4125
+                      type: facture
+                      numero: 42
+                      numero_complet: FA-2026-0042
+                      numero_perso: null
+                      interne: false
+                      statut_facturation: validated
+                      niveau_detail: detail
+                      id_centre_de_formation: 0
+                      id_entreprise: 318
+                      participant_id: null
+                      id_opca: 0
+                      id_avoir: 0
+                      id_parent: null
+                      id_doc_type: 3
+                      bank_account_id: 1
+                      raison_sociale: 'Les Tilleuls SARL'
+                      adresse: '12 rue des Lilas'
+                      code_postal: '69003'
+                      ville: Lyon
+                      pays_alpha2: fr
+                      siret: '12345678900019'
+                      num_tva_intra: FR12123456789
+                      reference_acheteur: BC-2026-118
+                      remarque: ''
+                      montant_total_ht: 1200
+                      montant_total_ttc: 1440
+                      montant_paiements: 500
+                      montant_paiements_en_attente: 0
+                      montant_finance: 0
+                      montant_finance_hors_formation: 0
+                      montant_refacture: 0
+                      taux_tva:
+                        - 20
+                      type_financement:
+                        - entreprise
+                      montant_total_du: 1440
+                      montant_total_paiements: 500
+                      montant_total_paiements_en_attente: 0
+                      remise: 0
+                      montant_total_tva: 240
+                      pourcentage_paiement: 34.72
+                      devise: EUR
+                      public_url: 'https://public.dendreo.com/4rsxg81/facture/kbcxk9trlfzg37brnm5A97s5jjxAcs64mv6t5pj5hj6hst6w3r6tmAsbgnqvs6lrg8l27srl3n2fcpj8'
+                      compte_cible: '411000'
+                      compte_cible_auxiliaire: null
+                      categorie_operation: 'Prestations de services'
+                      pays: France
+                      date_export_vente: null
+                      last_export_comptable_id: null
+                      instruction_paiement: virement
+                      delai_jour: 30_j
+                      reference_paiement: FA-2026-0042
+                      date_emission: '2026-03-02 00:00:00'
+                      date_operation: '2026-03-02'
+                      date_echeance: '2026-04-01 00:00:00'
+                      date_paiement: null
+                      date_perte: null
+                      date_envoi: '2026-03-02 00:00:00'
+                      date_envoi_duplicata: null
+                      id_niveau_relance: 0
+                      commentaires_niveau_relance: null
+                      date_relance_1: null
+                      date_relance_2: null
+                      date_mise_demeure: null
+                      date_export_reglement: null
+                      submitted_to_chorus_pro: false
+                      legal_scheme: '0002'
+                      legal_identifier: '123456789'
+                      peppol_scheme: null
+                      peppol_identifier: null
+                      e_invoice_provider_id: null
+                      e_invoice_external_id: null
+                      e_invoice_status: null
+                      e_invoice_external_status: null
+                      e_invoice_error_reason: null
+                      e_invoice_external_error_reason: null
+                      e_reporting_flow: null
+                      e_reporting_last_declared_flow: null
+                      e_reporting_status: null
+                      e_reporting_error_reason: null
+                      created_at: '2026-03-02 10:15:00'
+                      id_add: 12
+                      updated_at: '2026-03-20 14:02:11'
+                      id_edit: 12
+                      deleted_at: null
+                      id_delete: null
+                example2:
+                  summary: Avoir
+                  value:
+                    data:
+                      id: 4130
+                      type: avoir
+                      numero: 3
+                      numero_complet: AV-2026-0003
+                      numero_perso: null
+                      interne: false
+                      statut_facturation: validated
+                      niveau_detail: detail
+                      id_centre_de_formation: 0
+                      id_entreprise: 318
+                      participant_id: null
+                      id_opca: 0
+                      id_avoir: 0
+                      id_parent: 4125
+                      id_doc_type: 3
+                      bank_account_id: 1
+                      raison_sociale: 'Les Tilleuls SARL'
+                      adresse: '12 rue des Lilas'
+                      code_postal: '69003'
+                      ville: Lyon
+                      pays_alpha2: fr
+                      siret: '12345678900019'
+                      num_tva_intra: FR12123456789
+                      reference_acheteur: BC-2026-118
+                      remarque: ''
+                      montant_total_ht: -200
+                      montant_total_ttc: -240
+                      montant_paiements: 0
+                      montant_paiements_en_attente: 0
+                      montant_finance: 0
+                      montant_finance_hors_formation: 0
+                      montant_refacture: 0
+                      taux_tva:
+                        - 20
+                      type_financement:
+                        - entreprise
+                      montant_total_du: -240
+                      montant_total_paiements: 0
+                      montant_total_paiements_en_attente: 0
+                      remise: 0
+                      montant_total_tva: -40
+                      pourcentage_paiement: 0
+                      devise: EUR
+                      public_url: 'https://public.dendreo.com/4rsxg81/facture/m8wAqnzsp1ztc9sskbAwg8tvjz7gwmztkz3t5pj5hj7x2tdhg2xwkz6rk8wx48klkqyd2mlljzhg4pj8'
+                      compte_cible: '411000'
+                      compte_cible_auxiliaire: null
+                      categorie_operation: 'Prestations de services'
+                      pays: France
+                      date_export_vente: null
+                      last_export_comptable_id: null
+                      instruction_paiement: virement
+                      delai_jour: 30_j
+                      reference_paiement: AV-2026-0003
+                      date_emission: '2026-03-25 00:00:00'
+                      date_operation: '2026-03-25'
+                      date_echeance: '2026-03-25 00:00:00'
+                      date_paiement: null
+                      date_perte: null
+                      date_envoi: null
+                      date_envoi_duplicata: null
+                      id_niveau_relance: 0
+                      commentaires_niveau_relance: null
+                      date_relance_1: null
+                      date_relance_2: null
+                      date_mise_demeure: null
+                      date_export_reglement: null
+                      submitted_to_chorus_pro: false
+                      legal_scheme: '0002'
+                      legal_identifier: '123456789'
+                      peppol_scheme: null
+                      peppol_identifier: null
+                      e_invoice_provider_id: null
+                      e_invoice_external_id: null
+                      e_invoice_status: null
+                      e_invoice_external_status: null
+                      e_invoice_error_reason: null
+                      e_invoice_external_error_reason: null
+                      e_reporting_flow: null
+                      e_reporting_last_declared_flow: null
+                      e_reporting_status: null
+                      e_reporting_error_reason: null
+                      created_at: '2026-03-25 09:00:00'
+                      id_add: 12
+                      updated_at: '2026-03-25 09:00:00'
+                      id_edit: 12
+                      deleted_at: null
+                      id_delete: null
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          description: 'Droits insuffisants'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKeyError'
+              example:
+                status: failure
+                errors:
+                  - 'La clef API fournie ne possède pas les droits de lecture sur "Factures" (key = ''Ma clé'').'
+        404:
+          description: 'Entité non trouvée'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                message: 'Entité non trouvée.'
+      tags:
+        - Factures
+    parameters:
+      -
+        in: path
+        name: id
+        description: ''
+        example: '4125'
         required: true
         schema:
           type: integer
@@ -13392,11 +14807,11 @@ paths:
                     data:
                       -
                         opca: false
-                        raison_sociale: 'Mallet Faure S.A.R.L.'
+                        raison_sociale: 'Berger SAS'
                         legal_scheme: '0009'
-                        legal_identifier: '581 194 164 54212'
+                        legal_identifier: '517 004 321 49022'
                         peppol_scheme: '0009'
-                        peppol_identifier: '581 194 164 54212'
+                        peppol_identifier: '517 004 321 49022'
                         num_tva_intra: null
                         tva: null
                         description: null
@@ -13416,11 +14831,11 @@ paths:
                         deleted_at: null
                       -
                         opca: false
-                        raison_sociale: 'Gerard SAS'
+                        raison_sociale: Meyer
                         legal_scheme: '0009'
-                        legal_identifier: '758 539 316 09871'
+                        legal_identifier: '304 900 343 00522'
                         peppol_scheme: '0009'
-                        peppol_identifier: '758 539 316 09871'
+                        peppol_identifier: '304 900 343 00522'
                         num_tva_intra: null
                         tva: null
                         description: null
@@ -13777,13 +15192,13 @@ paths:
               example:
                 data:
                   -
-                    name: 'voluptatibus labore'
+                    name: 'dolor distinctio'
                     status: true
-                    order: 56
+                    order: 10
                   -
-                    name: 'blanditiis non'
+                    name: 'et ducimus'
                     status: true
-                    order: 14
+                    order: 21
                 links:
                   first: '/?page=1'
                   last: null
@@ -14785,14 +16200,14 @@ paths:
                     fonction: null
                     statut_bpf: salarie
                     niveau_diplome: null
-                    date_de_naissance: '2003-01-11'
+                    date_de_naissance: '2003-01-24'
                     ville_naissance: null
                     departement_naissance: null
                     adresse: '427, boulevard Richard'
-                    code_postal: '88390'
-                    ville: 'DOMMARTIN AUX BOIS'
+                    code_postal: '98740'
+                    ville: OMOA
                     pays_alpha2: fr
-                    id_entreprise: 261
+                    id_entreprise: 25
                     particulier: false
                     id_externe: null
                     global_visible: false
@@ -14805,7 +16220,7 @@ paths:
                     langue_principale: null
                     langues_secondaires: []
                     post_it_commercial: null
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/KDhEWeVpx9IsM54apQfsd3QBSSEalXosaKnNd5pYeGwU72Ey'
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/mmVcBnJmzCtXTuiUhHZDV4yLtOm9mDYyOLP7LEzD8mIV82iu'
                     id_centre_de_formation: ''
                     pays: France
                     pays_naissance: null
@@ -14830,14 +16245,14 @@ paths:
                     fonction: null
                     statut_bpf: salarie
                     niveau_diplome: null
-                    date_de_naissance: '1974-10-02'
+                    date_de_naissance: '1974-10-15'
                     ville_naissance: null
                     departement_naissance: null
                     adresse: '888, avenue Thibault Tessier'
-                    code_postal: '03330'
-                    ville: VALIGNAT
+                    code_postal: '64410'
+                    ville: MALAUSSANNE
                     pays_alpha2: fr
-                    id_entreprise: 262
+                    id_entreprise: 26
                     particulier: false
                     id_externe: null
                     global_visible: false
@@ -14850,7 +16265,7 @@ paths:
                     langue_principale: null
                     langues_secondaires: []
                     post_it_commercial: null
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/KDhEWeVpx9IsM54apQfsd3QBSSEalXosaKnNd5pYeGwU72Ey'
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/mmVcBnJmzCtXTuiUhHZDV4yLtOm9mDYyOLP7LEzD8mIV82iu'
                     id_centre_de_formation: ''
                     pays: France
                     pays_naissance: null
@@ -14921,14 +16336,14 @@ paths:
                   fonction: null
                   statut_bpf: salarie
                   niveau_diplome: null
-                  date_de_naissance: '1988-07-09'
+                  date_de_naissance: '1988-07-21'
                   ville_naissance: null
                   departement_naissance: null
                   adresse: '54, avenue Becker'
-                  code_postal: '31110'
-                  ville: 'BOURG D OUEIL'
+                  code_postal: '14140'
+                  ville: 'VAL DE VIE'
                   pays_alpha2: fr
-                  id_entreprise: 264
+                  id_entreprise: 28
                   particulier: false
                   id_externe: null
                   global_visible: false
@@ -14941,7 +16356,7 @@ paths:
                   langue_principale: null
                   langues_secondaires: []
                   post_it_commercial: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/9UZFgWjr9qTedWYKIJHqv2wh613TlL3pPinBF4f2cH7dYZaW'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/BOF0Mh3gLpukG1E5466WKqgCZkwx34AIyYN1APEeV2ssv2g0'
                   id_centre_de_formation: ''
                   pays: France
                   pays_naissance: null
@@ -15029,14 +16444,14 @@ paths:
                   fonction: null
                   statut_bpf: salarie
                   niveau_diplome: null
-                  date_de_naissance: '2003-01-11'
+                  date_de_naissance: '2003-01-24'
                   ville_naissance: null
                   departement_naissance: null
                   adresse: '427, boulevard Richard'
-                  code_postal: '25330'
-                  ville: LIZINE
+                  code_postal: '17490'
+                  ville: MACQUEVILLE
                   pays_alpha2: fr
-                  id_entreprise: 263
+                  id_entreprise: 27
                   particulier: false
                   id_externe: null
                   global_visible: false
@@ -15049,7 +16464,7 @@ paths:
                   langue_principale: null
                   langues_secondaires: []
                   post_it_commercial: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/OpiieAHq2cjRrnMMK53b71PEcJVBbXBqtYW6aO0zqXj1qXj3'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/pHt5DwPJ8JtWpfd0CS2dn6Sd6wUNYHrmsTfUB1bJxptMk5PH'
                   id_centre_de_formation: ''
                   pays: France
                   pays_naissance: null
@@ -15108,14 +16523,14 @@ paths:
                   fonction: null
                   statut_bpf: salarie
                   niveau_diplome: null
-                  date_de_naissance: '2002-02-12'
+                  date_de_naissance: '2002-02-24'
                   ville_naissance: null
                   departement_naissance: null
                   adresse: '81, rue André Bazin'
-                  code_postal: '02670'
-                  ville: FOLEMBRAY
+                  code_postal: '19200'
+                  ville: VEYRIERES
                   pays_alpha2: fr
-                  id_entreprise: 265
+                  id_entreprise: 29
                   particulier: false
                   id_externe: null
                   global_visible: false
@@ -15128,7 +16543,7 @@ paths:
                   langue_principale: null
                   langues_secondaires: []
                   post_it_commercial: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/6H0Hc2J9mDCNwyfhpZbncbCU1XghXJQ2KwvSCyEa9LfRH3lc'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/0yMMM4u3XwIcqZAPRbUoOu0vgkULc4KYTlqEMgfaZSUiVmrg'
                   id_centre_de_formation: ''
                   pays: France
                   pays_naissance: null
@@ -15243,14 +16658,14 @@ paths:
                   fonction: null
                   statut_bpf: salarie
                   niveau_diplome: null
-                  date_de_naissance: '2003-01-11'
+                  date_de_naissance: '2003-01-24'
                   ville_naissance: null
                   departement_naissance: null
                   adresse: '427, boulevard Richard'
-                  code_postal: '44640'
-                  ville: VUE
+                  code_postal: '44460'
+                  ville: 'ST NICOLAS DE REDON'
                   pays_alpha2: fr
-                  id_entreprise: 266
+                  id_entreprise: 30
                   particulier: false
                   id_externe: null
                   global_visible: false
@@ -15263,7 +16678,7 @@ paths:
                   langue_principale: null
                   langues_secondaires: []
                   post_it_commercial: null
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/xy4BTFY1BDaYM5ykS0ju72NZTOdjd6uwMb8etvIlhrR336ih'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/3tRe0HhP3qvEVojpx9MobbZR2MibXe4lljNkHXQZlA7i03TW'
                   id_centre_de_formation: ''
                   pays: France
                   pays_naissance: null
@@ -15527,36 +16942,36 @@ paths:
               example:
                 data:
                   -
-                    intitule: Lapis-lazuli
-                    name: Lapis-lazuli
+                    intitule: 'Jaune de Naples'
+                    name: 'Jaune de Naples'
                     color: null
                     status: null
-                    capacite_max: 10
+                    capacite_max: 25
                     id_externe: null
-                    inside: false
+                    inside: true
                     elearning: false
                     no_conflits: false
                     invisible_catalogue: false
                     commentaires_internes: null
-                    adresse: null
-                    code_postal: null
-                    ville: null
-                    pays: countries.FR
-                    pays_alpha2: FR
+                    adresse: '133 Boulevard de la Croix Rousse'
+                    code_postal: '69004'
+                    ville: LYON
+                    pays: France
+                    pays_alpha2: fr
                     nom_contact: null
-                    telephone: null
+                    telephone: '+33102030405'
                     email: null
-                    lien_google_maps: null
+                    lien_google_maps: ''
                     url_connexion: null
                     acces_handicapes: null
-                    acces_handicapes_desc: null
-                    acces: null
-                    accueil: null
+                    acces_handicapes_desc: ''
+                    acces: ''
+                    accueil: ''
                     id_centre_de_formation: ''
-                    emplacement_cible: cdf_outside
+                    emplacement_cible: interne
                     emplacement_type: CentresDeFormation
-                    emplacement_id: 1
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/3Uq6z5rYr11fZGvpWNawElNmaRmjapfwfDgaQrYgscJRhul4'
+                    emplacement_id: 2
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/etdzrBD1Bt8OGxx1A11N1P3QHv24lbE52UNwPl0b57j0VcC6'
                     image_map: null
                     pdf_map: null
                     visuel: null
@@ -15567,36 +16982,36 @@ paths:
                     deleted_at: null
                     id_delete: null
                   -
-                    intitule: 'Vert bouteille'
-                    name: 'Vert bouteille'
+                    intitule: Mastic
+                    name: Mastic
                     color: null
                     status: null
-                    capacite_max: 1
+                    capacite_max: 8
                     id_externe: null
-                    inside: false
+                    inside: true
                     elearning: false
                     no_conflits: false
                     invisible_catalogue: false
                     commentaires_internes: null
-                    adresse: null
-                    code_postal: null
-                    ville: null
-                    pays: countries.FR
-                    pays_alpha2: FR
+                    adresse: '133 Boulevard de la Croix Rousse'
+                    code_postal: '69004'
+                    ville: LYON
+                    pays: France
+                    pays_alpha2: fr
                     nom_contact: null
-                    telephone: null
+                    telephone: '+33102030405'
                     email: null
-                    lien_google_maps: null
+                    lien_google_maps: ''
                     url_connexion: null
                     acces_handicapes: null
-                    acces_handicapes_desc: null
-                    acces: null
-                    accueil: null
+                    acces_handicapes_desc: ''
+                    acces: ''
+                    accueil: ''
                     id_centre_de_formation: ''
-                    emplacement_cible: cdf_outside
+                    emplacement_cible: interne
                     emplacement_type: CentresDeFormation
-                    emplacement_id: 0
-                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/3Uq6z5rYr11fZGvpWNawElNmaRmjapfwfDgaQrYgscJRhul4'
+                    emplacement_id: 1
+                    ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/etdzrBD1Bt8OGxx1A11N1P3QHv24lbE52UNwPl0b57j0VcC6'
                     image_map: null
                     pdf_map: null
                     visuel: null
@@ -15667,8 +17082,8 @@ paths:
                   adresse: null
                   code_postal: null
                   ville: null
-                  pays: countries.FR
-                  pays_alpha2: FR
+                  pays: France
+                  pays_alpha2: fr
                   nom_contact: null
                   telephone: null
                   email: null
@@ -15682,7 +17097,7 @@ paths:
                   emplacement_cible: cdf_outside
                   emplacement_type: CentresDeFormation
                   emplacement_id: 0
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/ayRyY3J2O800jCb3C3uK3J1p1Y8jTcQL9G0nM8d5KnPpkxVj'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/YMJR2Bep3j7f3Xfap2OWwkmN03nw2Rzv51XduQe6CIBkSREm'
                   image_map: null
                   pdf_map: null
                   visuel: null
@@ -15768,7 +17183,7 @@ paths:
                   code_postal: '69004'
                   ville: LYON
                   pays: France
-                  pays_alpha2: FR
+                  pays_alpha2: fr
                   nom_contact: null
                   telephone: '+33102030405'
                   email: null
@@ -15782,7 +17197,7 @@ paths:
                   emplacement_cible: interne
                   emplacement_type: CentresDeFormation
                   emplacement_id: 2
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/0jb0CVSYRLMxvzy6ASpniJCuLMyicE5JdOIhhdU0ubqJHB7o'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/6Nf0sIkUDySbEQjl8NUdnZNcApNkbHCn0rH0Ia4igbDshfPm'
                   image_map: null
                   pdf_map: null
                   visuel: null
@@ -15841,8 +17256,8 @@ paths:
                   adresse: null
                   code_postal: null
                   ville: null
-                  pays: countries.FR
-                  pays_alpha2: FR
+                  pays: France
+                  pays_alpha2: fr
                   nom_contact: null
                   telephone: null
                   email: null
@@ -15856,7 +17271,7 @@ paths:
                   emplacement_cible: cdf_outside
                   emplacement_type: CentresDeFormation
                   emplacement_id: 0
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/miZBoS7MzZAnTE4mztcOCPZipUKZ7cNlJFbu72Q8WhUDRt5A'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/7rn5xe4YW5RLP7OVeAsBd8UTdSp0ZNBYfIoiT2sxBMIh3RYq'
                   image_map: null
                   pdf_map: null
                   visuel: null
@@ -15972,7 +17387,7 @@ paths:
                   code_postal: '69004'
                   ville: LYON
                   pays: France
-                  pays_alpha2: FR
+                  pays_alpha2: fr
                   nom_contact: null
                   telephone: '+33102030405'
                   email: null
@@ -15986,7 +17401,7 @@ paths:
                   emplacement_cible: interne
                   emplacement_type: CentresDeFormation
                   emplacement_id: 2
-                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/DtAL9dITjSVEELxC2f05lGgARHfMngs3r1IOOZxv2HhgbfCz'
+                  ical_url: 'https://public.dendreo.com/4rsxg81/ical/t/2rRW9b8MqYW6v0zM03snmv9OTJDv6pnJorjnv4iJeUXIFg52'
                   image_map: null
                   pdf_map: null
                   visuel: null
@@ -16237,7 +17652,7 @@ paths:
               example:
                 data:
                   -
-                    module_id: 24
+                    module_id: 15
                     salle_de_formation_id: 13
                     responsable_id: null
                     mode_pricing: forfaitaire
@@ -16257,7 +17672,7 @@ paths:
                     updated_at: null
                     deleted_at: null
                   -
-                    module_id: 25
+                    module_id: 16
                     salle_de_formation_id: 14
                     responsable_id: null
                     mode_pricing: forfaitaire
@@ -16323,7 +17738,7 @@ paths:
                 $ref: '#/components/schemas/PermanentSessionResponse'
               example:
                 data:
-                  module_id: 27
+                  module_id: 18
                   salle_de_formation_id: 16
                   responsable_id: null
                   mode_pricing: forfaitaire
@@ -16403,7 +17818,7 @@ paths:
                 $ref: '#/components/schemas/PermanentSessionResponse'
               example:
                 data:
-                  module_id: 26
+                  module_id: 17
                   salle_de_formation_id: 15
                   responsable_id: null
                   mode_pricing: forfaitaire
@@ -16457,7 +17872,7 @@ paths:
                 $ref: '#/components/schemas/PermanentSessionResponse'
               example:
                 data:
-                  module_id: 28
+                  module_id: 19
                   salle_de_formation_id: 17
                   responsable_id: null
                   mode_pricing: forfaitaire
@@ -16567,7 +17982,7 @@ paths:
                 $ref: '#/components/schemas/PermanentSessionResponse'
               example:
                 data:
-                  module_id: 29
+                  module_id: 20
                   salle_de_formation_id: 18
                   responsable_id: null
                   mode_pricing: forfaitaire
@@ -16784,7 +18199,7 @@ paths:
                     color: '#bd6da5'
                     categorie_operation: services
                     status: true
-                    created_at: '2026-11-24 16:25:39'
+                    created_at: '2026-12-09 18:16:42'
                     id_add: null
                     updated_at: null
                     id_edit: null
@@ -16797,7 +18212,7 @@ paths:
                     color: '#ca0f71'
                     categorie_operation: services
                     status: true
-                    created_at: '2026-11-24 16:25:39'
+                    created_at: '2026-12-09 18:16:42'
                     id_add: null
                     updated_at: null
                     id_edit: null
@@ -16856,7 +18271,7 @@ paths:
                   color: '#0eed3d'
                   categorie_operation: services
                   status: true
-                  created_at: '2026-11-24 16:25:39'
+                  created_at: '2026-12-09 18:16:42'
                   id_add: null
                   updated_at: null
                   id_edit: null
@@ -16930,7 +18345,7 @@ paths:
                   color: '#bd6da5'
                   categorie_operation: services
                   status: true
-                  created_at: '2026-11-24 16:25:39'
+                  created_at: '2026-12-09 18:16:42'
                   id_add: null
                   updated_at: null
                   id_edit: null
@@ -16977,7 +18392,7 @@ paths:
                   color: '#0eed3d'
                   categorie_operation: services
                   status: true
-                  created_at: '2026-11-24 16:25:39'
+                  created_at: '2026-12-09 18:16:42'
                   id_add: null
                   updated_at: null
                   id_edit: null
@@ -17099,7 +18514,7 @@ paths:
                   color: '#bd6da5'
                   categorie_operation: services
                   status: true
-                  created_at: '2026-11-24 16:25:39'
+                  created_at: '2026-12-09 18:16:42'
                   id_add: null
                   updated_at: null
                   id_edit: null
@@ -17649,12 +19064,12 @@ paths:
               example:
                 data:
                   -
-                    intitule: 'libero doloremque'
-                    cible: inter
+                    intitule: 'aut adipisci'
+                    cible: intra
                     id_parent: null
-                    ordre: 61
-                    icon: cloturation
-                    color: '#223c30'
+                    ordre: 91
+                    icon: nego
+                    color: '#79ca4d'
                     type: not_confirmed
                     type_label: 'Non confirmée'
                     favorite: false
@@ -17670,12 +19085,12 @@ paths:
                     updated_at: null
                     id_edit: null
                   -
-                    intitule: 'praesentium blanditiis'
-                    cible: inter
+                    intitule: 'incidunt iure'
+                    cible: intra
                     id_parent: null
-                    ordre: 34
-                    icon: real
-                    color: '#83ae58'
+                    ordre: 45
+                    icon: delete
+                    color: '#52576d'
                     type: not_confirmed
                     type_label: 'Non confirmée'
                     favorite: false

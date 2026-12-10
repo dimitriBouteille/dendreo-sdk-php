@@ -702,7 +702,7 @@ class AdfEtapesUpdateRequest implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets color
      *
-     * @param string|null $color Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). Défaut : `#ffffff`.
+     * @param string|null $color Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. Absente à la création : `#ffffff`.
      *
      * @return $this
      */

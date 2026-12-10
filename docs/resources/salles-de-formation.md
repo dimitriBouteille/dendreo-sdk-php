@@ -116,7 +116,7 @@ Une règle non respectée renvoie 422.
 | `intitule` | `setIntitule()` | `string` |  | Intitulé de la salle. Obligatoire, sauf quand `emplacement_cible` vaut `client` : la salle prend alors le nom de l'entreprise. Max : 200 caractères. |
 | `id_externe` | `setIdExterne()` | `string` |  | Identifiant externe pour synchronisation. Max : 36 caractères. |
 | `id_centre_de_formation` | `setIdCentreDeFormation()` | `object` |  | Centres de formation dans lesquels la salle est visible, identifiants séparés par des virgules. Vide, la salle est visible dans tous les centres. |
-| `color` | `setColor()` | `string` |  | Couleur de la salle, code hexadécimal de 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière /^#?[0-9a-fA-F]{6}$/. |
+| `color` | `setColor()` | `string` |  | Couleur de la salle, code hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `capacite_max` | `setCapaciteMax()` | `int` |  | Capacité maximum de la salle. Min : 0. |
 | `no_conflits` | `setNoConflits()` | `bool` |  | Désactive la détection de conflits pour cette salle. |
 | `invisible_catalogue` | `setInvisibleCatalogue()` | `bool` |  | Masque la salle sur le Catalogue Public. |
@@ -166,7 +166,7 @@ Seuls les champs envoyés sont modifiés. Une règle non respectée renvoie 422.
 | `intitule` | `setIntitule()` | `string` |  | Intitulé de la salle. Ne peut pas être vidé, sauf pour une salle dans l'entreprise (`client`). Obligatoire quand la salle quitte l'emplacement `client` sans intitulé. Max : 200 caractères. |
 | `id_externe` | `setIdExterne()` | `string` |  | Identifiant externe pour synchronisation. Max : 36 caractères. |
 | `id_centre_de_formation` | `setIdCentreDeFormation()` | `object` |  | Centres de formation dans lesquels la salle est visible, identifiants séparés par des virgules. Vide, la salle est visible dans tous les centres. |
-| `color` | `setColor()` | `string` |  | Couleur de la salle, code hexadécimal de 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière /^#?[0-9a-fA-F]{6}$/. |
+| `color` | `setColor()` | `string` |  | Couleur de la salle, code hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `capacite_max` | `setCapaciteMax()` | `int` |  | Capacité maximum de la salle. Min : 0. |
 | `no_conflits` | `setNoConflits()` | `bool` |  | Désactive la détection de conflits pour cette salle. |
 | `invisible_catalogue` | `setInvisibleCatalogue()` | `bool` |  | Masque la salle sur le Catalogue Public. |

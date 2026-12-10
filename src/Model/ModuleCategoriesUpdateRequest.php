@@ -420,7 +420,7 @@ class ModuleCategoriesUpdateRequest implements ModelInterface, ArrayAccess, Json
     /**
      * Sets color
      *
-     * @param string|null $color Couleur hexadécimale sur 6 caractères, avec ou sans `#`. Retournée préfixée `#`. Doit respecter l'expression régulière <code>/^#?[0-9a-fA-F]{6}$/</code>.
+     * @param string|null $color Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */

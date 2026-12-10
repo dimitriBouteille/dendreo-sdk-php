@@ -98,7 +98,7 @@ class ModuleCategorie implements ModelInterface, ArrayAccess, JsonSerializable
         'intitule' => false,
         'description' => false,
         'description_meta' => false,
-        'color' => false,
+        'color' => true,
         'status' => false,
         'order' => false,
         'id_parent' => true,
@@ -530,7 +530,14 @@ class ModuleCategorie implements ModelInterface, ArrayAccess, JsonSerializable
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 

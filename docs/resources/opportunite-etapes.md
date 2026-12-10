@@ -78,7 +78,7 @@ Créer une étape d'opportunité
 |---|---|---|:-:|---|
 | `name` | `setName()` | `string` | ✓ | Le nom de l'étape du pipeline commercial. Max : 191 caractères. |
 | `success_chance` | `setSuccessChance()` | `int` |  | Probabilité de succès en pourcentage (0 à 100). 0 = "Perdu", 100 = "Gagné" (chacune unique). Entre 0 et 100. |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 
 ## update() {#update}
 
@@ -99,7 +99,7 @@ Mettre à jour une étape d'opportunité
 |---|---|---|:-:|---|
 | `name` | `setName()` | `string` |  | Le nom de l'étape du pipeline commercial. Max : 191 caractères. |
 | `success_chance` | `setSuccessChance()` | `int` |  | Probabilité de succès en pourcentage. 0 ("Perdu") et 100 ("Gagné") sont réservés aux étapes protégées, dont la probabilité n'est pas modifiable. Entre 1 et 99. |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 
 ## destroy() {#destroy}
 

@@ -351,7 +351,7 @@ class OpportuniteEtapesUpdateRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets color
      *
-     * @param string|null $color Couleur hexadécimale (format `#RRGGBB` ou `#RGB`).
+     * @param string|null $color Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */

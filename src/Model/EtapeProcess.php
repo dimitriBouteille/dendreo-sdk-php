@@ -110,7 +110,7 @@ class EtapeProcess implements ModelInterface, ArrayAccess, JsonSerializable
         'id_parent' => true,
         'ordre' => false,
         'icon' => false,
-        'color' => false,
+        'color' => true,
         'type' => false,
         'type_label' => false,
         'favorite' => false,
@@ -623,7 +623,14 @@ class EtapeProcess implements ModelInterface, ArrayAccess, JsonSerializable
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 
