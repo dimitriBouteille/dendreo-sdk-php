@@ -486,7 +486,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
         'anonyme' => false,
         'n_secu' => false,
         'nom_jeune_fille' => false,
-        'color' => false,
+        'color' => true,
         'lieu_de_naissance' => false,
         'nationalite' => false,
         'situation_familiale' => false,
@@ -5470,7 +5470,14 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 

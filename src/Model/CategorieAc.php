@@ -77,7 +77,7 @@ class CategorieAc implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPINullables = [
         'id' => false,
         'intitule' => false,
-        'color' => false,
+        'color' => true,
         'status' => false,
         'ordre' => false,
         'created_at' => true,
@@ -409,7 +409,14 @@ class CategorieAc implements ModelInterface, ArrayAccess, JsonSerializable
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 

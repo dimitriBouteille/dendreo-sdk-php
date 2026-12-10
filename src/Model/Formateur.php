@@ -163,7 +163,7 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
         'nom' => false,
         'nom_jeune_fille' => false,
         'prenom' => false,
-        'color' => false,
+        'color' => true,
         'date_de_naissance' => true,
         'lieu_de_naissance' => false,
         'nationalite' => false,
@@ -976,7 +976,14 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 

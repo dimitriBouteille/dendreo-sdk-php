@@ -2053,7 +2053,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets color
      *
-     * @param string|null $color Couleur du module dans l'agenda, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>.
+     * @param string|null $color Couleur du module dans l'agenda, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */
@@ -2087,7 +2087,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets color_adf_par_defaut
      *
-     * @param string|null $color_adf_par_defaut Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>.
+     * @param string|null $color_adf_par_defaut Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */
@@ -3541,7 +3541,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets id_formateur
      *
-     * @param int|null $id_formateur Formateur référent (id). Alternative : `id_externe_formateur`. Envoyer `null` réinitialise le référent ; `0` renvoie 422.
+     * @param int|null $id_formateur Formateur référent (id). Alternative : `id_externe_formateur`. `null` ou `0` : aucun. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -3609,7 +3609,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets id_entreprise_formateur
      *
-     * @param int|null $id_entreprise_formateur Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module).
+     * @param int|null $id_entreprise_formateur Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module). `null` ou `0` : aucune. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -3745,7 +3745,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets competences_list
      *
-     * @param string|null $competences_list Compétences **acquises** par intitulé (séparées par `;`) : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères.
+     * @param string|null $competences_list Compétences **acquises** par intitulé, en liste d'intitulés ou séparées par `;` : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères.
      *
      * @return $this
      */

@@ -92,7 +92,7 @@ Créer une catégorie de module
 | `intitule` | `setIntitule()` | `string` | ✓ | L'intitulé de la catégorie (max 280 caractères). Max : 280 caractères. |
 | `description` | `setDescription()` | `string` |  | La description affichée dans le catalogue. HTML accepté ; un texte brut est converti en HTML (retours à la ligne préservés). |
 | `description_meta` | `setDescriptionMeta()` | `string` |  | La méta-description SEO du catalogue (texte brut). |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale sur 6 caractères, avec ou sans `#`. Retournée préfixée `#`. Doit respecter l'expression régulière /^#?[0-9a-fA-F]{6}$/. |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `status` | `setStatus()` | `bool` |  | Catégorie active (`true`) ou désactivée (`false`), `1` et `0` sont aussi acceptés. Défaut : `true`. |
 | `order` | `setOrder()` | `int` |  | Ordre d'affichage. Si non fourni, la catégorie est placée en dernier. Min : 1. Max : 2147483647. |
 | `id_parent` | `setIdParent()` | `int` |  | ID de la catégorie parente (`null` ou `0` pour une catégorie racine). La catégorie parente doit elle-même être racine (2 niveaux max). Min : 1. Max : 2147483647. |
@@ -117,7 +117,7 @@ Mettre à jour une catégorie de module
 | `intitule` | `setIntitule()` | `string` |  | L'intitulé de la catégorie (max 280 caractères). Max : 280 caractères. |
 | `description` | `setDescription()` | `string` |  | La description affichée dans le catalogue. HTML accepté ; un texte brut est converti en HTML (retours à la ligne préservés). |
 | `description_meta` | `setDescriptionMeta()` | `string` |  | La méta-description SEO du catalogue (texte brut). |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale sur 6 caractères, avec ou sans `#`. Retournée préfixée `#`. Doit respecter l'expression régulière /^#?[0-9a-fA-F]{6}$/. |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `status` | `setStatus()` | `bool` |  | Catégorie active (`true`) ou désactivée (`false`), `1` et `0` sont aussi acceptés. Défaut : `true`. |
 | `order` | `setOrder()` | `int` |  | Ordre d'affichage. Si non fourni, la catégorie est placée en dernier. Min : 1. Max : 2147483647. |
 | `id_parent` | `setIdParent()` | `int` |  | ID de la catégorie parente (`null` ou `0` pour une catégorie racine). La catégorie parente doit elle-même être racine (2 niveaux max). Min : 1. Max : 2147483647. |
