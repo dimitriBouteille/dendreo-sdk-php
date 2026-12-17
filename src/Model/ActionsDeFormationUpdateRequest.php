@@ -976,7 +976,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets type
      *
-     * @param string|null $type Non modifiable : refusé (422).
+     * @param string|null $type Non modifiable : seule la valeur actuelle, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422).
      *
      * @return $this
      */
@@ -1139,7 +1139,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets id_entreprise
      *
-     * @param int|null $id_entreprise L'entreprise cliente : obligatoire en INTRA et hors formation, où elle ne peut pas être vidée, et refusée en INTER. Doit être accessible dans le centre de formation de l'ADF. Si l'ADF a des participants inscrits, seule une entreprise du même groupe est acceptée. Sans `id_contact` dans la même requête, un contact qui n'appartient pas à la nouvelle entreprise est retiré de l'ADF, et l'ancienne entreprise est détachée si elle n'a plus de participant inscrit. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`.
+     * @param int|null $id_entreprise L'entreprise cliente : obligatoire en INTRA et hors formation, où elle ne peut pas être vidée, et refusée en INTER, où seul `0` est accepté. Doit être accessible dans le centre de formation de l'ADF. Si l'ADF a des participants inscrits, seule une entreprise du même groupe est acceptée. Sans `id_contact` dans la même requête, un contact qui n'appartient pas à la nouvelle entreprise est retiré de l'ADF, et l'ancienne entreprise est détachée si elle n'a plus de participant inscrit. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. Min : 0.
      *
      * @return $this
      */
@@ -1275,7 +1275,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets id_contact
      *
-     * @param int|null $id_contact Le contact de l'entreprise cliente. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. En INTRA, il devient aussi l'interlocuteur de l'entreprise cliente, qui reçoit les emails côté entreprise.
+     * @param int|null $id_contact Le contact de l'entreprise cliente, `0` pour aucun. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. En INTRA, il devient aussi l'interlocuteur de l'entreprise cliente, qui reçoit les emails côté entreprise. Min : 0.
      *
      * @return $this
      */
@@ -1336,7 +1336,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets id_salle_de_formation
      *
-     * @param int|null $id_salle_de_formation La salle de formation. Refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`.
+     * @param int|null $id_salle_de_formation La salle de formation, `0` pour aucune. Une salle est refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. Min : 0.
      *
      * @return $this
      */
@@ -1662,7 +1662,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets id_responsable
      *
-     * @param int|null $id_responsable L'administrateur responsable. Refusé s'il est désactivé.
+     * @param int|null $id_responsable L'administrateur responsable, `0` pour aucun. Refusé s'il est désactivé. Min : 0.
      *
      * @return $this
      */
@@ -1696,7 +1696,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets id_commercial
      *
-     * @param int|null $id_commercial L'administrateur commercial. Refusé s'il est désactivé.
+     * @param int|null $id_commercial L'administrateur commercial, `0` pour aucun. Refusé s'il est désactivé. Min : 0.
      *
      * @return $this
      */
@@ -1730,7 +1730,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets nb_participants_min
      *
-     * @param int|null $nb_participants_min Le nombre minimum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.
+     * @param int|null $nb_participants_min Le nombre minimum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -1764,7 +1764,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets nb_participants_max
      *
-     * @param int|null $nb_participants_max Le nombre maximum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.
+     * @param int|null $nb_participants_max Le nombre maximum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -1798,7 +1798,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets mode_pricing
      *
-     * @param string|null $mode_pricing Non modifiable : refusé (422).
+     * @param string|null $mode_pricing Non modifiable : seule la valeur actuelle, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422).
      *
      * @return $this
      */
@@ -1991,7 +1991,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets objectif
      *
-     * @param string|null $objectif L'objectif. Refusé sur une ADF hors formation.
+     * @param string|null $objectif L'objectif. Ne peut pas être vidé : `null` et `-` (Non renseigné) sont refusés, sauf si `-` est déjà la valeur actuelle. Refusé sur une ADF hors formation.
      *
      * @return $this
      */
@@ -2035,7 +2035,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets nature
      *
-     * @param string|null $nature La nature. Refusée sur une ADF hors formation.
+     * @param string|null $nature La nature. `null` ou `-` : Non renseigné. Refusée sur une ADF hors formation.
      *
      * @return $this
      */
@@ -2181,7 +2181,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets color
      *
-     * @param string|null $color La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#` (retiré à l'enregistrement). Doit respecter l'expression régulière <code>/^([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>. Max : 6 caractères.
+     * @param string|null $color La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */
@@ -2446,7 +2446,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets date_debut
      *
-     * @param string|null $date_debut Le début du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`). Refusé sans `id_module` dans la même requête, obligatoire avec, aux conditions de la création.
+     * @param string|null $date_debut Le début du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), obligatoire avec `id_module`, aux conditions de la création. Sans `id_module`, seule la date de début actuelle de l'ADF, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422).
      *
      * @return $this
      */
@@ -2473,7 +2473,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets date_fin
      *
-     * @param string|null $date_fin La fin du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), postérieure ou égale à `date_debut`. Refusée sans `id_module` dans la même requête, facultative avec, sauf exceptions de la création.
+     * @param string|null $date_fin La fin du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), postérieure ou égale à `date_debut`, facultative avec `id_module`, sauf exceptions de la création. Sans `id_module`, seule la date de fin actuelle de l'ADF, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422).
      *
      * @return $this
      */

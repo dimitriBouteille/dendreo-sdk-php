@@ -92,7 +92,7 @@ Créer une étape ADF
 | `ordre` | `setOrdre()` | `int` |  | Ordre d'affichage. Min : 0. Max : 2147483647. |
 | `type` | `setType()` | `string` |  | Statut fonctionnel de lADF. Valeurs : `confirmed`, `not_confirmed`, `cancelled`. Défaut : `not_confirmed`. Values: `confirmed`, `not_confirmed`, `cancelled`. |
 | `icon` | `setIcon()` | `string` |  | Icône. Valeurs : all, nego, prevue, real, cloturation, archives, echec, accept, delete, monitor, star, money_dollar. Défaut : `all`. Values: `all`, `nego`, `prevue`, `real`, `cloturation`, `archives`, `echec`, `accept`, `delete`, `monitor`, `star`, `money_dollar`. |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). Défaut : `#ffffff`. |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. Absente à la création : `#ffffff`. |
 | `favorite` | `setFavorite()` | `bool` |  | Étape favorite pour ce type. Une seule favorite par `cible`. |
 | `default_adf` | `setDefaultAdf()` | `bool` |  | Étape par défaut pour les nouvelles ADF. Une seule par `cible`. |
 | `alerte_jours` | `setAlerteJours()` | `int` |  | Seuil d'alerte en jours. Min : 0. Max : 9999. |
@@ -125,7 +125,7 @@ Mettre à jour une étape ADF
 | `ordre` | `setOrdre()` | `int` |  | Ordre d'affichage. Min : 0. Max : 2147483647. |
 | `type` | `setType()` | `string` |  | Statut fonctionnel de lADF. Valeurs : `confirmed`, `not_confirmed`, `cancelled`. Défaut : `not_confirmed`. Values: `confirmed`, `not_confirmed`, `cancelled`. |
 | `icon` | `setIcon()` | `string` |  | Icône. Valeurs : all, nego, prevue, real, cloturation, archives, echec, accept, delete, monitor, star, money_dollar. Défaut : `all`. Values: `all`, `nego`, `prevue`, `real`, `cloturation`, `archives`, `echec`, `accept`, `delete`, `monitor`, `star`, `money_dollar`. |
-| `color` | `setColor()` | `string` |  | Couleur hexadécimale (format `#RRGGBB` ou `#RGB`). Défaut : `#ffffff`. |
+| `color` | `setColor()` | `string` |  | Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. Absente à la création : `#ffffff`. |
 | `favorite` | `setFavorite()` | `bool` |  | Étape favorite pour ce type. Une seule favorite par `cible`. |
 | `default_adf` | `setDefaultAdf()` | `bool` |  | Étape par défaut pour les nouvelles ADF. Une seule par `cible`. |
 | `alerte_jours` | `setAlerteJours()` | `int` |  | Seuil d'alerte en jours. Min : 0. Max : 9999. |
