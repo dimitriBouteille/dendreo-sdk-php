@@ -137,13 +137,13 @@ Les règles propres à un seul champ figurent dans la liste des paramètres ; ce
 | `id_externe` | `setIdExterne()` | `string` |  | Identifiant externe libre (synchronisation avec un système tiers). Max : 36 caractères. |
 | `numero_complet` | `setNumeroComplet()` | `string` |  | Le numéro affiché de l'ADF, sans les caractères `<` ni `>`. Incompatible avec `numero`. Max : 50 caractères. |
 | `numero` | `setNumero()` | `int` |  | Le numéro interne (entier &gt; 0). Incompatible avec `numero_complet`. Min : 1. Max : 2147483647. |
-| `id_entreprise` | `setIdEntreprise()` | `int` |  | L'entreprise cliente : obligatoire en INTRA et hors formation, refusée en INTER. Doit être accessible dans le centre de formation de l'ADF. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. |
+| `id_entreprise` | `setIdEntreprise()` | `int` |  | L'entreprise cliente : obligatoire en INTRA et hors formation, refusée en INTER, où seul `0` est accepté. Doit être accessible dans le centre de formation de l'ADF. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. Min : 0. |
 | `entreprise_raison_sociale` | `setEntrepriseRaisonSociale()` | `string` |  | Désigne l'entreprise par sa raison sociale exacte ; si plusieurs entreprises la portent, la première est retenue. Max : 191 caractères. |
 | `entreprise_id_externe` | `setEntrepriseIdExterne()` | `string` |  | Désigne l'entreprise par son identifiant externe exact. Alias V1 : `id_externe_entreprise`. Max : 36 caractères. |
 | `entreprise_siret` | `setEntrepriseSiret()` | `string` |  | Désigne l'entreprise par son SIRET exact ; si plusieurs entreprises le portent, la première est retenue. Max : 30 caractères. |
-| `id_contact` | `setIdContact()` | `int` |  | Le contact de l'entreprise cliente. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. |
+| `id_contact` | `setIdContact()` | `int` |  | Le contact de l'entreprise cliente, `0` pour aucun. Un contact est refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. Min : 0. |
 | `salle_client` | `setSalleClient()` | `bool` |  | Crée (ou réutilise) une salle « chez le client » et l'attache à l'ADF. Accepté seulement avec `type` = `intra`, et jamais avec `id_salle_de_formation` ou `id_externe_salle_de_formation`. |
-| `id_salle_de_formation` | `setIdSalleDeFormation()` | `int` |  | La salle de formation. Refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. |
+| `id_salle_de_formation` | `setIdSalleDeFormation()` | `int` |  | La salle de formation, `0` pour aucune. Une salle est refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. Min : 0. |
 | `id_module` | `setIdModule()` | `int` |  | Le module à ajouter à l'ADF. Refusé s'il est désactivé ou s'il n'est pas accessible dans le centre de formation de l'ADF. Voir la rubrique « Ajouter un module ». |
 | `prix` | `setPrix()` | `float` |  | Le prix du module ajouté, à la place du prix du module. Refusé sans `id_module`. Min : 0. Max : 9999999999. |
 | `duree` | `setDuree()` | `float` |  | La durée du module ajouté, en heures. Refusée sans `id_module`. Prise en compte seulement si le module ne génère pas de séances (e-learning asynchrone, module hors formation, module sans planning type) ; sinon, la durée est calculée à partir des séances. Min : 0. Max : 999999. |
@@ -153,10 +153,10 @@ Les règles propres à un seul champ figurent dans la liste des paramètres ; ce
 | `id_formateur` | `setIdFormateur()` | `int` |  | Le formateur à staffer sur le module ajouté ; validé mais ignoré sans `id_module`. Doit être accessible dans le centre de formation de l'ADF. |
 | `id_entreprise_formateur` | `setIdEntrepriseFormateur()` | `int` |  | L'entreprise sous-traitante du formateur, staffée sur le module ajouté ; validée mais ignorée sans `id_module`. Doit être un fournisseur accessible dans le centre de formation de l'ADF. |
 | `id_etape_process` | `setIdEtapeProcess()` | `int` |  | L'étape du process. Doit être compatible avec le `type` de l'ADF ; une ADF hors formation prend les étapes INTRA. |
-| `id_responsable` | `setIdResponsable()` | `int` |  | L'administrateur responsable. Refusé s'il est désactivé. |
-| `id_commercial` | `setIdCommercial()` | `int` |  | L'administrateur commercial. Refusé s'il est désactivé. |
-| `nb_participants_min` | `setNbParticipantsMin()` | `int` |  | Le nombre minimum de participants (entier &gt; 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647. |
-| `nb_participants_max` | `setNbParticipantsMax()` | `int` |  | Le nombre maximum de participants (entier &gt; 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647. |
+| `id_responsable` | `setIdResponsable()` | `int` |  | L'administrateur responsable, `0` pour aucun. Refusé s'il est désactivé. Min : 0. |
+| `id_commercial` | `setIdCommercial()` | `int` |  | L'administrateur commercial, `0` pour aucun. Refusé s'il est désactivé. Min : 0. |
+| `nb_participants_min` | `setNbParticipantsMin()` | `int` |  | Le nombre minimum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647. |
+| `nb_participants_max` | `setNbParticipantsMax()` | `int` |  | Le nombre maximum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647. |
 | `mode_pricing` | `setModePricing()` | `string` |  | Le mode de pricing : `par_jour`, `par_seance`, `global` ou `par_participant`. Refusé en INTER, où le mode est toujours `par_participant`. Défaut en INTRA : réglage du centre de formation, sinon `par_jour`. Values: `par_jour`, `par_seance`, `global`, `par_participant`. |
 | `tva_formation` | `setTvaFormation()` | `string` |  | Le taux de TVA formation (clé de la configuration des taux de TVA). Values: `0.0`, `2.1`, `2.5`, `3.0`, `3.7`, `4.0`, `5.0`, `5.5`, `6.0`, `7.7`, `8.1`, `8.5`, `10.0`, `11.0`, `13.0`, `13.5`, `16.0`, `17.0`, `19.0`, `20.0`, `21.0`, `23.0`. |
 | `tva_hors_formation` | `setTvaHorsFormation()` | `string` |  | Le taux de TVA hors formation. Values: `0.0`, `2.1`, `2.5`, `3.0`, `3.7`, `4.0`, `5.0`, `5.5`, `6.0`, `7.7`, `8.1`, `8.5`, `10.0`, `11.0`, `13.0`, `13.5`, `16.0`, `17.0`, `19.0`, `20.0`, `21.0`, `23.0`. |
@@ -167,7 +167,7 @@ Les règles propres à un seul champ figurent dans la liste des paramètres ; ce
 | `categorie_module_id` | `setCategorieModuleId()` | `int` |  | La catégorie de module. |
 | `intitule` | `setIntitule()` | `string` |  | L'intitulé. Obligatoire sans `id_module` ; sinon, repris du module s'il n'est pas envoyé. Max : 255 caractères. |
 | `intitule_court` | `setIntituleCourt()` | `string` |  | L'intitulé court. Max : 255 caractères. |
-| `color` | `setColor()` | `string` |  | La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#` (retiré à l'enregistrement). Doit respecter l'expression régulière /^([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$/. Max : 6 caractères. |
+| `color` | `setColor()` | `string` |  | La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `esignature` | `setEsignature()` | `bool` |  | Émargement électronique. Défaut : configuration du centre. |
 | `remuneration_par_lmf` | `setRemunerationParLmf()` | `bool` |  | Rémunération formateur par LMF. |
 | `inscription_online` | `setInscriptionOnline()` | `bool` |  | Catalogue Public (+EDOF) : publier en ligne et accepter des inscriptions publiques. Pour une INTRA ou un hors formation, refusé, même vide, si le compte ne publie pas les INTRA sur le Catalogue Public (ou, pour une INTRA sans entreprise, les INTRA sans client). |
@@ -206,7 +206,7 @@ update(
 
 Mettre à jour une action de formation
 
-Seuls les champs envoyés sont modifiés. Un champ envoyé à `""` ou `null` est vidé, sauf si sa description précise qu'il ne peut pas l'être. Les règles de validation de la création s'appliquent, avec les différences ci-dessous et celles indiquées champ par champ. Une règle non respectée renvoie 422.
+Seuls les champs envoyés sont modifiés. Un champ envoyé à `""` ou `null` est vidé, sauf si sa description précise qu'il ne peut pas l'être. Un champ envoyé à la valeur que renvoie la consultation de l'ADF est ignoré, même s'il n'est pas modifiable : le `data` d'un GET peut être renvoyé tel quel. Font exception `date_debut` et `date_fin` envoyées avec `id_module`, qui positionnent le module ajouté, et `id_contact` envoyé avec une autre entreprise. Les règles de validation de la création s'appliquent, avec les différences ci-dessous et celles indiquées champ par champ. Une règle non respectée renvoie 422.
 
 **Ajouter un module**
 - `id_module` ou `id_externe_module` ajoute un module à l'ADF ; un module déjà présent ne se modifie pas avec cet endpoint.
@@ -227,18 +227,18 @@ Seuls les champs envoyés sont modifiés. Un champ envoyé à `""` ou `null` est
 
 | Field | Setter | Type | Required | Description |
 |---|---|---|:-:|---|
-| `type` | `setType()` | `string` |  | Non modifiable : refusé (422). |
+| `type` | `setType()` | `string` |  | Non modifiable : seule la valeur actuelle, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422). |
 | `id_centre_de_formation` | `setIdCentreDeFormation()` | `int` |  | Le centre de formation de l'ADF. Ne peut pas être vidé. Le changement est refusé dès qu'une facture a été émise sur l'ADF, ou si un module (y compris dans un module composé), une entreprise, un participant ou la salle de l'ADF n'est pas accessible dans le nouveau centre. Un participant hors centre se corrige en rattachant son entreprise au nouveau centre. Un changement de centre supprime les emails programmés par les automatismes, puis réévalue ces derniers. |
 | `id_externe` | `setIdExterne()` | `string` |  | Identifiant externe libre (synchronisation avec un système tiers). Max : 36 caractères. |
 | `numero_complet` | `setNumeroComplet()` | `string` |  | Le numéro affiché de l'ADF, sans les caractères `<` ni `>`. Incompatible avec `numero`. Max : 50 caractères. |
 | `numero` | `setNumero()` | `int` |  | Le numéro interne (entier &gt; 0). Incompatible avec `numero_complet`. Min : 1. Max : 2147483647. |
-| `id_entreprise` | `setIdEntreprise()` | `int` |  | L'entreprise cliente : obligatoire en INTRA et hors formation, où elle ne peut pas être vidée, et refusée en INTER. Doit être accessible dans le centre de formation de l'ADF. Si l'ADF a des participants inscrits, seule une entreprise du même groupe est acceptée. Sans `id_contact` dans la même requête, un contact qui n'appartient pas à la nouvelle entreprise est retiré de l'ADF, et l'ancienne entreprise est détachée si elle n'a plus de participant inscrit. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. |
+| `id_entreprise` | `setIdEntreprise()` | `int` |  | L'entreprise cliente : obligatoire en INTRA et hors formation, où elle ne peut pas être vidée, et refusée en INTER, où seul `0` est accepté. Doit être accessible dans le centre de formation de l'ADF. Si l'ADF a des participants inscrits, seule une entreprise du même groupe est acceptée. Sans `id_contact` dans la même requête, un contact qui n'appartient pas à la nouvelle entreprise est retiré de l'ADF, et l'ancienne entreprise est détachée si elle n'a plus de participant inscrit. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. Min : 0. |
 | `entreprise_raison_sociale` | `setEntrepriseRaisonSociale()` | `string` |  | Désigne l'entreprise par sa raison sociale exacte ; si plusieurs entreprises la portent, la première est retenue. Max : 191 caractères. |
 | `entreprise_id_externe` | `setEntrepriseIdExterne()` | `string` |  | Désigne l'entreprise par son identifiant externe exact. Alias V1 : `id_externe_entreprise`. Max : 36 caractères. |
 | `entreprise_siret` | `setEntrepriseSiret()` | `string` |  | Désigne l'entreprise par son SIRET exact ; si plusieurs entreprises le portent, la première est retenue. Max : 30 caractères. |
-| `id_contact` | `setIdContact()` | `int` |  | Le contact de l'entreprise cliente. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. En INTRA, il devient aussi l'interlocuteur de l'entreprise cliente, qui reçoit les emails côté entreprise. |
+| `id_contact` | `setIdContact()` | `int` |  | Le contact de l'entreprise cliente, `0` pour aucun. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. En INTRA, il devient aussi l'interlocuteur de l'entreprise cliente, qui reçoit les emails côté entreprise. Min : 0. |
 | `salle_client` | `setSalleClient()` | `string` |  | Réservé à la création : refusé (422). |
-| `id_salle_de_formation` | `setIdSalleDeFormation()` | `int` |  | La salle de formation. Refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. |
+| `id_salle_de_formation` | `setIdSalleDeFormation()` | `int` |  | La salle de formation, `0` pour aucune. Une salle est refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. Min : 0. |
 | `id_module` | `setIdModule()` | `int` |  | Le module à ajouter à l'ADF. Refusé s'il est désactivé ou s'il n'est pas accessible dans le centre de formation de l'ADF. Voir la rubrique « Ajouter un module ». |
 | `prix` | `setPrix()` | `float` |  | Le prix du module ajouté, à la place du prix du module. Refusé sans `id_module`. Min : 0. Max : 9999999999. |
 | `duree` | `setDuree()` | `float` |  | La durée du module ajouté, en heures. Refusée sans `id_module`. Prise en compte seulement si le module ne génère pas de séances (e-learning asynchrone, module hors formation, module sans planning type) ; sinon, la durée est calculée à partir des séances. Min : 0. Max : 999999. |
@@ -248,21 +248,21 @@ Seuls les champs envoyés sont modifiés. Un champ envoyé à `""` ou `null` est
 | `id_formateur` | `setIdFormateur()` | `string` |  | Réservé à la création : refusé (422). |
 | `id_entreprise_formateur` | `setIdEntrepriseFormateur()` | `string` |  | Réservé à la création : refusé (422). |
 | `id_etape_process` | `setIdEtapeProcess()` | `int` |  | L'étape du process. Doit être compatible avec le `type` de l'ADF ; une ADF hors formation prend les étapes INTRA. Ne peut pas être vidée. |
-| `id_responsable` | `setIdResponsable()` | `int` |  | L'administrateur responsable. Refusé s'il est désactivé. |
-| `id_commercial` | `setIdCommercial()` | `int` |  | L'administrateur commercial. Refusé s'il est désactivé. |
-| `nb_participants_min` | `setNbParticipantsMin()` | `int` |  | Le nombre minimum de participants (entier &gt; 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647. |
-| `nb_participants_max` | `setNbParticipantsMax()` | `int` |  | Le nombre maximum de participants (entier &gt; 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647. |
-| `mode_pricing` | `setModePricing()` | `string` |  | Non modifiable : refusé (422). |
+| `id_responsable` | `setIdResponsable()` | `int` |  | L'administrateur responsable, `0` pour aucun. Refusé s'il est désactivé. Min : 0. |
+| `id_commercial` | `setIdCommercial()` | `int` |  | L'administrateur commercial, `0` pour aucun. Refusé s'il est désactivé. Min : 0. |
+| `nb_participants_min` | `setNbParticipantsMin()` | `int` |  | Le nombre minimum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647. |
+| `nb_participants_max` | `setNbParticipantsMax()` | `int` |  | Le nombre maximum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647. |
+| `mode_pricing` | `setModePricing()` | `string` |  | Non modifiable : seule la valeur actuelle, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422). |
 | `tva_formation` | `setTvaFormation()` | `string` |  | Le taux de TVA formation (clé de la configuration des taux de TVA). Values: `0.0`, `2.1`, `2.5`, `3.0`, `3.7`, `4.0`, `5.0`, `5.5`, `6.0`, `7.7`, `8.1`, `8.5`, `10.0`, `11.0`, `13.0`, `13.5`, `16.0`, `17.0`, `19.0`, `20.0`, `21.0`, `23.0`. |
 | `tva_hors_formation` | `setTvaHorsFormation()` | `string` |  | Le taux de TVA hors formation. Values: `0.0`, `2.1`, `2.5`, `3.0`, `3.7`, `4.0`, `5.0`, `5.5`, `6.0`, `7.7`, `8.1`, `8.5`, `10.0`, `11.0`, `13.0`, `13.5`, `16.0`, `17.0`, `19.0`, `20.0`, `21.0`, `23.0`. |
 | `tva_frais` | `setTvaFrais()` | `string` |  | Le taux de TVA frais. Values: `0.0`, `2.1`, `2.5`, `3.0`, `3.7`, `4.0`, `5.0`, `5.5`, `6.0`, `7.7`, `8.1`, `8.5`, `10.0`, `11.0`, `13.0`, `13.5`, `16.0`, `17.0`, `19.0`, `20.0`, `21.0`, `23.0`. |
 | `include_in_bpf` | `setIncludeInBpf()` | `bool` |  | Inclure l'ADF dans le BPF. |
-| `objectif` | `setObjectif()` | `string` |  | Lobjectif. Refusé sur une ADF hors formation. Values: `-`, `niveau12`, `niveau3`, `niveau4`, `niveau5`, `niveau2`, `cqp_sans`, `cqp_rs`, `cqp_non_rs`, `autres`, `bilan`, `accompagnement`. |
-| `nature` | `setNature()` | `string` |  | La nature. Refusée sur une ADF hors formation. Values: `-`, `101`, `102`, `103`, `104`. |
+| `objectif` | `setObjectif()` | `string` |  | Lobjectif. Ne peut pas être vidé : `null` et `-` (Non renseigné) sont refusés, sauf si `-` est déjà la valeur actuelle. Refusé sur une ADF hors formation. Values: `-`, `niveau12`, `niveau3`, `niveau4`, `niveau5`, `niveau2`, `cqp_sans`, `cqp_rs`, `cqp_non_rs`, `autres`, `bilan`, `accompagnement`. |
+| `nature` | `setNature()` | `string` |  | La nature. `null` ou `-` : Non renseigné. Refusée sur une ADF hors formation. Values: `-`, `101`, `102`, `103`, `104`. |
 | `categorie_module_id` | `setCategorieModuleId()` | `int` |  | La catégorie de module. |
 | `intitule` | `setIntitule()` | `string` |  | L'intitulé. Ne peut pas être vidé. Max : 255 caractères. |
 | `intitule_court` | `setIntituleCourt()` | `string` |  | L'intitulé court. Max : 255 caractères. |
-| `color` | `setColor()` | `string` |  | La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#` (retiré à l'enregistrement). Doit respecter l'expression régulière /^([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$/. Max : 6 caractères. |
+| `color` | `setColor()` | `string` |  | La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`. |
 | `esignature` | `setEsignature()` | `bool` |  | Émargement électronique. |
 | `remuneration_par_lmf` | `setRemunerationParLmf()` | `bool` |  | Rémunération formateur par LMF. |
 | `inscription_online` | `setInscriptionOnline()` | `bool` |  | Catalogue Public (+EDOF) : publier en ligne et accepter des inscriptions publiques. Pour une INTRA ou un hors formation, refusé, même vide, si le compte ne publie pas les INTRA sur le Catalogue Public (ou, pour une INTRA sans entreprise, les INTRA sans client). |
@@ -270,8 +270,8 @@ Seuls les champs envoyés sont modifiés. Un champ envoyé à `""` ou `null` est
 | `commentaires` | `setCommentaires()` | `string` |  | Les commentaires internes, en texte brut : les balises HTML ne sont pas interprétées. Max : 65535 caractères. |
 | `commentaires_agenda` | `setCommentairesAgenda()` | `string` |  | Les commentaires affichés dans l'agenda, en texte brut : les balises HTML ne sont pas interprétées. Max : 65535 caractères. |
 | `automations` | `setAutomations()` | `int[]` |  |  |
-| `date_debut` | `setDateDebut()` | `string` |  | Le début du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`). Refusé sans `id_module` dans la même requête, obligatoire avec, aux conditions de la création. |
-| `date_fin` | `setDateFin()` | `string` |  | La fin du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), postérieure ou égale à `date_debut`. Refusée sans `id_module` dans la même requête, facultative avec, sauf exceptions de la création. |
+| `date_debut` | `setDateDebut()` | `string` |  | Le début du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), obligatoire avec `id_module`, aux conditions de la création. Sans `id_module`, seule la date de début actuelle de l'ADF, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422). |
+| `date_fin` | `setDateFin()` | `string` |  | La fin du module ajouté (`YYYY-MM-DD` ou `YYYY-MM-DD HH:MM:SS`), postérieure ou égale à `date_debut`, facultative avec `id_module`, sauf exceptions de la création. Sans `id_module`, seule la date de fin actuelle de l'ADF, ou `null`, est acceptée, sans effet ; toute autre valeur est refusée (422). |
 | `description` | `setDescription()` | `string` |  | La description (HTML). Max : 65535 caractères. |
 | `message_libre_exp` | `setMessageLibreExp()` | `string` |  | Message à afficher pour cette ADF sur les Extranets Participants (HTML). Max : 65535 caractères. |
 | `message_libre_exf` | `setMessageLibreExf()` | `string` |  | Message à afficher pour cette ADF sur les Extranets Formateurs (HTML). Max : 65535 caractères. |

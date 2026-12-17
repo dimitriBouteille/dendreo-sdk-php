@@ -19,6 +19,7 @@ The pages of this section are generated from the [OpenAPI specification](https:/
 | [Entreprises](./entreprises) | `/v2/entreprises` | `EntreprisesApi` | `index`, `show` |
 | [Étapes ADF](./adf-etapes) | `/v2/adf-etapes` | `AdfEtapesApi` | `index`, `show`, `store`, `update`, `destroy` |
 | [Étapes d'opportunité](./opportunite-etapes) | `/v2/opportunite-etapes` | `OpportuniteEtapesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Factures](./factures) | `/v2/factures` | `FacturesApi` | `index`, `show` |
 | [Financeurs](./financeurs) | `/v2/financeurs` | `FinanceursApi` | `index`, `show`, `update` |
 | [Modules](./modules) | `/v2/modules` | `ModulesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
 | [Participants](./participants) | `/v2/participants` | `ParticipantsApi` | `index`, `show`, `store`, `update`, `destroy`, `restore`, `taches` |
