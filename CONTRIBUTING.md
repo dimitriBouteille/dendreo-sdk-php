@@ -74,6 +74,21 @@ The `OpenAPI specification update` workflow (`.github/workflows/openapi-update.y
 
 A removed class or property is a breaking change: check the description of the pull request before merging it. When Dendreo publishes a new resource, give it a name in the `LABELS` constant of `openapi/docs.php` (otherwise it is named after its tag in the specification).
 
+### Release of a specification update
+
+Once the pull request of the branch `openapi/update-spec` is checked, a comment on it releases the update, with the `Release` workflow (`.github/workflows/release.yml`):
+
+| Comment          | Version                                                         |
+|------------------|-----------------------------------------------------------------|
+| `/release patch` | Next patch version (`2.0.0` → `2.0.1`): descriptions only       |
+| `/release minor` | Next minor version (`2.0.0` → `2.1.0`): new resources or fields |
+| `/release major` | Next major version (`2.0.0` → `3.0.0`): breaking change         |
+| `/release 2.1.0` | Explicit version, higher than the latest one                    |
+
+The workflow merges the pull request into `develop`, merges `develop` into `main` (with everything `develop` contains), creates the tag and publishes the GitHub release, described by the pull request. It answers on the pull request with the result.
+
+Only a comment of the owner of the repository is taken into account, and the release is refused if a check of the pull request is missing, pending or failed. The description of the pull request does not report a changed type (e.g. `\DateTime` to `string`): read the diff of `src/Model/` before choosing the version.
+
 ### Templates and generator version
 
 Two templates of the generator are overridden in `openapi/templates/` (`api.mustache` and `ObjectSerializer.mustache`). Their changes, and the procedure to upgrade OpenAPI Generator, are described in [openapi/templates/README.md](openapi/templates/README.md).
