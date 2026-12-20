@@ -19,8 +19,6 @@
 
 > [!IMPORTANT]
 > Version 2 targets the **Dendreo API v2** and is not compatible with version 1.x, see the [upgrade guide](UPGRADE-2.0.md).
->
-> Version 2 is a **release candidate** (`2.0.0-rc.1`): the class and method names are frozen. The stable release will follow if the next updates of the specification published by Dendreo do not change them.
 
 The Dendreo SDK for PHP makes it easy for developers to access the Dendreo API in their PHP code.
 
@@ -64,7 +62,7 @@ foreach ($result->getData() as $participant) {
 Requires PHP 8.2 or later, an [API key](https://pro.dendreo.com/redirect/api) and your account identifier (what follows `pro.dendreo.com/` in the address of your Dendreo space).
 
 ```bash
-composer require dbout/dendreo-sdk-php:^2.0@RC
+composer require dbout/dendreo-sdk-php:^2.0
 ```
 
 For the API v1, install version 1.x: `composer require dbout/dendreo-sdk-php:^1.0`. See [Installation](https://dimitribouteille.github.io/dendreo-sdk-php/getting-started/installation) for the details.
@@ -88,6 +86,7 @@ Each resource of the API v2 has its own service, in the `Dbout\DendreoSdk\Api` n
 | [Entreprises](https://dimitribouteille.github.io/dendreo-sdk-php/resources/entreprises) | `/v2/entreprises` | `EntreprisesApi` | `index`, `show` |
 | [Étapes ADF](https://dimitribouteille.github.io/dendreo-sdk-php/resources/adf-etapes) | `/v2/adf-etapes` | `AdfEtapesApi` | `index`, `show`, `store`, `update`, `destroy` |
 | [Étapes d'opportunité](https://dimitribouteille.github.io/dendreo-sdk-php/resources/opportunite-etapes) | `/v2/opportunite-etapes` | `OpportuniteEtapesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Factures](https://dimitribouteille.github.io/dendreo-sdk-php/resources/factures) | `/v2/factures` | `FacturesApi` | `index`, `show` |
 | [Financeurs](https://dimitribouteille.github.io/dendreo-sdk-php/resources/financeurs) | `/v2/financeurs` | `FinanceursApi` | `index`, `show`, `update` |
 | [Modules](https://dimitribouteille.github.io/dendreo-sdk-php/resources/modules) | `/v2/modules` | `ModulesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
 | [Participants](https://dimitribouteille.github.io/dendreo-sdk-php/resources/participants) | `/v2/participants` | `ParticipantsApi` | `index`, `show`, `store`, `update`, `destroy`, `restore`, `taches` |

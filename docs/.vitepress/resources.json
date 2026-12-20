@@ -40,6 +40,10 @@
         "link": "/resources/opportunite-etapes"
     },
     {
+        "text": "Factures",
+        "link": "/resources/factures"
+    },
+    {
         "text": "Financeurs",
         "link": "/resources/financeurs"
     },

@@ -91,7 +91,7 @@ class ProduitType implements ModelInterface, ArrayAccess, JsonSerializable
         'id' => false,
         'id_categorie_produit' => false,
         'intitule' => false,
-        'color' => false,
+        'color' => true,
         'categorie_operation' => false,
         'status' => false,
         'created_at' => true,
@@ -482,7 +482,14 @@ class ProduitType implements ModelInterface, ArrayAccess, JsonSerializable
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 

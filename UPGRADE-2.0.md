@@ -137,3 +137,17 @@ All exceptions extend `Dbout\DendreoSdk\ApiException`.
 | -                                                         | `BadRequestException` (400), `NotFoundException` (404), `ConflictException` (409), `ValidationException` (422, `getErrors()`), `RateLimitException` (429, `getRetryAfter()`), `ServerException` (5xx) |
 
 A missing required field in a request is detected before sending it, and throws an `InvalidArgumentException`.
+
+## From 2.0.0-rc.1
+
+Dendreo no longer describes the date of birth of a trainer as a date in the specification, so `getDateDeNaissance()` and `setDateDeNaissance()` of `Model\Formateur` and `Model\ActionCommercialeInterlocuteurInterlocuteur` now use a `string` (`YYYY-MM-DD`) instead of a `\DateTime`:
+
+```php
+// 2.0.0-rc.1
+$formateur->getDateDeNaissance()?->format('Y-m-d');
+
+// 2.0.0
+$formateur->getDateDeNaissance();
+```
+
+`Model\Participant` is not affected: its date of birth is still a `\DateTime`.

@@ -647,7 +647,7 @@ class SallesDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets color
      *
-     * @param string|null $color Couleur de la salle, code hexadécimal de 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière <code>/^#?[0-9a-fA-F]{6}$/</code>.
+     * @param string|null $color Couleur de la salle, code hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */

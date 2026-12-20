@@ -121,6 +121,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'id_specialite' => 'string',
         'specialite_code' => 'string',
         'codes_modalites_admission' => 'string',
+        'concerned_by_passeport_prevention' => 'bool',
+        'type_document_delivre' => 'string',
+        'type_jdr' => 'string',
+        'nom_jdr' => 'string',
+        'mode_obtention_jdr' => 'string',
         'eligible_dpc' => 'bool',
         'orientations_dpc' => 'string',
         'num_programme_dpc' => 'string',
@@ -230,6 +235,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'id_specialite' => null,
         'specialite_code' => null,
         'codes_modalites_admission' => null,
+        'concerned_by_passeport_prevention' => null,
+        'type_document_delivre' => null,
+        'type_jdr' => null,
+        'nom_jdr' => null,
+        'mode_obtention_jdr' => null,
         'eligible_dpc' => null,
         'orientations_dpc' => null,
         'num_programme_dpc' => null,
@@ -339,6 +349,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'id_specialite' => true,
         'specialite_code' => true,
         'codes_modalites_admission' => true,
+        'concerned_by_passeport_prevention' => true,
+        'type_document_delivre' => true,
+        'type_jdr' => true,
+        'nom_jdr' => true,
+        'mode_obtention_jdr' => true,
         'eligible_dpc' => true,
         'orientations_dpc' => true,
         'num_programme_dpc' => true,
@@ -528,6 +543,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'id_specialite' => 'id_specialite',
         'specialite_code' => 'specialite_code',
         'codes_modalites_admission' => 'codes_modalites_admission',
+        'concerned_by_passeport_prevention' => 'concerned_by_passeport_prevention',
+        'type_document_delivre' => 'type_document_delivre',
+        'type_jdr' => 'type_jdr',
+        'nom_jdr' => 'nom_jdr',
+        'mode_obtention_jdr' => 'mode_obtention_jdr',
         'eligible_dpc' => 'eligible_dpc',
         'orientations_dpc' => 'orientations_dpc',
         'num_programme_dpc' => 'num_programme_dpc',
@@ -637,6 +657,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'id_specialite' => 'setIdSpecialite',
         'specialite_code' => 'setSpecialiteCode',
         'codes_modalites_admission' => 'setCodesModalitesAdmission',
+        'concerned_by_passeport_prevention' => 'setConcernedByPasseportPrevention',
+        'type_document_delivre' => 'setTypeDocumentDelivre',
+        'type_jdr' => 'setTypeJdr',
+        'nom_jdr' => 'setNomJdr',
+        'mode_obtention_jdr' => 'setModeObtentionJdr',
         'eligible_dpc' => 'setEligibleDpc',
         'orientations_dpc' => 'setOrientationsDpc',
         'num_programme_dpc' => 'setNumProgrammeDpc',
@@ -746,6 +771,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'id_specialite' => 'getIdSpecialite',
         'specialite_code' => 'getSpecialiteCode',
         'codes_modalites_admission' => 'getCodesModalitesAdmission',
+        'concerned_by_passeport_prevention' => 'getConcernedByPasseportPrevention',
+        'type_document_delivre' => 'getTypeDocumentDelivre',
+        'type_jdr' => 'getTypeJdr',
+        'nom_jdr' => 'getNomJdr',
+        'mode_obtention_jdr' => 'getModeObtentionJdr',
         'eligible_dpc' => 'getEligibleDpc',
         'orientations_dpc' => 'getOrientationsDpc',
         'num_programme_dpc' => 'getNumProgrammeDpc',
@@ -883,6 +913,14 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     public const STRIPE_CATALOGUE_PUBLIC_PAYMENT_STRATEGY_ENTREPRISE_NO = 'no';
     public const STRIPE_CATALOGUE_PUBLIC_PAYMENT_STRATEGY_ENTREPRISE_MAYBE = 'maybe';
     public const STRIPE_CATALOGUE_PUBLIC_PAYMENT_STRATEGY_ENTREPRISE_YES = 'yes';
+    public const TYPE_DOCUMENT_DELIVRE_ATTESTATION_FORMATION = 'attestation_formation';
+    public const TYPE_DOCUMENT_DELIVRE_JUSTIFICATIF_REUSSITE = 'justificatif_reussite';
+    public const TYPE_JDR_DIPLOME = 'DIPLOME';
+    public const TYPE_JDR_TITRE = 'TITRE';
+    public const TYPE_JDR_HABILITATION = 'HABILITATION';
+    public const TYPE_JDR_CERTIFICAT = 'CERTIFICAT';
+    public const MODE_OBTENTION_JDR_PAR_ADMISSION = 'PAR_ADMISSION';
+    public const MODE_OBTENTION_JDR_PAR_SCORING = 'PAR_SCORING';
 
     /**
      * Gets allowable values of the enum
@@ -1046,6 +1084,47 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getTypeDocumentDelivreAllowableValues()
+    {
+        return [
+            self::TYPE_DOCUMENT_DELIVRE_ATTESTATION_FORMATION,
+            self::TYPE_DOCUMENT_DELIVRE_JUSTIFICATIF_REUSSITE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getTypeJdrAllowableValues()
+    {
+        return [
+            self::TYPE_JDR_DIPLOME,
+            self::TYPE_JDR_TITRE,
+            self::TYPE_JDR_HABILITATION,
+            self::TYPE_JDR_CERTIFICAT,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getModeObtentionJdrAllowableValues()
+    {
+        return [
+            self::MODE_OBTENTION_JDR_PAR_ADMISSION,
+            self::MODE_OBTENTION_JDR_PAR_SCORING,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var array
@@ -1139,6 +1218,11 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('id_specialite', $data ?? [], null);
         $this->setIfExists('specialite_code', $data ?? [], null);
         $this->setIfExists('codes_modalites_admission', $data ?? [], null);
+        $this->setIfExists('concerned_by_passeport_prevention', $data ?? [], null);
+        $this->setIfExists('type_document_delivre', $data ?? [], null);
+        $this->setIfExists('type_jdr', $data ?? [], null);
+        $this->setIfExists('nom_jdr', $data ?? [], null);
+        $this->setIfExists('mode_obtention_jdr', $data ?? [], null);
         $this->setIfExists('eligible_dpc', $data ?? [], null);
         $this->setIfExists('orientations_dpc', $data ?? [], null);
         $this->setIfExists('num_programme_dpc', $data ?? [], null);
@@ -1260,6 +1344,33 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'stripe_catalogue_public_payment_strategy_entreprise', must be one of '%s'",
                 $this->container['stripe_catalogue_public_payment_strategy_entreprise'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getTypeDocumentDelivreAllowableValues();
+        if (!is_null($this->container['type_document_delivre']) && !in_array($this->container['type_document_delivre'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type_document_delivre', must be one of '%s'",
+                $this->container['type_document_delivre'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getTypeJdrAllowableValues();
+        if (!is_null($this->container['type_jdr']) && !in_array($this->container['type_jdr'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type_jdr', must be one of '%s'",
+                $this->container['type_jdr'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = self::getModeObtentionJdrAllowableValues();
+        if (!is_null($this->container['mode_obtention_jdr']) && !in_array($this->container['mode_obtention_jdr'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'mode_obtention_jdr', must be one of '%s'",
+                $this->container['mode_obtention_jdr'],
                 implode("', '", $allowedValues)
             );
         }
@@ -2053,7 +2164,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets color
      *
-     * @param string|null $color Couleur du module dans l'agenda, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>.
+     * @param string|null $color Couleur du module dans l'agenda, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */
@@ -2087,7 +2198,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets color_adf_par_defaut
      *
-     * @param string|null $color_adf_par_defaut Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal sans `#`. Doit respecter l'expression régulière <code>/^[0-9a-fA-F]{6}$/</code>.
+     * @param string|null $color_adf_par_defaut Couleur dans l'agenda des actions de formation programmées depuis ce module, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */
@@ -3541,7 +3652,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets id_formateur
      *
-     * @param int|null $id_formateur Formateur référent (id). Alternative : `id_externe_formateur`. Envoyer `null` réinitialise le référent ; `0` renvoie 422.
+     * @param int|null $id_formateur Formateur référent (id). Alternative : `id_externe_formateur`. `null` ou `0` : aucun. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -3609,7 +3720,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets id_entreprise_formateur
      *
-     * @param int|null $id_entreprise_formateur Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module).
+     * @param int|null $id_entreprise_formateur Entreprise sous-traitante (doit être un fournisseur accessible sur les centres du module). `null` ou `0` : aucune. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -3745,7 +3856,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets competences_list
      *
-     * @param string|null $competences_list Compétences **acquises** par intitulé (séparées par `;`) : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères.
+     * @param string|null $competences_list Compétences **acquises** par intitulé, en liste d'intitulés ou séparées par `;` : les badges sont créés / rapprochés par leur nom. Max : 5000 caractères.
      *
      * @return $this
      */
@@ -4068,6 +4179,206 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
             }
         }
         $this->container['codes_modalites_admission'] = $codes_modalites_admission;
+
+        return $this;
+    }
+
+    /**
+     * Gets concerned_by_passeport_prevention
+     *
+     * @return bool|null
+     */
+    public function getConcernedByPasseportPrevention(): ?bool
+    {
+        return $this->container['concerned_by_passeport_prevention'];
+    }
+
+    /**
+     * Sets concerned_by_passeport_prevention
+     *
+     * @param bool|null $concerned_by_passeport_prevention Module concerné par la déclaration au Passeport de prévention : `true` (Oui), `false` (Non) ou `null` (Non renseigné). Comme `type_document_delivre`, `type_jdr`, `nom_jdr` et `mode_obtention_jdr`, exige l'option « Passeport de prévention » sur au moins un centre de formation du compte (422 sinon). Propre à la formation : 422 sur un produit hors formation. À `false` ou `null`, les champs du justificatif de réussite enregistrés sont vidés ; les envoyer renseignés dans la même requête renvoie 422.
+     *
+     * @return $this
+     */
+    public function setConcernedByPasseportPrevention(?bool $concerned_by_passeport_prevention): static
+    {
+        if (is_null($concerned_by_passeport_prevention)) {
+            array_push($this->openAPINullablesSetToNull, 'concerned_by_passeport_prevention');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('concerned_by_passeport_prevention', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['concerned_by_passeport_prevention'] = $concerned_by_passeport_prevention;
+
+        return $this;
+    }
+
+    /**
+     * Gets type_document_delivre
+     *
+     * @return string|null
+     */
+    public function getTypeDocumentDelivre(): ?string
+    {
+        return $this->container['type_document_delivre'];
+    }
+
+    /**
+     * Sets type_document_delivre
+     *
+     * @param string|null $type_document_delivre Type de document délivré au Passeport de prévention. Valeurs : `attestation_formation` (Attestation de formation), `justificatif_reussite` (Justificatif de réussite). Un module qui porte une certification RS avec code délivre toujours un justificatif de réussite : `attestation_formation` renvoie alors 422, y compris quand `certification_code` pose cette certification dans la même requête. Un module non concerné délivre une attestation de formation : `justificatif_reussite` y renvoie 422, sauf avec un code RS. Absent à la création, il vaut `justificatif_reussite` avec un code RS, `attestation_formation` sinon. Passer à `attestation_formation` vide `type_jdr`, `nom_jdr` et `mode_obtention_jdr` enregistrés ; les envoyer renseignés dans la même requête renvoie 422. Retirer ou remplacer la certification RS garde le type et les champs du justificatif.
+     *
+     * @return $this
+     */
+    public function setTypeDocumentDelivre(?string $type_document_delivre): static
+    {
+        if (is_null($type_document_delivre)) {
+            array_push($this->openAPINullablesSetToNull, 'type_document_delivre');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('type_document_delivre', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = self::getTypeDocumentDelivreAllowableValues();
+        if (!is_null($type_document_delivre) && !in_array($type_document_delivre, $allowedValues, true)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type_document_delivre', must be one of '%s'",
+                    $type_document_delivre,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type_document_delivre'] = $type_document_delivre;
+
+        return $this;
+    }
+
+    /**
+     * Gets type_jdr
+     *
+     * @return string|null
+     */
+    public function getTypeJdr(): ?string
+    {
+        return $this->container['type_jdr'];
+    }
+
+    /**
+     * Sets type_jdr
+     *
+     * @param string|null $type_jdr Type du justificatif de réussite. Valeurs : `DIPLOME` (Diplôme), `TITRE` (Titre), `HABILITATION` (Habilitation), `CERTIFICAT` (Certificat). Obligatoire, comme `nom_jdr`, sur un module concerné qui délivre un justificatif de réussite : une requête qui laisserait le module sans l'un d'eux renvoie 422, y compris quand elle ne les envoie pas (pose d'une certification RS, passage de `concerned_by_passeport_prevention` à `true`). Une modification qui ne change ni les champs du Passeport de prévention ni la certification ne les exige pas. Renseigné sur un module non concerné ou qui délivre une attestation de formation, comme `nom_jdr` et `mode_obtention_jdr`, il renvoie 422.
+     *
+     * @return $this
+     */
+    public function setTypeJdr(?string $type_jdr): static
+    {
+        if (is_null($type_jdr)) {
+            array_push($this->openAPINullablesSetToNull, 'type_jdr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('type_jdr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = self::getTypeJdrAllowableValues();
+        if (!is_null($type_jdr) && !in_array($type_jdr, $allowedValues, true)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type_jdr', must be one of '%s'",
+                    $type_jdr,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type_jdr'] = $type_jdr;
+
+        return $this;
+    }
+
+    /**
+     * Gets nom_jdr
+     *
+     * @return string|null
+     */
+    public function getNomJdr(): ?string
+    {
+        return $this->container['nom_jdr'];
+    }
+
+    /**
+     * Sets nom_jdr
+     *
+     * @param string|null $nom_jdr Nom du justificatif de réussite. Mêmes règles que `type_jdr`. Max : 255 caractères.
+     *
+     * @return $this
+     */
+    public function setNomJdr(?string $nom_jdr): static
+    {
+        if (is_null($nom_jdr)) {
+            array_push($this->openAPINullablesSetToNull, 'nom_jdr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('nom_jdr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['nom_jdr'] = $nom_jdr;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode_obtention_jdr
+     *
+     * @return string|null
+     */
+    public function getModeObtentionJdr(): ?string
+    {
+        return $this->container['mode_obtention_jdr'];
+    }
+
+    /**
+     * Sets mode_obtention_jdr
+     *
+     * @param string|null $mode_obtention_jdr Mode d'obtention du justificatif de réussite, facultatif. Valeurs : `PAR_ADMISSION` (Par admission), `PAR_SCORING` (Par notation). Renseigné sur un module non concerné ou qui délivre une attestation de formation, il renvoie 422.
+     *
+     * @return $this
+     */
+    public function setModeObtentionJdr(?string $mode_obtention_jdr): static
+    {
+        if (is_null($mode_obtention_jdr)) {
+            array_push($this->openAPINullablesSetToNull, 'mode_obtention_jdr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mode_obtention_jdr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = self::getModeObtentionJdrAllowableValues();
+        if (!is_null($mode_obtention_jdr) && !in_array($mode_obtention_jdr, $allowedValues, true)) {
+            throw new InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'mode_obtention_jdr', must be one of '%s'",
+                    $mode_obtention_jdr,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['mode_obtention_jdr'] = $mode_obtention_jdr;
 
         return $this;
     }

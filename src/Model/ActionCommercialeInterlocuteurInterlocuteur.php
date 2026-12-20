@@ -139,7 +139,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
         'num_tva_intra' => 'string',
         'statut_bpf' => 'string',
         'niveau_diplome' => 'string',
-        'date_de_naissance' => '\DateTime',
+        'date_de_naissance' => 'string',
         'ville_naissance' => 'string',
         'departement_naissance' => 'string',
         'formateur_lie_id' => 'int',
@@ -295,7 +295,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
         'num_tva_intra' => null,
         'statut_bpf' => null,
         'niveau_diplome' => null,
-        'date_de_naissance' => 'date',
+        'date_de_naissance' => null,
         'ville_naissance' => null,
         'departement_naissance' => null,
         'formateur_lie_id' => null,
@@ -451,7 +451,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
         'num_tva_intra' => true,
         'statut_bpf' => false,
         'niveau_diplome' => true,
-        'date_de_naissance' => true,
+        'date_de_naissance' => false,
         'ville_naissance' => true,
         'departement_naissance' => true,
         'formateur_lie_id' => true,
@@ -486,7 +486,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
         'anonyme' => false,
         'n_secu' => false,
         'nom_jeune_fille' => false,
-        'color' => false,
+        'color' => true,
         'lieu_de_naissance' => false,
         'nationalite' => false,
         'situation_familiale' => false,
@@ -499,7 +499,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
         'email_pro' => false,
         'statut' => false,
         'mode_remu' => false,
-        'remu_horaire_par_defaut' => true,
+        'remu_horaire_par_defaut' => false,
         'key_uniq' => false,
         'adeli_rpps' => true
     ];
@@ -4298,9 +4298,9 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
     /**
      * Gets date_de_naissance
      *
-     * @return \DateTime|null
+     * @return string|null
      */
-    public function getDateDeNaissance(): ?\DateTime
+    public function getDateDeNaissance(): ?string
     {
         return $this->container['date_de_naissance'];
     }
@@ -4308,21 +4308,14 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
     /**
      * Sets date_de_naissance
      *
-     * @param \DateTime|null $date_de_naissance date_de_naissance
+     * @param string|null $date_de_naissance date_de_naissance
      *
      * @return $this
      */
-    public function setDateDeNaissance(?\DateTime $date_de_naissance): static
+    public function setDateDeNaissance(?string $date_de_naissance): static
     {
         if (is_null($date_de_naissance)) {
-            array_push($this->openAPINullablesSetToNull, 'date_de_naissance');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('date_de_naissance', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable date_de_naissance cannot be null');
         }
         $this->container['date_de_naissance'] = $date_de_naissance;
 
@@ -5470,7 +5463,14 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 
@@ -5821,14 +5821,7 @@ class ActionCommercialeInterlocuteurInterlocuteur implements ModelInterface, Arr
     public function setRemuHoraireParDefaut(?float $remu_horaire_par_defaut): static
     {
         if (is_null($remu_horaire_par_defaut)) {
-            array_push($this->openAPINullablesSetToNull, 'remu_horaire_par_defaut');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('remu_horaire_par_defaut', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable remu_horaire_par_defaut cannot be null');
         }
         $this->container['remu_horaire_par_defaut'] = $remu_horaire_par_defaut;
 
