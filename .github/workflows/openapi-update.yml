@@ -89,6 +89,8 @@ jobs:
             echo "---"
             echo
             echo "Before merging: check the changes above (a removed class or property is a breaking change), name a new resource in \`openapi/docs.php\` (\`LABELS\`), update the guides of the documentation if needed, and check that the tests pass."
+            echo
+            echo "Then comment \`/release patch\`, \`/release minor\` or \`/release major\` to merge this pull request and release it, see [CONTRIBUTING.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/main/CONTRIBUTING.md#release-of-a-specification-update)."
           } > var/pull-request.md
           cat var/pull-request.md >> "$GITHUB_STEP_SUMMARY"
 
