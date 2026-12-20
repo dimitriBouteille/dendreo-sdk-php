@@ -161,7 +161,12 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'id_edit' => 'int',
         'deleted_at' => '\DateTime',
         'id_delete' => 'int',
-        'centres' => '\Dbout\DendreoSdk\Model\CentresDeFormation[]'
+        'centres' => '\Dbout\DendreoSdk\Model\CentresDeFormation[]',
+        'concerned_by_passeport_prevention' => 'bool',
+        'type_document_delivre' => 'string',
+        'type_jdr' => 'string',
+        'nom_jdr' => 'string',
+        'mode_obtention_jdr' => 'string'
     ];
 
     /**
@@ -289,7 +294,12 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'id_edit' => null,
         'deleted_at' => 'date-time',
         'id_delete' => null,
-        'centres' => null
+        'centres' => null,
+        'concerned_by_passeport_prevention' => null,
+        'type_document_delivre' => null,
+        'type_jdr' => null,
+        'nom_jdr' => null,
+        'mode_obtention_jdr' => null
     ];
 
     /**
@@ -417,7 +427,12 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'id_edit' => true,
         'deleted_at' => true,
         'id_delete' => true,
-        'centres' => false
+        'centres' => false,
+        'concerned_by_passeport_prevention' => true,
+        'type_document_delivre' => false,
+        'type_jdr' => true,
+        'nom_jdr' => true,
+        'mode_obtention_jdr' => true
     ];
 
     /**
@@ -625,7 +640,12 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'id_edit' => 'id_edit',
         'deleted_at' => 'deleted_at',
         'id_delete' => 'id_delete',
-        'centres' => 'centres'
+        'centres' => 'centres',
+        'concerned_by_passeport_prevention' => 'concerned_by_passeport_prevention',
+        'type_document_delivre' => 'type_document_delivre',
+        'type_jdr' => 'type_jdr',
+        'nom_jdr' => 'nom_jdr',
+        'mode_obtention_jdr' => 'mode_obtention_jdr'
     ];
 
     /**
@@ -753,7 +773,12 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'id_edit' => 'setIdEdit',
         'deleted_at' => 'setDeletedAt',
         'id_delete' => 'setIdDelete',
-        'centres' => 'setCentres'
+        'centres' => 'setCentres',
+        'concerned_by_passeport_prevention' => 'setConcernedByPasseportPrevention',
+        'type_document_delivre' => 'setTypeDocumentDelivre',
+        'type_jdr' => 'setTypeJdr',
+        'nom_jdr' => 'setNomJdr',
+        'mode_obtention_jdr' => 'setModeObtentionJdr'
     ];
 
     /**
@@ -881,7 +906,12 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'id_edit' => 'getIdEdit',
         'deleted_at' => 'getDeletedAt',
         'id_delete' => 'getIdDelete',
-        'centres' => 'getCentres'
+        'centres' => 'getCentres',
+        'concerned_by_passeport_prevention' => 'getConcernedByPasseportPrevention',
+        'type_document_delivre' => 'getTypeDocumentDelivre',
+        'type_jdr' => 'getTypeJdr',
+        'nom_jdr' => 'getNomJdr',
+        'mode_obtention_jdr' => 'getModeObtentionJdr'
     ];
 
     /**
@@ -1060,6 +1090,11 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('deleted_at', $data ?? [], null);
         $this->setIfExists('id_delete', $data ?? [], null);
         $this->setIfExists('centres', $data ?? [], null);
+        $this->setIfExists('concerned_by_passeport_prevention', $data ?? [], null);
+        $this->setIfExists('type_document_delivre', $data ?? [], null);
+        $this->setIfExists('type_jdr', $data ?? [], null);
+        $this->setIfExists('nom_jdr', $data ?? [], null);
+        $this->setIfExists('mode_obtention_jdr', $data ?? [], null);
     }
 
     /**
@@ -4940,6 +4975,169 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable centres cannot be null');
         }
         $this->container['centres'] = $centres;
+
+        return $this;
+    }
+
+    /**
+     * Gets concerned_by_passeport_prevention
+     *
+     * @return bool|null
+     */
+    public function getConcernedByPasseportPrevention(): ?bool
+    {
+        return $this->container['concerned_by_passeport_prevention'];
+    }
+
+    /**
+     * Sets concerned_by_passeport_prevention
+     *
+     * @param bool|null $concerned_by_passeport_prevention Présent uniquement si l'option « Passeport de prévention » est activée sur au moins un centre de formation du compte. Module concerné par la déclaration au Passeport de prévention. `null` : non renseigné.
+     *
+     * @return $this
+     */
+    public function setConcernedByPasseportPrevention(?bool $concerned_by_passeport_prevention): static
+    {
+        if (is_null($concerned_by_passeport_prevention)) {
+            array_push($this->openAPINullablesSetToNull, 'concerned_by_passeport_prevention');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('concerned_by_passeport_prevention', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['concerned_by_passeport_prevention'] = $concerned_by_passeport_prevention;
+
+        return $this;
+    }
+
+    /**
+     * Gets type_document_delivre
+     *
+     * @return string|null
+     */
+    public function getTypeDocumentDelivre(): ?string
+    {
+        return $this->container['type_document_delivre'];
+    }
+
+    /**
+     * Sets type_document_delivre
+     *
+     * @param string|null $type_document_delivre Présent uniquement si l'option « Passeport de prévention » est activée sur au moins un centre de formation du compte. Type de document délivré au Passeport de prévention, `attestation_formation` (Attestation de formation) ou `justificatif_reussite` (Justificatif de réussite) : toujours `justificatif_reussite` quand le module porte une certification RS avec code, sinon le type enregistré.
+     *
+     * @return $this
+     */
+    public function setTypeDocumentDelivre(?string $type_document_delivre): static
+    {
+        if (is_null($type_document_delivre)) {
+            throw new InvalidArgumentException('non-nullable type_document_delivre cannot be null');
+        }
+        $this->container['type_document_delivre'] = $type_document_delivre;
+
+        return $this;
+    }
+
+    /**
+     * Gets type_jdr
+     *
+     * @return string|null
+     */
+    public function getTypeJdr(): ?string
+    {
+        return $this->container['type_jdr'];
+    }
+
+    /**
+     * Sets type_jdr
+     *
+     * @param string|null $type_jdr Présent uniquement si l'option « Passeport de prévention » est activée sur au moins un centre de formation du compte. Type du justificatif de réussite : `DIPLOME` (Diplôme), `TITRE` (Titre), `HABILITATION` (Habilitation) ou `CERTIFICAT` (Certificat).
+     *
+     * @return $this
+     */
+    public function setTypeJdr(?string $type_jdr): static
+    {
+        if (is_null($type_jdr)) {
+            array_push($this->openAPINullablesSetToNull, 'type_jdr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('type_jdr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['type_jdr'] = $type_jdr;
+
+        return $this;
+    }
+
+    /**
+     * Gets nom_jdr
+     *
+     * @return string|null
+     */
+    public function getNomJdr(): ?string
+    {
+        return $this->container['nom_jdr'];
+    }
+
+    /**
+     * Sets nom_jdr
+     *
+     * @param string|null $nom_jdr Présent uniquement si l'option « Passeport de prévention » est activée sur au moins un centre de formation du compte. Nom du justificatif de réussite.
+     *
+     * @return $this
+     */
+    public function setNomJdr(?string $nom_jdr): static
+    {
+        if (is_null($nom_jdr)) {
+            array_push($this->openAPINullablesSetToNull, 'nom_jdr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('nom_jdr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['nom_jdr'] = $nom_jdr;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode_obtention_jdr
+     *
+     * @return string|null
+     */
+    public function getModeObtentionJdr(): ?string
+    {
+        return $this->container['mode_obtention_jdr'];
+    }
+
+    /**
+     * Sets mode_obtention_jdr
+     *
+     * @param string|null $mode_obtention_jdr Présent uniquement si l'option « Passeport de prévention » est activée sur au moins un centre de formation du compte. Mode d'obtention du justificatif de réussite : `PAR_ADMISSION` (Par admission) ou `PAR_SCORING` (Par notation).
+     *
+     * @return $this
+     */
+    public function setModeObtentionJdr(?string $mode_obtention_jdr): static
+    {
+        if (is_null($mode_obtention_jdr)) {
+            array_push($this->openAPINullablesSetToNull, 'mode_obtention_jdr');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('mode_obtention_jdr', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['mode_obtention_jdr'] = $mode_obtention_jdr;
 
         return $this;
     }

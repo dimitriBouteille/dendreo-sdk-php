@@ -56,7 +56,7 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
         'nom_jeune_fille' => 'string',
         'prenom' => 'string',
         'color' => 'string',
-        'date_de_naissance' => '\DateTime',
+        'date_de_naissance' => 'string',
         'lieu_de_naissance' => 'string',
         'nationalite' => 'string',
         'situation_familiale' => 'string',
@@ -110,7 +110,7 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
         'nom_jeune_fille' => null,
         'prenom' => null,
         'color' => null,
-        'date_de_naissance' => 'date',
+        'date_de_naissance' => null,
         'lieu_de_naissance' => null,
         'nationalite' => null,
         'situation_familiale' => null,
@@ -163,8 +163,8 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
         'nom' => false,
         'nom_jeune_fille' => false,
         'prenom' => false,
-        'color' => false,
-        'date_de_naissance' => true,
+        'color' => true,
+        'date_de_naissance' => false,
         'lieu_de_naissance' => false,
         'nationalite' => false,
         'situation_familiale' => false,
@@ -183,7 +183,7 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
         'statut' => false,
         'statut_bpf' => false,
         'mode_remu' => false,
-        'remu_horaire_par_defaut' => true,
+        'remu_horaire_par_defaut' => false,
         'key_uniq' => false,
         'id_externe' => false,
         'global_visible' => false,
@@ -976,7 +976,14 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
     public function setColor(?string $color): static
     {
         if (is_null($color)) {
-            throw new InvalidArgumentException('non-nullable color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['color'] = $color;
 
@@ -986,9 +993,9 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date_de_naissance
      *
-     * @return \DateTime|null
+     * @return string|null
      */
-    public function getDateDeNaissance(): ?\DateTime
+    public function getDateDeNaissance(): ?string
     {
         return $this->container['date_de_naissance'];
     }
@@ -996,21 +1003,14 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date_de_naissance
      *
-     * @param \DateTime|null $date_de_naissance date_de_naissance
+     * @param string|null $date_de_naissance date_de_naissance
      *
      * @return $this
      */
-    public function setDateDeNaissance(?\DateTime $date_de_naissance): static
+    public function setDateDeNaissance(?string $date_de_naissance): static
     {
         if (is_null($date_de_naissance)) {
-            array_push($this->openAPINullablesSetToNull, 'date_de_naissance');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('date_de_naissance', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable date_de_naissance cannot be null');
         }
         $this->container['date_de_naissance'] = $date_de_naissance;
 
@@ -1523,14 +1523,7 @@ class Formateur implements ModelInterface, ArrayAccess, JsonSerializable
     public function setRemuHoraireParDefaut(?float $remu_horaire_par_defaut): static
     {
         if (is_null($remu_horaire_par_defaut)) {
-            array_push($this->openAPINullablesSetToNull, 'remu_horaire_par_defaut');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('remu_horaire_par_defaut', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable remu_horaire_par_defaut cannot be null');
         }
         $this->container['remu_horaire_par_defaut'] = $remu_horaire_par_defaut;
 

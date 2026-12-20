@@ -351,7 +351,7 @@ class ProduitTypesStoreRequest implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets color
      *
-     * @param string|null $color Couleur hexadécimale sur 3 ou 6 caractères, avec ou sans `#`. Doit respecter l'expression régulière <code>/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>.
+     * @param string|null $color Couleur hexadécimale de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */

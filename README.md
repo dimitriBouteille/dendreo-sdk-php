@@ -88,6 +88,7 @@ Each resource of the API v2 has its own service, in the `Dbout\DendreoSdk\Api` n
 | [Entreprises](https://dimitribouteille.github.io/dendreo-sdk-php/resources/entreprises) | `/v2/entreprises` | `EntreprisesApi` | `index`, `show` |
 | [Étapes ADF](https://dimitribouteille.github.io/dendreo-sdk-php/resources/adf-etapes) | `/v2/adf-etapes` | `AdfEtapesApi` | `index`, `show`, `store`, `update`, `destroy` |
 | [Étapes d'opportunité](https://dimitribouteille.github.io/dendreo-sdk-php/resources/opportunite-etapes) | `/v2/opportunite-etapes` | `OpportuniteEtapesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
+| [Factures](https://dimitribouteille.github.io/dendreo-sdk-php/resources/factures) | `/v2/factures` | `FacturesApi` | `index`, `show` |
 | [Financeurs](https://dimitribouteille.github.io/dendreo-sdk-php/resources/financeurs) | `/v2/financeurs` | `FinanceursApi` | `index`, `show`, `update` |
 | [Modules](https://dimitribouteille.github.io/dendreo-sdk-php/resources/modules) | `/v2/modules` | `ModulesApi` | `index`, `show`, `store`, `update`, `destroy`, `restore` |
 | [Participants](https://dimitribouteille.github.io/dendreo-sdk-php/resources/participants) | `/v2/participants` | `ParticipantsApi` | `index`, `show`, `store`, `update`, `destroy`, `restore`, `taches` |

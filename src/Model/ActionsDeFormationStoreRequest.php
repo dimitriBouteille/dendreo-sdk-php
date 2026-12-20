@@ -1192,7 +1192,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id_entreprise
      *
-     * @param int|null $id_entreprise L'entreprise cliente : obligatoire en INTRA et hors formation, refusée en INTER. Doit être accessible dans le centre de formation de l'ADF. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`.
+     * @param int|null $id_entreprise L'entreprise cliente : obligatoire en INTRA et hors formation, refusée en INTER, où seul `0` est accepté. Doit être accessible dans le centre de formation de l'ADF. Peut être désignée autrement par `entreprise_raison_sociale`, `entreprise_id_externe` ou `entreprise_siret`. Min : 0.
      *
      * @return $this
      */
@@ -1328,7 +1328,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id_contact
      *
-     * @param int|null $id_contact Le contact de l'entreprise cliente. Refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé.
+     * @param int|null $id_contact Le contact de l'entreprise cliente, `0` pour aucun. Un contact est refusé en INTER, s'il n'appartient pas à l'entreprise de l'ADF ou s'il est désactivé. Min : 0.
      *
      * @return $this
      */
@@ -1396,7 +1396,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id_salle_de_formation
      *
-     * @param int|null $id_salle_de_formation La salle de formation. Refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`.
+     * @param int|null $id_salle_de_formation La salle de formation, `0` pour aucune. Une salle est refusée si elle n'est pas accessible dans le centre de formation de l'ADF, si elle est désactivée, ou avec `salle_client`. Min : 0.
      *
      * @return $this
      */
@@ -1736,7 +1736,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id_responsable
      *
-     * @param int|null $id_responsable L'administrateur responsable. Refusé s'il est désactivé.
+     * @param int|null $id_responsable L'administrateur responsable, `0` pour aucun. Refusé s'il est désactivé. Min : 0.
      *
      * @return $this
      */
@@ -1770,7 +1770,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets id_commercial
      *
-     * @param int|null $id_commercial L'administrateur commercial. Refusé s'il est désactivé.
+     * @param int|null $id_commercial L'administrateur commercial, `0` pour aucun. Refusé s'il est désactivé. Min : 0.
      *
      * @return $this
      */
@@ -1804,7 +1804,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets nb_participants_min
      *
-     * @param int|null $nb_participants_min Le nombre minimum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.
+     * @param int|null $nb_participants_min Le nombre minimum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -1838,7 +1838,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets nb_participants_max
      *
-     * @param int|null $nb_participants_max Le nombre maximum de participants (entier > 0). Refusé sur une ADF hors formation. Min : 1. Max : 2147483647.
+     * @param int|null $nb_participants_max Le nombre maximum de participants, `0` pour aucun. Refusé sur une ADF hors formation. Min : 0. Max : 2147483647.
      *
      * @return $this
      */
@@ -2272,7 +2272,7 @@ class ActionsDeFormationStoreRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets color
      *
-     * @param string|null $color La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#` (retiré à l'enregistrement). Doit respecter l'expression régulière <code>/^([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/</code>. Max : 6 caractères.
+     * @param string|null $color La couleur, en hexadécimal de 3 ou 6 caractères, avec ou sans `#`. Renvoyée préfixée `#`.
      *
      * @return $this
      */
