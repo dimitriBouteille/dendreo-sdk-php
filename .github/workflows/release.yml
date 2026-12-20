@@ -1,0 +1,184 @@
+name: Release
+
+# Releases an update of the OpenAPI specification from a comment on its pull request (the pull
+# request of the branch `openapi/update-spec`, opened by the `OpenAPI specification update` workflow):
+#
+#   /release patch|minor|major    next version, from the latest stable tag
+#   /release 2.1.0                explicit version
+#
+# The workflow merges the pull request into `develop`, merges `develop` into `main`, creates the tag
+# and publishes the GitHub release, described by the pull request. Packagist then picks up the tag.
+#
+# Only a comment of the owner of the repository is taken into account, and only when every check of
+# the pull request passed.
+#
+# Workflows triggered by a comment only run from the default branch: this file must be on `main`.
+#
+# Optional secret `OPENAPI_UPDATE_TOKEN` (the one of the `OpenAPI specification update` workflow):
+# with it, the push to `main` runs the other workflows (tests, coding style, documentation). Without
+# it, GITHUB_TOKEN is used and GitHub does not run them: only the documentation is deployed, started
+# by this workflow.
+
+on:
+  issue_comment:
+    types:
+      - created
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  HEAD_BRANCH: openapi/update-spec
+  BASE_BRANCH: develop
+  RELEASE_BRANCH: main
+
+jobs:
+  release:
+    name: "Release"
+    if: >-
+      github.event.issue.pull_request
+      && github.event.comment.author_association == 'OWNER'
+      && startsWith(github.event.comment.body, '/release')
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ secrets.OPENAPI_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+      COMMENT_ID: ${{ github.event.comment.id }}
+      # Never used directly in a script: the comment is read from the environment.
+      COMMENT_BODY: ${{ github.event.comment.body }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      HAS_TOKEN: ${{ secrets.OPENAPI_UPDATE_TOKEN != '' }}
+
+    steps:
+      - name: "Acknowledge the comment"
+        run: gh api --silent "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=eyes
+
+      - name: "Checkout repo"
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_BRANCH }}
+          # The full history and the tags are needed to merge and to find the latest version.
+          fetch-depth: 0
+          token: ${{ secrets.OPENAPI_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: "Check the request"
+        id: request
+        run: |
+          fail() { echo "::error::$1"; echo "$1" > "$RUNNER_TEMP/release-error"; exit 1; }
+
+          # The command: the first line of the comment.
+          line=$(printf '%s' "$COMMENT_BODY" | head -n 1 | tr -d '\r')
+          if [[ ! "$line" =~ ^/release[[:space:]]+(major|minor|patch|v?[0-9]+\.[0-9]+\.[0-9]+)[[:space:]]*$ ]]; then
+            fail "Unknown command. Use \`/release patch\`, \`/release minor\`, \`/release major\` or \`/release 2.1.0\`."
+          fi
+          level=${BASH_REMATCH[1]}
+
+          # The pull request: only the update of the specification can be released.
+          pr=$(gh pr view "$PR_NUMBER" --json state,headRefName,baseRefName,headRefOid,isCrossRepository)
+          if [ "$(jq -r '.headRefName' <<< "$pr")" != "$HEAD_BRANCH" ] || [ "$(jq -r '.isCrossRepository' <<< "$pr")" != "false" ]; then
+            fail "Only the pull request of the branch \`$HEAD_BRANCH\` can be released."
+          fi
+          if [ "$(jq -r '.baseRefName' <<< "$pr")" != "$BASE_BRANCH" ]; then
+            fail "The pull request must target \`$BASE_BRANCH\`."
+          fi
+          if [ "$(jq -r '.state' <<< "$pr")" != "OPEN" ]; then
+            fail "The pull request is not open."
+          fi
+
+          # The checks: `gh pr checks` fails when a check is pending or failed, and when there is none.
+          checks=$(gh pr checks "$PR_NUMBER" --json name,bucket 2> /dev/null || true)
+          if [ -z "$checks" ] || [ "$(jq 'length' <<< "$checks")" -eq 0 ]; then
+            fail "No check ran on the pull request: close and reopen it to run them."
+          fi
+          pending=$(jq -r '[.[] | select(.bucket != "pass" and .bucket != "skipping") | .name] | join(", ")' <<< "$checks")
+          if [ -n "$pending" ]; then
+            fail "These checks did not pass: $pending."
+          fi
+
+          # The version: the latest stable tag (`v2.0.0`, pre-releases are ignored), bumped.
+          latest=$(git tag --list | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          IFS=. read -r major minor patch <<< "${latest#v}"
+          case "$level" in
+            major) version="$((major + 1)).0.0" ;;
+            minor) version="$major.$((minor + 1)).0" ;;
+            patch) version="$major.$minor.$((patch + 1))" ;;
+            *) version="${level#v}" ;;
+          esac
+          if [ "$(printf '%s\n' "$latest" "v$version" | sort -V | tail -n 1)" != "v$version" ] || [ "v$version" = "$latest" ]; then
+            fail "The version \`$version\` must be higher than the latest one (\`${latest#v}\`)."
+          fi
+          if [ -n "$(git tag --list "v$version")" ]; then
+            fail "The tag \`v$version\` already exists."
+          fi
+
+          echo "Release $version (latest: ${latest#v})"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$(jq -r '.headRefOid' <<< "$pr")" >> "$GITHUB_OUTPUT"
+
+      - name: "Merge and tag"
+        env:
+          VERSION: ${{ steps.request.outputs.version }}
+          HEAD_SHA: ${{ steps.request.outputs.sha }}
+        run: |
+          fail() { echo "::error::$1"; echo "$1" > "$RUNNER_TEMP/release-error"; exit 1; }
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # The pull request into `develop`: refused if a commit was pushed since the checks.
+          gh pr merge "$PR_NUMBER" --merge --match-head-commit "$HEAD_SHA" \
+            || fail "The pull request could not be merged into \`$BASE_BRANCH\`."
+
+          # `develop` into `main`.
+          git fetch origin "$BASE_BRANCH"
+          git merge-base --is-ancestor "$HEAD_SHA" "origin/$BASE_BRANCH" \
+            || fail "The pull request is merged, but not found in \`$BASE_BRANCH\`: merge \`$BASE_BRANCH\` into \`$RELEASE_BRANCH\` and create the tag \`v$VERSION\` by hand."
+          git merge --no-ff "origin/$BASE_BRANCH" -m "🔖 Release $VERSION" \
+            || fail "The pull request is merged, but \`$BASE_BRANCH\` could not be merged into \`$RELEASE_BRANCH\`: merge it and create the tag \`v$VERSION\` by hand."
+
+          # The branch and the tag are pushed together, or not at all.
+          git tag "v$VERSION"
+          git push --atomic origin "$RELEASE_BRANCH" "v$VERSION" \
+            || fail "The pull request is merged, but \`$RELEASE_BRANCH\` could not be pushed: merge \`$BASE_BRANCH\` into \`$RELEASE_BRANCH\` and create the tag \`v$VERSION\` by hand."
+
+      - name: "Publish the release"
+        env:
+          VERSION: ${{ steps.request.outputs.version }}
+        run: |
+          # The notes: the changes described in the pull request, without its introduction and its footer.
+          gh pr view "$PR_NUMBER" --json body --jq '.body' | tr -d '\r' \
+            | awk '/^---$/ { exit } /^## / { notes = 1 } notes' > "$RUNNER_TEMP/notes.md"
+          {
+            echo
+            echo "Pull request: #$PR_NUMBER"
+          } >> "$RUNNER_TEMP/notes.md"
+
+          gh release create "v$VERSION" --verify-tag --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+      # A push made with GITHUB_TOKEN does not run the other workflows: the documentation is started here.
+      - name: "Deploy the documentation"
+        if: env.HAS_TOKEN != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run docs.yml --ref "$RELEASE_BRANCH"
+
+      - name: "Report the release"
+        env:
+          VERSION: ${{ steps.request.outputs.version }}
+        run: |
+          gh api --silent "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=rocket
+          gh pr comment "$PR_NUMBER" --body "🚀 Released [v$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)."
+
+      - name: "Report the failure"
+        if: failure()
+        run: |
+          reason=$(cat "$RUNNER_TEMP/release-error" 2> /dev/null || echo "Unexpected error.")
+          gh pr comment "$PR_NUMBER" --body "❌ Release failed: $reason See [the run]($RUN_URL)."
