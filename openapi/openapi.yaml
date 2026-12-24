@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: 'Dendreo - Documentation API'
   description: "Cette documentation a pour but de fournir toutes les informations dont vous aurez besoin pour utiliser notre API. Les dates avec heure sont au format `Y-m-d H:i:s`, sans fuseau horaire : les horodatages techniques (`created_at`, `updated_at`, `deleted_at` et les autres champs en `_at`) sont en heure de Paris (Europe/Paris), les dates et heures saisies dans Dendreo (début d'une action de formation, par exemple) sont l'heure locale du centre de formation."
-  version: 3.1.0
+  version: 3.2.0
 servers:
   -
     url: 'https://api.dendreo.com'
@@ -21,7 +21,7 @@ tags:
     description: '<div class="sl-font-prose sl-font-semibold sl-px-1.5 sl-rounded-lg sl-text-on-primary sl-w-max" style="background-color: darkred;">Ces endpoints sont en cours de développement</div>'
   -
     name: 'Catalogue (Modules)'
-    description: "Valeurs autorisées pour **`include`** : **categorie**, **certification**, **competences**, **competences_requises**, **formacodes**, **orientations** (si option DPC), **modules_inclus**, **blocs_competences** (blocs de compétences de la certification RNCP du module).<br>Valeurs autorisées pour **`filter`** : **id**, **id_externe**, **numero_complet**, **intitule**, **intitule_court**, **id_categorie_module**, **id_categorie_produit**, **id_formateur**, **id_centre_de_formation**, **catalogue**, **eligible_cpf**, **mode_organisation**, **search**, **created_at**, **updated_at**, **trashed**.<br>Valeurs autorisées pour **`sort`** (préfixer par `-` pour un tri décroissant) : **id**, **intitule**, **intitule_court**, **numero_complet**, **prix**, **created_at**, **updated_at**.<br><br>**Identifiants de relation :** pour n'associer aucune entité, envoyer `null`. La salle (`id_salle_de_formation`), le responsable (`id_responsable`), le formateur référent (`id_formateur`) et l'entreprise sous-traitante (`id_entreprise_formateur`) acceptent aussi `0`, que le module enregistre et renvoie quand il n'en a pas.<br><br>**Champs absents et champs vides :** un champ absent de la requête prend sa valeur par défaut à la création et garde sa valeur actuelle en modification. Un champ envoyé vide est enregistré vide, sans reprendre de valeur par défaut : `0` pour une capacité ou un prix, `false` pour un booléen, `null` (ou chaîne vide) pour un texte.<br><br>**Champs obligatoires du compte :** les champs rendus obligatoires dans la personnalisation des formulaires du compte (formulaire Module, ou formulaire Produit hors formation pour un produit hors formation) sont exigés, sous leur nom d'API : 422 s'ils manquent. La configuration appliquée est toujours celle de la vue globale, quel que soit le centre du module ou celui envoyé dans `id_centre_de_formation` : la configuration propre à un centre n'est pas prise en compte. Un champ obligatoire envoyé vide est refusé, même quand l'enregistrement le remplirait (un prix vide vaut 0, un réglage Oui / Non vide vaut `false`), comme la valeur `-` (« Aucune valeur ») d'un champ personnalisé à liste déroulante. Un champ absent est jugé sur la valeur qu'aurait le module : la valeur par défaut du compte le remplit à la création ; en modification, il garde sa valeur, qui doit donc déjà être renseignée (422 sinon, même si la requête porte sur un autre champ). Comme dans le formulaire, certains champs ne sont exigés que dans leur contexte : `blocs_competences` et `blocs_competences_modifiables` sur un module dont la certification RNCP a des blocs de compétences, `num_programme_dpc` sur un module éligible DPC, `prix_edof`, `frais_anpec` et `detail_frais_anpec` sur un module éligible CPF, `lms_custom_url` sur un module e-learning asynchrone (`elearning_async`) ; `color` ne l'est jamais sur un module composé, dont le formulaire ne propose pas la couleur. Absents, `prix_edof` et `frais_anpec` (0) et `blocs_competences_modifiables` (`true`) prennent la valeur du formulaire et ne sont pas exigés. Un champ que la requête ne peut pas renseigner (option non activée, réglage d'un module composé, champ sans équivalent dans l'API) n'est jamais exigé.<br><br>**Changements V1 → V2 :**<br>• La mise à jour se fait en **PATCH** (partielle) : la méthode **PUT** de la V1 n'est plus supportée (`405 Method Not Allowed`).<br>• L'include **`actions_de_formation_programmees`** a été retiré. Utilisez l'endpoint dédié paginé : `GET /v2/actions-de-formation?filter[id_module]={id}`.<br>• Les modules **supprimés** ne sont plus renvoyés par défaut **en liste**, y compris sur un filtre par **`id`**. Ajoutez **`filter[trashed]=with`** (tous) ou **`filter[trashed]=only`** (uniquement les supprimés) pour les inclure. La récupération unitaire (`GET /v2/modules/{id}`) les renvoie toujours, pour permettre de consulter puis restaurer un module supprimé.<br>• La période d'accès d'un module e-learning asynchrone s'écrit dans **`duree_plage_jours`**, le champ sous lequel elle se relit. **`duree_plage_jours_elearning`** n'existe plus : il est ignoré s'il est envoyé. Absente à la création, la période vaut 1 jour, au lieu de la durée en jours par défaut de la configuration des modules."
+    description: "Valeurs autorisées pour **`include`** : **categorie**, **certification**, **competences**, **competences_requises**, **formacodes**, **orientations** (si option DPC), **modules_inclus**, **blocs_competences** (blocs de compétences de la certification RNCP du module), **competences_rome** (si option Passeport de prévention ; sur un module composé, celles de ses sous-modules).<br>Valeurs autorisées pour **`filter`** : **id**, **id_externe**, **numero_complet**, **intitule**, **intitule_court**, **id_categorie_module**, **id_categorie_produit**, **id_formateur**, **id_centre_de_formation**, **catalogue**, **eligible_cpf**, **mode_organisation**, **search**, **created_at**, **updated_at**, **trashed**.<br>Valeurs autorisées pour **`sort`** (préfixer par `-` pour un tri décroissant) : **id**, **intitule**, **intitule_court**, **numero_complet**, **prix**, **created_at**, **updated_at**.<br><br>**Identifiants de relation :** pour n'associer aucune entité, envoyer `null`. La salle (`id_salle_de_formation`), le responsable (`id_responsable`), le formateur référent (`id_formateur`) et l'entreprise sous-traitante (`id_entreprise_formateur`) acceptent aussi `0`, que le module enregistre et renvoie quand il n'en a pas.<br><br>**Champs absents et champs vides :** un champ absent de la requête prend sa valeur par défaut à la création et garde sa valeur actuelle en modification. Un champ envoyé vide est enregistré vide, sans reprendre de valeur par défaut : `0` pour une capacité ou un prix, `false` pour un booléen, `null` (ou chaîne vide) pour un texte.<br><br>**Champs obligatoires du compte :** les champs rendus obligatoires dans la personnalisation des formulaires du compte (formulaire Module, ou formulaire Produit hors formation pour un produit hors formation) sont exigés, sous leur nom d'API : 422 s'ils manquent. La configuration appliquée est toujours celle de la vue globale, quel que soit le centre du module ou celui envoyé dans `id_centre_de_formation` : la configuration propre à un centre n'est pas prise en compte. Un champ obligatoire envoyé vide est refusé, même quand l'enregistrement le remplirait (un prix vide vaut 0, un réglage Oui / Non vide vaut `false`), comme la valeur `-` (« Aucune valeur ») d'un champ personnalisé à liste déroulante. Un champ absent est jugé sur la valeur qu'aurait le module : la valeur par défaut du compte le remplit à la création ; en modification, il garde sa valeur, qui doit donc déjà être renseignée (422 sinon, même si la requête porte sur un autre champ). Comme dans le formulaire, certains champs ne sont exigés que dans leur contexte : `blocs_competences` et `blocs_competences_modifiables` sur un module dont la certification RNCP a des blocs de compétences, `num_programme_dpc` sur un module éligible DPC, `prix_edof`, `frais_anpec` et `detail_frais_anpec` sur un module éligible CPF, `lms_custom_url` sur un module e-learning asynchrone (`elearning_async`) ; `color` ne l'est jamais sur un module composé, dont le formulaire ne propose pas la couleur. Absents, `prix_edof` et `frais_anpec` (0) et `blocs_competences_modifiables` (`true`) prennent la valeur du formulaire et ne sont pas exigés. Un champ que la requête ne peut pas renseigner (option non activée, réglage d'un module composé, champ sans équivalent dans l'API) n'est jamais exigé.<br><br>**Changements V1 → V2 :**<br>• La mise à jour se fait en **PATCH** (partielle) : la méthode **PUT** de la V1 n'est plus supportée (`405 Method Not Allowed`).<br>• L'include **`actions_de_formation_programmees`** a été retiré. Utilisez l'endpoint dédié paginé : `GET /v2/actions-de-formation?filter[id_module]={id}`.<br>• Les modules **supprimés** ne sont plus renvoyés par défaut **en liste**, y compris sur un filtre par **`id`**. Ajoutez **`filter[trashed]=with`** (tous) ou **`filter[trashed]=only`** (uniquement les supprimés) pour les inclure. La récupération unitaire (`GET /v2/modules/{id}`) les renvoie toujours, pour permettre de consulter puis restaurer un module supprimé.<br>• La période d'accès d'un module e-learning asynchrone s'écrit dans **`duree_plage_jours`**, le champ sous lequel elle se relit. **`duree_plage_jours_elearning`** n'existe plus : il est ignoré s'il est envoyé. Absente à la création, la période vaut 1 jour, au lieu de la durée en jours par défaut de la configuration des modules."
   -
     name: 'Catalogue public - prochaines sessions'
     description: ''
@@ -2333,6 +2333,20 @@ components:
       properties:
         data:
           $ref: '#/components/schemas/CentresDeFormation'
+    CompetenceRome:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+          description: "Code de la compétence, celui que l'on envoie en `competence_rome_codes`."
+        intitule:
+          type: string
+        categorie:
+          type: string
+      required:
+        - id
     Contact:
       type: object
       properties:
@@ -4658,6 +4672,11 @@ components:
           type: string
           nullable: true
           description: "Présent uniquement si l'option « Passeport de prévention » est activée sur au moins un centre de formation du compte. Mode d'obtention du justificatif de réussite : `PAR_ADMISSION` (Par admission) ou `PAR_SCORING` (Par notation)."
+        competences_rome:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompetenceRome'
+          description: 'Présent uniquement avec `include=competences_rome`. Compétences ROME du module pour le Passeport de prévention, triées par code. Sur un module composé, celles de ses sous-modules, sans doublon.'
       required:
         - id
         - created_at
@@ -5392,6 +5411,13 @@ components:
             - PAR_ADMISSION
             - PAR_SCORING
           nullable: true
+        competence_rome_codes:
+          type: array
+          description: "Compétences ROME du module pour le Passeport de prévention, en tableau de codes (le champ `code` de chaque objet renvoyé par `?include=competences_rome`), au plus 10. **Remplace** la liste du module ; un tableau vide la vide, un champ absent la laisse inchangée. Un code inconnu renvoie 422. Une liste non vide n'est acceptée que sur un module concerné par le Passeport de prévention (`concerned_by_passeport_prevention` à `true`, dans la requête ou déjà sur le module) : elle renvoie 422 sur un module non concerné, sur un produit hors formation et sur un module composé, dont les compétences ROME viennent des sous-modules. La liste est vidée quand le module cesse d'être concerné. Nécessite l'option « Passeport de prévention » sur au moins un centre de formation du compte (422 sinon). Ne doit contenir que des lettres et des chiffres."
+          example:
+            - '121832'
+          items:
+            type: string
         eligible_dpc:
           type: boolean
           description: "Éligibilité DPC. Nécessite l'option DPC (sinon 422)."
@@ -6018,6 +6044,13 @@ components:
             - PAR_ADMISSION
             - PAR_SCORING
           nullable: true
+        competence_rome_codes:
+          type: array
+          description: "Compétences ROME du module pour le Passeport de prévention, en tableau de codes (le champ `code` de chaque objet renvoyé par `?include=competences_rome`), au plus 10. **Remplace** la liste du module ; un tableau vide la vide, un champ absent la laisse inchangée. Un code inconnu renvoie 422. Une liste non vide n'est acceptée que sur un module concerné par le Passeport de prévention (`concerned_by_passeport_prevention` à `true`, dans la requête ou déjà sur le module) : elle renvoie 422 sur un module non concerné, sur un produit hors formation et sur un module composé, dont les compétences ROME viennent des sous-modules. La liste est vidée quand le module cesse d'être concerné. Nécessite l'option « Passeport de prévention » sur au moins un centre de formation du compte (422 sinon). Ne doit contenir que des lettres et des chiffres."
+          example:
+            - '121832'
+          items:
+            type: string
         eligible_dpc:
           type: boolean
           description: "Éligibilité DPC. Nécessite l'option DPC (sinon 422)."
