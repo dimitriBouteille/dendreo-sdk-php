@@ -126,6 +126,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'type_jdr' => 'string',
         'nom_jdr' => 'string',
         'mode_obtention_jdr' => 'string',
+        'competence_rome_codes' => 'string[]',
         'eligible_dpc' => 'bool',
         'orientations_dpc' => 'string',
         'num_programme_dpc' => 'string',
@@ -240,6 +241,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'type_jdr' => null,
         'nom_jdr' => null,
         'mode_obtention_jdr' => null,
+        'competence_rome_codes' => null,
         'eligible_dpc' => null,
         'orientations_dpc' => null,
         'num_programme_dpc' => null,
@@ -354,6 +356,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'type_jdr' => true,
         'nom_jdr' => true,
         'mode_obtention_jdr' => true,
+        'competence_rome_codes' => false,
         'eligible_dpc' => true,
         'orientations_dpc' => true,
         'num_programme_dpc' => true,
@@ -548,6 +551,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'type_jdr' => 'type_jdr',
         'nom_jdr' => 'nom_jdr',
         'mode_obtention_jdr' => 'mode_obtention_jdr',
+        'competence_rome_codes' => 'competence_rome_codes',
         'eligible_dpc' => 'eligible_dpc',
         'orientations_dpc' => 'orientations_dpc',
         'num_programme_dpc' => 'num_programme_dpc',
@@ -662,6 +666,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'type_jdr' => 'setTypeJdr',
         'nom_jdr' => 'setNomJdr',
         'mode_obtention_jdr' => 'setModeObtentionJdr',
+        'competence_rome_codes' => 'setCompetenceRomeCodes',
         'eligible_dpc' => 'setEligibleDpc',
         'orientations_dpc' => 'setOrientationsDpc',
         'num_programme_dpc' => 'setNumProgrammeDpc',
@@ -776,6 +781,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         'type_jdr' => 'getTypeJdr',
         'nom_jdr' => 'getNomJdr',
         'mode_obtention_jdr' => 'getModeObtentionJdr',
+        'competence_rome_codes' => 'getCompetenceRomeCodes',
         'eligible_dpc' => 'getEligibleDpc',
         'orientations_dpc' => 'getOrientationsDpc',
         'num_programme_dpc' => 'getNumProgrammeDpc',
@@ -1223,6 +1229,7 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
         $this->setIfExists('type_jdr', $data ?? [], null);
         $this->setIfExists('nom_jdr', $data ?? [], null);
         $this->setIfExists('mode_obtention_jdr', $data ?? [], null);
+        $this->setIfExists('competence_rome_codes', $data ?? [], null);
         $this->setIfExists('eligible_dpc', $data ?? [], null);
         $this->setIfExists('orientations_dpc', $data ?? [], null);
         $this->setIfExists('num_programme_dpc', $data ?? [], null);
@@ -4379,6 +4386,33 @@ class ModulesStoreRequest implements ModelInterface, ArrayAccess, JsonSerializab
             );
         }
         $this->container['mode_obtention_jdr'] = $mode_obtention_jdr;
+
+        return $this;
+    }
+
+    /**
+     * Gets competence_rome_codes
+     *
+     * @return string[]|null
+     */
+    public function getCompetenceRomeCodes(): ?array
+    {
+        return $this->container['competence_rome_codes'];
+    }
+
+    /**
+     * Sets competence_rome_codes
+     *
+     * @param string[]|null $competence_rome_codes Compétences ROME du module pour le Passeport de prévention, en tableau de codes (le champ `code` de chaque objet renvoyé par `?include=competences_rome`), au plus 10. **Remplace** la liste du module ; un tableau vide la vide, un champ absent la laisse inchangée. Un code inconnu renvoie 422. Une liste non vide n'est acceptée que sur un module concerné par le Passeport de prévention (`concerned_by_passeport_prevention` à `true`, dans la requête ou déjà sur le module) : elle renvoie 422 sur un module non concerné, sur un produit hors formation et sur un module composé, dont les compétences ROME viennent des sous-modules. La liste est vidée quand le module cesse d'être concerné. Nécessite l'option « Passeport de prévention » sur au moins un centre de formation du compte (422 sinon). Ne doit contenir que des lettres et des chiffres.
+     *
+     * @return $this
+     */
+    public function setCompetenceRomeCodes(?array $competence_rome_codes): static
+    {
+        if (is_null($competence_rome_codes)) {
+            throw new InvalidArgumentException('non-nullable competence_rome_codes cannot be null');
+        }
+        $this->container['competence_rome_codes'] = $competence_rome_codes;
 
         return $this;
     }
