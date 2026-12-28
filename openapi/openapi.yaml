@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: 'Dendreo - Documentation API'
   description: "Cette documentation a pour but de fournir toutes les informations dont vous aurez besoin pour utiliser notre API. Les dates avec heure sont au format `Y-m-d H:i:s`, sans fuseau horaire : les horodatages techniques (`created_at`, `updated_at`, `deleted_at` et les autres champs en `_at`) sont en heure de Paris (Europe/Paris), les dates et heures saisies dans Dendreo (début d'une action de formation, par exemple) sont l'heure locale du centre de formation."
-  version: 3.2.0
+  version: 3.3.0
 servers:
   -
     url: 'https://api.dendreo.com'
@@ -1002,7 +1002,7 @@ components:
           example: intra
         id_centre_de_formation:
           type: integer
-          description: "Le centre de formation de l'ADF. Ne peut pas être vidé. Le changement est refusé dès qu'une facture a été émise sur l'ADF, ou si un module (y compris dans un module composé), une entreprise, un participant ou la salle de l'ADF n'est pas accessible dans le nouveau centre. Un participant hors centre se corrige en rattachant son entreprise au nouveau centre. Un changement de centre supprime les emails programmés par les automatismes, puis réévalue ces derniers."
+          description: "Le centre de formation de l'ADF. Ne peut pas être vidé. Le changement est refusé dès qu'une facture a été émise sur l'ADF, ou si un module (y compris dans un module composé), une entreprise, un participant, la salle, un formateur ou une entreprise sous-traitante de l'ADF n'est pas accessible dans le nouveau centre. Les formateurs et les entreprises sous-traitantes ne sont pas contrôlés si le réglage « Autoriser le staffing Formateurs \"cross-Centres\" » est activé. Un participant hors centre se corrige en rattachant son entreprise au nouveau centre. Un changement de centre supprime les emails programmés par les automatismes, puis réévalue ces derniers."
           example: 1
           nullable: true
         id_externe:
