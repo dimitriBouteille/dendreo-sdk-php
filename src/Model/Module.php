@@ -166,7 +166,8 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'type_document_delivre' => 'string',
         'type_jdr' => 'string',
         'nom_jdr' => 'string',
-        'mode_obtention_jdr' => 'string'
+        'mode_obtention_jdr' => 'string',
+        'competences_rome' => '\Dbout\DendreoSdk\Model\CompetenceRome[]'
     ];
 
     /**
@@ -299,7 +300,8 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'type_document_delivre' => null,
         'type_jdr' => null,
         'nom_jdr' => null,
-        'mode_obtention_jdr' => null
+        'mode_obtention_jdr' => null,
+        'competences_rome' => null
     ];
 
     /**
@@ -432,7 +434,8 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'type_document_delivre' => false,
         'type_jdr' => true,
         'nom_jdr' => true,
-        'mode_obtention_jdr' => true
+        'mode_obtention_jdr' => true,
+        'competences_rome' => false
     ];
 
     /**
@@ -645,7 +648,8 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'type_document_delivre' => 'type_document_delivre',
         'type_jdr' => 'type_jdr',
         'nom_jdr' => 'nom_jdr',
-        'mode_obtention_jdr' => 'mode_obtention_jdr'
+        'mode_obtention_jdr' => 'mode_obtention_jdr',
+        'competences_rome' => 'competences_rome'
     ];
 
     /**
@@ -778,7 +782,8 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'type_document_delivre' => 'setTypeDocumentDelivre',
         'type_jdr' => 'setTypeJdr',
         'nom_jdr' => 'setNomJdr',
-        'mode_obtention_jdr' => 'setModeObtentionJdr'
+        'mode_obtention_jdr' => 'setModeObtentionJdr',
+        'competences_rome' => 'setCompetencesRome'
     ];
 
     /**
@@ -911,7 +916,8 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         'type_document_delivre' => 'getTypeDocumentDelivre',
         'type_jdr' => 'getTypeJdr',
         'nom_jdr' => 'getNomJdr',
-        'mode_obtention_jdr' => 'getModeObtentionJdr'
+        'mode_obtention_jdr' => 'getModeObtentionJdr',
+        'competences_rome' => 'getCompetencesRome'
     ];
 
     /**
@@ -1095,6 +1101,7 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('type_jdr', $data ?? [], null);
         $this->setIfExists('nom_jdr', $data ?? [], null);
         $this->setIfExists('mode_obtention_jdr', $data ?? [], null);
+        $this->setIfExists('competences_rome', $data ?? [], null);
     }
 
     /**
@@ -5138,6 +5145,33 @@ class Module implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
         $this->container['mode_obtention_jdr'] = $mode_obtention_jdr;
+
+        return $this;
+    }
+
+    /**
+     * Gets competences_rome
+     *
+     * @return \Dbout\DendreoSdk\Model\CompetenceRome[]|null
+     */
+    public function getCompetencesRome(): ?array
+    {
+        return $this->container['competences_rome'];
+    }
+
+    /**
+     * Sets competences_rome
+     *
+     * @param \Dbout\DendreoSdk\Model\CompetenceRome[]|null $competences_rome Présent uniquement avec `include=competences_rome`. Compétences ROME du module pour le Passeport de prévention, triées par code. Sur un module composé, celles de ses sous-modules, sans doublon.
+     *
+     * @return $this
+     */
+    public function setCompetencesRome(?array $competences_rome): static
+    {
+        if (is_null($competences_rome)) {
+            throw new InvalidArgumentException('non-nullable competences_rome cannot be null');
+        }
+        $this->container['competences_rome'] = $competences_rome;
 
         return $this;
     }

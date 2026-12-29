@@ -1003,7 +1003,7 @@ class ActionsDeFormationUpdateRequest implements ModelInterface, ArrayAccess, Js
     /**
      * Sets id_centre_de_formation
      *
-     * @param int|null $id_centre_de_formation Le centre de formation de l'ADF. Ne peut pas être vidé. Le changement est refusé dès qu'une facture a été émise sur l'ADF, ou si un module (y compris dans un module composé), une entreprise, un participant ou la salle de l'ADF n'est pas accessible dans le nouveau centre. Un participant hors centre se corrige en rattachant son entreprise au nouveau centre. Un changement de centre supprime les emails programmés par les automatismes, puis réévalue ces derniers.
+     * @param int|null $id_centre_de_formation Le centre de formation de l'ADF. Ne peut pas être vidé. Le changement est refusé dès qu'une facture a été émise sur l'ADF, ou si un module (y compris dans un module composé), une entreprise, un participant, la salle, un formateur ou une entreprise sous-traitante de l'ADF n'est pas accessible dans le nouveau centre. Les formateurs et les entreprises sous-traitantes ne sont pas contrôlés si le réglage « Autoriser le staffing Formateurs \"cross-Centres\" » est activé. Un participant hors centre se corrige en rattachant son entreprise au nouveau centre. Un changement de centre supprime les emails programmés par les automatismes, puis réévalue ces derniers.
      *
      * @return $this
      */
